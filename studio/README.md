@@ -10,6 +10,7 @@ opens its box beside it. Changes show in the preview at once and reach visitors 
 | Form | Changes | Notes |
 | --- | --- | --- |
 | Homepage | Photos, headings, text, buttons and numbers on `/` | An empty box shows the website's built-in content. |
+| About, Services, Gallery, Research, Journal, Contact | Headings, text and photos of that page; career years, degrees and treatments can be added, removed and moved | Empty lists are hidden from visitors. |
 | Contact details | Phone, WhatsApp, address, hours and social links on every page | Numbers start with `+` and the country code. |
 
 | Menu | Appears on | Notes |
@@ -18,7 +19,7 @@ opens its box beside it. Changes show in the preview at once and reach visitors 
 | Instagram Reels | `/gallery` | Paste a reel link; uploading the MP4 is optional. The newest six are shown. |
 | Before & After Cases | `/gallery` | Both photos are required. |
 | Patient Reviews | `/gallery` | |
-| Research & Awards | `/research` | |
+| Research | `/research` | Publications, posts/talks/news, and degrees and awards. **Fill in details** reads a paper's DOI from Crossref. |
 
 The website's built-in videos, cases and reviews each stay until the first item of that kind is published, then
 they are replaced. Published changes can take up to two minutes to appear.
@@ -26,10 +27,11 @@ they are replaced. Published changes can take up to two minutes to appear.
 ### How click-to-edit works
 
 - `editWebsite.ts` sets up the editor (Sanity's Presentation tool) and which form belongs to which page.
-- The website marks editable parts with `editHome`, `editContact` and `editable` (`Frontend/src/content/editFields.ts`,
+- The website marks editable parts with `editHome`, `editPage`, `editContact` and `editable` (`Frontend/src/content/editFields.ts`,
   `Frontend/src/lib/sanity/dashboard.ts`). The marks and the editor code load only inside the Studio, never for visitors.
 - To make another homepage text editable, add it to `schemas/homePage.ts` and to `builtInHome` in
   `Frontend/src/content/SiteContentProvider.tsx`; a test checks that the two match.
+- For the other pages, add it to `schemas/pages.ts` and to `builtInPages` in `Frontend/src/content/pageContent.ts`.
 - Local editing needs the website running on port 5173.
 
 `siteSettings` and `service` are in the schema but hidden from the menus (`HIDDEN_TYPES` in `deskStructure.ts`)

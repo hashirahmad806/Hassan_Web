@@ -12,3 +12,7 @@ Words used for the website's content. Use these in the Studio, the website and c
 - **Homepage**: the photos, headings, text and numbers on the first page of the website.
 - **Contact details**: the clinic's one phone number, WhatsApp number, address and opening hours, used on every page.
 - **Built-in content**: what the website shows when a box in the Studio is left empty.
+- **Publication**: a research paper with the doctor among its authors, shown on the Research page with a link to the original.
+- **Post, talk or news**: a link to something about the doctor's work elsewhere, such as a LinkedIn post, shown as a card on the Research page.
+- **Degree or award**: a qualification or prize the doctor can prove, for example with a certificate.
+- **Treatment group**: several related treatments listed together on the Services page.
