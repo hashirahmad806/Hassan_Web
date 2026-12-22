@@ -1,0 +1,83 @@
+import { describe, it, expect, vi } from 'vitest';
+import { render, screen, fireEvent, within } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import { sanityClient } from '@/lib/sanity/client';
+import { useGalleryStore } from '@/store';
+import { GalleryGrid } from './GalleryGrid';
+
+const image = (id: string, alt: string) => ({
+  asset: { _type: 'reference', _ref: `image-${id}-800x600-jpg` },
+  alt,
+});
+
+const veneers = {
+  _id: 'c1',
+  caseTitle: 'Upper veneers',
+  procedureCategory: 'veneers',
+  beforeImage: image('aaa', 'Worn front teeth'),
+  afterImage: image('bbb', 'Even front teeth'),
+  duration: '2 visits',
+  notes: 'Six thin veneers.',
+};
+
+/** Answers each query with the documents of the type it asks for. */
+function mockSanity(byType: Record<string, unknown[]>) {
+  vi.mocked(sanityClient.fetch).mockImplementation(((query: string) => {
+    const type = query.match(/_type == "(\w+)"/)?.[1] ?? '';
+    return Promise.resolve(byType[type] ?? []);
+  }) as never);
+}
+
+function renderGrid() {
+  useGalleryStore.setState({ activeCategory: 'All' });
+  return render(
+    <MemoryRouter>
+      <GalleryGrid />
+    </MemoryRouter>,
+  );
+}
+
+describe('Gallery page content from Sanity', () => {
+  it('shows both photos of a before and after case', async () => {
+    mockSanity({ galleryCase: [veneers] });
+    renderGrid();
+
+    expect(await screen.findByRole('heading', { name: 'Upper veneers' })).toBeInTheDocument();
+    expect(screen.getByAltText('Worn front teeth')).toBeInTheDocument();
+    expect(screen.getByAltText('Even front teeth')).toBeInTheDocument();
+    expect(screen.getByText('Six thin veneers.')).toBeInTheDocument();
+    expect(screen.queryByText('Complete Smile Design')).not.toBeInTheDocument();
+  });
+
+  it('filters cases by the treatments that have been added', async () => {
+    mockSanity({
+      galleryCase: [veneers, { ...veneers, _id: 'c2', caseTitle: 'Single implant', procedureCategory: 'implants' }],
+    });
+    renderGrid();
+
+    fireEvent.click(await screen.findByRole('tab', { name: 'Dental Implants' }));
+
+    expect(await screen.findByRole('heading', { name: 'Single implant' })).toBeInTheDocument();
+    await vi.waitFor(() => expect(screen.queryByRole('heading', { name: 'Upper veneers' })).not.toBeInTheDocument());
+  });
+
+  it('shows a review with its real rating and only marks verified patients as verified', async () => {
+    mockSanity({
+      testimonial: [
+        { _id: 'r1', patientName: 'Ayesha K.', quote: 'Kind and careful.', rating: 4, verifiedPatient: false },
+      ],
+    });
+    renderGrid();
+
+    const review = (await screen.findByText('Ayesha K.')).closest('article')!;
+    expect(within(review).getByLabelText('4 out of 5 stars')).toBeInTheDocument();
+    expect(within(review).queryByText(/verified/i)).not.toBeInTheDocument();
+  });
+
+  it('keeps the built-in cases and reviews until something is added', async () => {
+    mockSanity({});
+    renderGrid();
+    expect(await screen.findByRole('heading', { name: 'Complete Smile Design' })).toBeInTheDocument();
+    expect(screen.getByText(/E\.R\. \(Reference Case 042\)/)).toBeInTheDocument();
+  });
+});

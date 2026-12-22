@@ -6,6 +6,9 @@ import {
   siteSettingsQuery,
   scholarlyWorksQuery,
   academicHonorsQuery,
+  postsQuery,
+  postBySlugQuery,
+  reelsQuery,
 } from './queries';
 import { treatments, caseStudies, testimonials, siteConfig } from '@/content';
 import { fallbackScholarlyWorks, fallbackAcademicHonors } from '@/content/scholarlyContent';
@@ -16,6 +19,9 @@ import type {
   SiteSettings,
   SanityScholarlyWork,
   SanityAcademicHonor,
+  Post,
+  PostWithBody,
+  SanityReel,
 } from './types';
 
 
@@ -203,4 +209,42 @@ export async function fetchSanityAcademicHonors(
   }
 }
 
+/**
+ * Fetches published blog articles. There is no built-in fallback content, so callers
+ * can tell "nothing published yet" (success, empty) from "could not load" (no success).
+ */
+export async function fetchSanityPosts(client = sanityClient): Promise<FetchResult<Post[]>> {
+  try {
+    const data = await client.fetch<Post[]>(postsQuery);
+    return { success: true, data: data ?? [] };
+  } catch {
+    return { success: false, data: [] };
+  }
+}
 
+/**
+ * Fetches one published article by its web address. `data` is null when it does not exist.
+ */
+export async function fetchSanityPostBySlug(
+  slug: string,
+  client = sanityClient,
+): Promise<FetchResult<PostWithBody | null>> {
+  try {
+    const data = await client.fetch<PostWithBody | null>(postBySlugQuery, { slug });
+    return { success: true, data: data ?? null };
+  } catch {
+    return { success: false, data: null };
+  }
+}
+
+/**
+ * Fetches the reels chosen by the doctor. Empty means the built-in videos should stay.
+ */
+export async function fetchSanityReels(client = sanityClient): Promise<FetchResult<SanityReel[]>> {
+  try {
+    const data = await client.fetch<SanityReel[]>(reelsQuery);
+    return { success: true, data: data ?? [] };
+  } catch {
+    return { success: false, data: [] };
+  }
+}

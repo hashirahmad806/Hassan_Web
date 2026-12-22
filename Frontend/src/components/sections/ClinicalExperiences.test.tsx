@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeAll } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
+import { sanityClient } from '@/lib/sanity/client';
 import { ClinicalExperiences } from './ClinicalExperiences';
 import { clinicalExperiencesContent } from '@/content';
 
@@ -107,5 +108,38 @@ describe('ClinicalExperiences Section', () => {
     // Close modal
     fireEvent.click(screen.getByRole('button', { name: /close cinematic lightbox/i }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+});
+
+describe('Reels added in Sanity', () => {
+  const reel = {
+    _id: 'r1',
+    _type: 'reel',
+    title: 'Veneers in two visits',
+    instagramUrl: 'https://www.instagram.com/reel/Abc_12-x/?igsh=xyz',
+  };
+
+  it('replaces the built-in videos and plays the Instagram reel from its link', async () => {
+    vi.mocked(sanityClient.fetch).mockResolvedValue([reel] as never);
+    const { container } = renderSection();
+
+    expect(await screen.findByRole('heading', { name: 'Veneers in two visits' })).toBeInTheDocument();
+    expect(screen.getByTitle('Instagram reel: Veneers in two visits')).toHaveAttribute(
+      'src',
+      'https://www.instagram.com/reel/Abc_12-x/embed/',
+    );
+    expect(container.querySelectorAll('video').length).toBe(0);
+    expect(screen.queryByText(clinicalExperiencesContent.items[0].title)).not.toBeInTheDocument();
+  });
+
+  it('plays the uploaded video when there is one', async () => {
+    vi.mocked(sanityClient.fetch).mockResolvedValue([
+      { ...reel, videoUrl: 'https://cdn.sanity.io/files/p/d/clip.mp4' },
+    ] as never);
+    const { container } = renderSection();
+
+    await screen.findByRole('heading', { name: 'Veneers in two visits' });
+    expect(container.querySelector('video')).toHaveAttribute('src', 'https://cdn.sanity.io/files/p/d/clip.mp4');
+    expect(container.querySelector('iframe')).toBeNull();
   });
 });

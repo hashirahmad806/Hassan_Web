@@ -20,6 +20,7 @@
   "dependencies": {
     "@sanity/icons": "^3.4.0",
     "@sanity/image-url": "^1.1.0",
+    "@sanity/ui": "^2.16.29",
     "@sanity/vision": "^3.67.1",
     "lucide-react": "^0.468.0",
     "motion-dom": "^12.43.0",

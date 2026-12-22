@@ -1,118 +1,62 @@
+import { StarIcon } from '@sanity/icons'
 import { defineField, defineType } from 'sanity'
 
 export const testimonial = defineType({
   name: 'testimonial',
-  title: 'Patient Testimonials & Reviews',
+  title: 'Patient Review',
   type: 'document',
+  icon: StarIcon,
   fields: [
     defineField({
       name: 'patientName',
-      title: 'Patient Name or Reference',
+      title: 'Patient name',
       type: 'string',
-      placeholder: 'e.g., Eleanor Vance or E.R.',
-      validation: (Rule) => Rule.required().error('Patient name or identifier is required.'),
+      description: 'Use initials if the patient prefers. For example: Ayesha K.',
+      validation: (Rule) => Rule.required().error("Add the patient's name or initials."),
     }),
     defineField({
       name: 'quote',
-      title: 'Review / Testimonial Text',
+      title: 'Review',
       type: 'text',
       rows: 4,
-      placeholder: 'Describe the patient experience, precision care, and results...',
-      validation: (Rule) =>
-        Rule.required().min(20).error('Please provide a meaningful testimonial (min 20 characters).'),
+      description: "The patient's own words, shared with their permission.",
+      validation: (Rule) => Rule.required().error('Add the review.'),
     }),
     defineField({
       name: 'rating',
-      title: 'Rating (1–5 Stars)',
+      title: 'Star rating',
       type: 'number',
+      options: { list: [5, 4, 3, 2, 1], layout: 'radio', direction: 'horizontal' },
       initialValue: 5,
-      validation: (Rule) =>
-        Rule.required()
-          .min(1)
-          .max(5)
-          .integer()
-          .error('Rating must be an integer between 1 and 5.'),
+      validation: (Rule) => Rule.required().min(1).max(5).integer().error('Choose 1 to 5 stars.'),
     }),
     defineField({
       name: 'procedure',
-      title: 'Dental Treatment / Procedure Category',
+      title: 'Treatment',
       type: 'string',
-      placeholder: 'e.g., Porcelain Veneers, Full Mouth Rehabilitation, Dental Implants',
-    }),
-    defineField({
-      name: 'caseStudyRef',
-      title: 'Case Study Reference Code',
-      type: 'string',
-      placeholder: 'e.g., Reference Case 042',
-      description: 'Optional tag linking this review to a published clinical case study.',
+      description: 'Optional. For example: Dental implant',
     }),
     defineField({
       name: 'verifiedPatient',
-      title: 'Verified Patient Badge',
+      title: 'Show the "Verified Patient" badge',
       type: 'boolean',
-      initialValue: true,
-      description: 'Displays a "Verified Patient" clinical verification badge.',
-    }),
-    defineField({
-      name: 'isFeatured',
-      title: 'Featured on Homepage',
-      type: 'boolean',
-      initialValue: true,
-      description: 'Highlight this review in homepage carousel or hero trust sections.',
+      description: 'Turn on only if this person was treated at your clinic.',
+      initialValue: false,
     }),
     defineField({
       name: 'order',
-      title: 'Display Priority Order',
+      title: 'Position',
       type: 'number',
-      initialValue: 1,
       description: 'Lower numbers appear first.',
-    }),
-    defineField({
-      name: 'avatar',
-      title: 'Patient Avatar / Portrait (Optional)',
-      type: 'image',
-      options: {
-        hotspot: true,
-      },
-      fields: [
-        {
-          name: 'alt',
-          type: 'string',
-          title: 'Alternative Text',
-          initialValue: 'Patient portrait',
-        },
-      ],
+      initialValue: 10,
     }),
   ],
-  orderings: [
-    {
-      title: 'Display Priority',
-      name: 'orderAsc',
-      by: [{ field: 'order', direction: 'asc' }],
-    },
-    {
-      title: 'Highest Rating',
-      name: 'ratingDesc',
-      by: [{ field: 'rating', direction: 'desc' }],
-    },
-  ],
+  orderings: [{ title: 'Position', name: 'orderAsc', by: [{ field: 'order', direction: 'asc' }] }],
   preview: {
-    select: {
-      title: 'patientName',
-      rating: 'rating',
-      procedure: 'procedure',
-      caseStudyRef: 'caseStudyRef',
-      media: 'avatar',
-      isFeatured: 'isFeatured',
-    },
-    prepare({ title, rating = 5, procedure, caseStudyRef, media, isFeatured }) {
-      const stars = '★'.repeat(Math.max(1, Math.min(5, rating)))
-      const meta = [procedure, caseStudyRef].filter(Boolean).join(' • ')
-      return {
-        title: `${title || 'Anonymous'} ${isFeatured ? '⭐' : ''}`,
-        subtitle: `${stars} ${meta ? `| ${meta}` : ''}`,
-        media,
-      }
-    },
+    select: { title: 'patientName', rating: 'rating', procedure: 'procedure' },
+    prepare: ({ title, rating, procedure }) => ({
+      title: title || 'Unnamed patient',
+      subtitle: ['★'.repeat(rating || 0), procedure].filter(Boolean).join(' · '),
+    }),
   },
 })

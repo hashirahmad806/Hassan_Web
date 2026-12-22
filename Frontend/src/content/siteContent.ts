@@ -183,24 +183,7 @@ export const mainNavItems: NavigationItem[] = [
     id: 'journal',
     label: 'Journal',
     href: '/journal',
-    type: 'dropdown',
-    dropdownItems: [
-      {
-        label: 'Blog',
-        href: '/journal#blog',
-        description: 'Insights on aesthetic surgery & oral wellness',
-      },
-      {
-        label: 'Weekly Newsletter',
-        href: '/journal#newsletter',
-        description: 'Curated clinical advice & patient guidance',
-      },
-      {
-        label: 'Patient Perspectives',
-        href: '/journal#patient-perspectives',
-        description: 'Authentic patient transformation narratives',
-      },
-    ],
+    type: 'link',
   },
   {
     id: 'contact',

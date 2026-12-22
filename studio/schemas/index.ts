@@ -2,6 +2,7 @@ import { author } from './author'
 import { blockContent } from './blockContent'
 import { galleryCase } from './galleryCase'
 import { post } from './post'
+import { reel } from './reel'
 import { service } from './service'
 import { siteSettings } from './siteSettings'
 import { testimonial } from './testimonial'
@@ -19,6 +20,7 @@ export const schemaTypes = [
   testimonial,
   // Patient education
   post,
+  reel,
   author,
   // Academic & Scholarly Works
   scholarlyWork,

@@ -1,7 +1,7 @@
 import { defineArrayMember, defineType } from 'sanity'
 
 export const blockContent = defineType({
-  title: 'Block Content',
+  title: 'Article text',
   name: 'blockContent',
   type: 'array',
   of: [
@@ -9,10 +9,10 @@ export const blockContent = defineType({
       title: 'Block',
       type: 'block',
       styles: [
-        { title: 'Normal', value: 'normal' },
-        { title: 'Heading 2', value: 'h2' },
-        { title: 'Heading 3', value: 'h3' },
-        { title: 'Heading 4', value: 'h4' },
+        { title: 'Paragraph', value: 'normal' },
+        { title: 'Large heading', value: 'h2' },
+        { title: 'Medium heading', value: 'h3' },
+        { title: 'Small heading', value: 'h4' },
         { title: 'Quote', value: 'blockquote' },
       ],
       lists: [
@@ -21,13 +21,13 @@ export const blockContent = defineType({
       ],
       marks: {
         decorators: [
-          { title: 'Strong', value: 'strong' },
-          { title: 'Emphasis', value: 'em' },
+          { title: 'Bold', value: 'strong' },
+          { title: 'Italic', value: 'em' },
           { title: 'Underline', value: 'underline' },
         ],
         annotations: [
           {
-            title: 'URL',
+            title: 'Link',
             name: 'link',
             type: 'object',
             fields: [
@@ -41,7 +41,7 @@ export const blockContent = defineType({
                   }),
               },
               {
-                title: 'Open in new tab',
+                title: 'Open in a new tab',
                 name: 'blank',
                 type: 'boolean',
                 initialValue: true,
@@ -58,33 +58,33 @@ export const blockContent = defineType({
         {
           name: 'alt',
           type: 'string',
-          title: 'Alternative Text',
-          description: 'Crucial for accessibility and SEO. Describe what is visible in the dental photo.',
+          title: 'Describe the photo',
+          description: 'Read aloud to visitors who cannot see it.',
           validation: (Rule) =>
-            Rule.required().error('Alt text is required for clinical and educational images.'),
+            Rule.required().error('Add a short description of the photo.'),
         },
         {
           name: 'caption',
           type: 'string',
-          title: 'Caption / Figure Note',
+          title: 'Caption',
         },
       ],
     }),
     defineArrayMember({
       name: 'dentalCallout',
-      title: 'Clinical Callout / Tip Box',
+      title: 'Tip box',
       type: 'object',
       fields: [
         {
           name: 'type',
-          title: 'Callout Type',
+          title: 'Type',
           type: 'string',
           options: {
             list: [
-              { title: '💡 Surgeon Tip', value: 'tip' },
-              { title: '⚠️ Important Pre/Post-Op Precaution', value: 'warning' },
-              { title: '🩺 Clinical Note', value: 'info' },
-              { title: '🦷 Hygiene Reminder', value: 'hygiene' },
+              { title: "Dentist's tip", value: 'tip' },
+              { title: 'Important', value: 'warning' },
+              { title: 'Good to know', value: 'info' },
+              { title: 'Daily care reminder', value: 'hygiene' },
             ],
             layout: 'radio',
           },
@@ -93,9 +93,9 @@ export const blockContent = defineType({
         },
         {
           name: 'title',
-          title: 'Callout Title',
+          title: 'Title',
           type: 'string',
-          placeholder: 'e.g., Post-Extraction Care Instructions',
+          placeholder: 'For example: After a tooth is removed',
           validation: (Rule) => Rule.required(),
         },
         {
@@ -109,19 +109,11 @@ export const blockContent = defineType({
       preview: {
         select: {
           title: 'title',
-          subtitle: 'type',
           content: 'message',
         },
-        prepare({ title, subtitle, content }) {
-          const typeIcons: Record<string, string> = {
-            tip: '💡',
-            warning: '⚠️',
-            info: '🩺',
-            hygiene: '🦷',
-          }
-          const icon = subtitle ? typeIcons[subtitle] || '📝' : '📝'
+        prepare({ title, content }) {
           return {
-            title: `${icon} ${title || 'Callout'}`,
+            title: title || 'Tip box',
             subtitle: content,
           }
         },

@@ -1,6 +1,7 @@
 /**
  * Sanity CMS TypeScript Interfaces for Dr. Hassan BDS Clinic
  */
+import type { PortableTextBlock } from '@portabletext/react'
 
 export interface SanityAssetRef {
   _type: 'reference'
@@ -122,13 +123,25 @@ export interface Post {
   title: string
   slug: { current: string }
   publishedAt: string
-  author: Author
-  coverImage: SanityImage
+  author?: Pick<Author, 'name' | 'credentials'> | null
+  coverImage?: SanityImage
   category: string
-  tags?: string[]
   readTimeMinutes?: number
   excerpt: string
-  body: any[]
+}
+
+export interface PostWithBody extends Post {
+  body?: PortableTextBlock[]
+}
+
+export interface SanityReel {
+  _id: string
+  _type: 'reel'
+  title: string
+  instagramUrl: string
+  description?: string
+  videoUrl?: string | null
+  coverImage?: SanityImage
 }
 
 export interface SanityFileAsset {

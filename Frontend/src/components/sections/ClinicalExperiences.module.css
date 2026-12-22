@@ -246,6 +246,16 @@
   }
 }
 
+/* Instagram's own player, used when no video file was uploaded */
+.mediaEmbed {
+  display: block;
+  width: 100%;
+  height: 560px;
+  border: 1px solid rgba(26, 26, 26, 0.15);
+  border-radius: 8px;
+  background-color: #ffffff;
+}
+
 .mediaVideo {
   width: 100%;
   height: 100%;

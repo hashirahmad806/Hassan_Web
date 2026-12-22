@@ -175,101 +175,44 @@ export const featuredGalleryCasesQuery = `
   }
 `
 
-/**
- * Fetch all patient education blog articles
- */
+const postCardFields = `
+  _id,
+  _type,
+  title,
+  slug,
+  publishedAt,
+  category,
+  excerpt,
+  coverImage { asset, crop, hotspot, alt },
+  "author": author-> { name, credentials },
+  "readTimeMinutes": round(length(pt::text(body)) / 5 / 200) + 1
+`
+
+/** Published articles, newest first. Articles dated in the future stay hidden until then. */
 export const postsQuery = `
-  *[_type == "post"] | order(publishedAt desc) {
-    _id,
-    _type,
-    title,
-    slug,
-    publishedAt,
-    category,
-    tags,
-    readTimeMinutes,
-    excerpt,
-    coverImage {
-      asset->,
-      crop,
-      hotspot,
-      alt
-    },
-    author-> {
-      _id,
-      name,
-      slug,
-      credentials,
-      image {
-        asset->,
-        crop,
-        hotspot,
-        alt
-      }
-    }
+  *[_type == "post" && defined(slug.current) && publishedAt <= now()] | order(publishedAt desc) {
+    ${postCardFields}
   }
 `
 
-/**
- * Fetch a single blog post by its URL slug
- */
+/** One published article, including its full text */
 export const postBySlugQuery = `
-  *[_type == "post" && slug.current == $slug][0] {
-    _id,
-    _type,
-    title,
-    slug,
-    publishedAt,
-    category,
-    tags,
-    readTimeMinutes,
-    excerpt,
-    coverImage {
-      asset->,
-      crop,
-      hotspot,
-      alt
-    },
-    author-> {
-      _id,
-      name,
-      slug,
-      credentials,
-      bio,
-      image {
-        asset->,
-        crop,
-        hotspot,
-        alt
-      }
-    },
+  *[_type == "post" && slug.current == $slug && publishedAt <= now()][0] {
+    ${postCardFields},
     body
   }
 `
 
-/**
- * Fetch 3 most recent dental blog articles for homepage widget
- */
-export const recentPostsQuery = `
-  *[_type == "post"] | order(publishedAt desc)[0...3] {
+/** Instagram reels chosen by the doctor, newest first */
+export const reelsQuery = `
+  *[_type == "reel" && defined(instagramUrl)] | order(publishedAt desc)[0...6] {
     _id,
     _type,
     title,
-    slug,
-    publishedAt,
-    category,
-    readTimeMinutes,
-    excerpt,
-    coverImage {
-      asset->,
-      crop,
-      hotspot,
-      alt
-    },
-    author-> {
-      name,
-      credentials
-    }
+    instagramUrl,
+    description,
+    "videoUrl": video.asset->url,
+    coverImage { asset, crop, hotspot, alt }
   }
 `
 

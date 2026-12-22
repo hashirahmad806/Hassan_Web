@@ -1,87 +1,34 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowRight, Calendar } from 'lucide-react';
 import { Header, Footer, MobileStickyActions, PageWrapper } from '@/components/layout';
+import { formatArticleDate, journalTopicLabel } from '@/content/journalTopics';
+import { urlForImage } from '@/lib/sanity/image';
+import { fetchSanityPosts } from '@/lib/sanity/services';
+import type { Post } from '@/lib/sanity/types';
 
-interface Article {
-  id: string;
-  category: 'blog' | 'newsletter' | 'perspectives';
-  categoryLabel: string;
-  title: string;
-  excerpt: string;
-  date: string;
-  readTime: string;
-  author: string;
-}
-
-const ARTICLES: Article[] = [
-  {
-    id: '1',
-    category: 'blog',
-    categoryLabel: 'Aesthetic Dentistry',
-    title: 'The Golden Ratio in Contemporary Smile Architecture',
-    excerpt: 'Analyzing the mathematical balance between facial symmetry, incisal display, and personalized biological aesthetics.',
-    date: 'September 2026',
-    readTime: '6 min read',
-    author: 'Dr. Hassan',
-  },
-  {
-    id: '2',
-    category: 'newsletter',
-    categoryLabel: 'Clinical Newsletter #42',
-    title: 'Minimal-Prep Ceramic Veneers: Preserving Healthy Enamel',
-    excerpt: 'How modern adhesive dentistry and micro-veneers eliminate aggressive reduction while achieving luminous translucency.',
-    date: 'September 2026',
-    readTime: '4 min read',
-    author: 'Dr. Hassan',
-  },
-  {
-    id: '3',
-    category: 'perspectives',
-    categoryLabel: 'Patient Story',
-    title: 'Reclaiming Confidence: A 3-Year Complex Restorative Journey',
-    excerpt: 'A first-person account of overcoming dental anxiety and undergoing a full arch rehabilitation at ASH Aesthetics.',
-    date: 'August 2026',
-    readTime: '8 min read',
-    author: 'Patient Narrative',
-  },
-  {
-    id: '4',
-    category: 'blog',
-    categoryLabel: 'Cosmetic Innovation',
-    title: 'Beyond Bleaching: Laser Enamel Lightening vs. Traditional Trays',
-    excerpt: 'A comparative analysis of in-office activation protocols, sensitivity mitigation, and long-term chromatic stability.',
-    date: 'August 2026',
-    readTime: '5 min read',
-    author: 'Dr. Hassan',
-  },
-  {
-    id: '5',
-    category: 'newsletter',
-    categoryLabel: 'Clinical Newsletter #41',
-    title: 'Digital Occlusal Mapping: Preventing Veneer Fractures',
-    excerpt: 'Utilizing biometric bite force distribution sensors to protect high-end ceramic restorations under dynamic load.',
-    date: 'July 2026',
-    readTime: '4 min read',
-    author: 'Dr. Hassan',
-  },
-  {
-    id: '6',
-    category: 'perspectives',
-    categoryLabel: 'Patient Story',
-    title: 'Bridging Function & Elegance: Correcting Diastemas Seamlessly',
-    excerpt: 'How bespoke composite and porcelain design restored natural proportion and effortless speaking confidence.',
-    date: 'June 2026',
-    readTime: '7 min read',
-    author: 'Patient Narrative',
-  },
-];
+type LoadState = 'loading' | 'ready' | 'error';
 
 export default function JournalPage() {
-  const [activeTab, setActiveTab] = useState<'all' | 'blog' | 'newsletter' | 'perspectives'>('all');
+  const [posts, setPosts] = useState<Post[]>([]);
+  const [loadState, setLoadState] = useState<LoadState>('loading');
+  const [activeTopic, setActiveTopic] = useState('all');
 
-  const filteredArticles = activeTab === 'all'
-    ? ARTICLES
-    : ARTICLES.filter((a) => a.category === activeTab);
+  const loadPosts = useCallback(async () => {
+    setLoadState('loading');
+    const result = await fetchSanityPosts();
+    setPosts(result.data);
+    setLoadState(result.success ? 'ready' : 'error');
+  }, []);
+
+  useEffect(() => {
+    loadPosts();
+  }, [loadPosts]);
+
+  // Only offer topics that have at least one article
+  const topics = [...new Set(posts.map((post) => post.category))];
+  const visiblePosts =
+    activeTopic === 'all' ? posts : posts.filter((post) => post.category === activeTopic);
 
   return (
     <PageWrapper>
@@ -92,7 +39,8 @@ export default function JournalPage() {
           <div
             className="pointer-events-none absolute inset-0 opacity-40"
             style={{
-              background: 'radial-gradient(ellipse 65% 55% at 50% 30%, rgba(208, 184, 146, 0.15) 0%, transparent 70%)',
+              background:
+                'radial-gradient(ellipse 65% 55% at 50% 30%, rgba(208, 184, 146, 0.15) 0%, transparent 70%)',
             }}
             aria-hidden="true"
           />
@@ -105,103 +53,140 @@ export default function JournalPage() {
               Knowledge, Artistry &amp; <span className="italic text-[#D0B892]">Perspectives</span>
             </h1>
             <p className="mx-auto max-w-2xl font-body-md text-base leading-relaxed text-[#f0e8d8]/70 md:text-lg">
-              Delve into surgical methodologies, aesthetic philosophies, and real transformational narratives from our clinical practice.
+              Practical advice on dental care and treatment, written by Dr. Hassan.
             </p>
 
-            {/* Filter Tabs */}
-            <div className="mt-12 flex flex-wrap items-center justify-center gap-2 border-b border-[#D0B892]/20 pb-4">
-              {[
-                { id: 'all', label: 'All Articles' },
-                { id: 'blog', label: 'Blog & Articles' },
-                { id: 'newsletter', label: 'Weekly Newsletter' },
-                { id: 'perspectives', label: 'Patient Perspectives' },
-              ].map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setActiveTab(tab.id as typeof activeTab)}
-                  className={`relative rounded-full px-5 py-2 font-button text-xs font-semibold tracking-wider transition-all duration-300 ${
-                    activeTab === tab.id
-                      ? 'bg-[#D0B892] text-[#0f0d0b] shadow-[0_0_20px_rgba(208,184,146,0.3)]'
-                      : 'text-[#f0e8d8]/65 hover:text-[#D0B892]'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </div>
+            {topics.length > 1 && (
+              <div
+                role="group"
+                aria-label="Filter articles by topic"
+                className="mt-12 flex flex-wrap items-center justify-center gap-2 border-b border-[#D0B892]/20 pb-4"
+              >
+                {['all', ...topics].map((topic) => (
+                  <button
+                    key={topic}
+                    type="button"
+                    aria-pressed={activeTopic === topic}
+                    onClick={() => setActiveTopic(topic)}
+                    className={`relative rounded-full px-5 py-2 font-button text-xs font-semibold tracking-wider transition-all duration-300 ${
+                      activeTopic === topic
+                        ? 'bg-[#D0B892] text-[#0f0d0b] shadow-[0_0_20px_rgba(208,184,146,0.3)]'
+                        : 'text-[#f0e8d8]/65 hover:text-[#D0B892]'
+                    }`}
+                  >
+                    {topic === 'all' ? 'All Articles' : journalTopicLabel(topic)}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         </section>
 
-        {/* Articles Grid */}
-        <section className="section-padding bg-surface">
+        <section
+          className="section-padding bg-surface"
+          aria-live="polite"
+          aria-busy={loadState === 'loading'}
+        >
           <div className="container-main">
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-              {filteredArticles.map((article) => (
-                <article
-                  key={article.id}
-                  id={article.category}
-                  className="group flex flex-col justify-between rounded-2xl border border-outline-variant/30 bg-surface-container-lowest p-8 transition-all duration-300 hover:-translate-y-1 hover:border-gold-accent/50 hover:shadow-[0_12px_36px_rgba(208,184,146,0.14)]"
+            {loadState === 'loading' && (
+              <p className="py-16 text-center font-body-md text-on-surface-variant">
+                Loading articles…
+              </p>
+            )}
+
+            {loadState === 'error' && (
+              <div className="py-16 text-center">
+                <h2 className="mb-3 font-headline-md text-2xl text-charcoal-text">
+                  Articles could not be loaded
+                </h2>
+                <p className="mb-6 font-body-md text-on-surface-variant">
+                  Check your internet connection, then try again.
+                </p>
+                <button
+                  type="button"
+                  onClick={loadPosts}
+                  className="rounded-full bg-primary px-7 py-3 font-button text-sm text-on-primary transition-colors hover:bg-gold-accent hover:text-on-surface"
                 >
-                  <div>
-                    <div className="mb-4 flex items-center justify-between">
-                      <span className="font-label-caps text-[10px] font-bold uppercase tracking-widest text-primary">
-                        {article.categoryLabel}
-                      </span>
-                      <span className="font-body-md text-xs text-on-surface-variant">
-                        {article.readTime}
-                      </span>
+                  Try again
+                </button>
+              </div>
+            )}
+
+            {loadState === 'ready' && posts.length === 0 && (
+              <div className="py-16 text-center">
+                <h2 className="mb-3 font-headline-md text-2xl text-charcoal-text">
+                  New articles coming soon
+                </h2>
+                <p className="font-body-md text-on-surface-variant">
+                  Have a question now?{' '}
+                  <Link
+                    to="/contact"
+                    className="font-semibold text-primary underline underline-offset-4"
+                  >
+                    Contact the clinic
+                  </Link>
+                </p>
+              </div>
+            )}
+
+            <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+              {visiblePosts.map((post) => (
+                <article
+                  key={post._id}
+                  className="group relative flex flex-col overflow-hidden rounded-2xl border border-outline-variant/30 bg-surface-container-lowest transition-all duration-300 focus-within:border-gold-accent hover:-translate-y-1 hover:border-gold-accent/50 hover:shadow-[0_12px_36px_rgba(208,184,146,0.14)]"
+                >
+                  {post.coverImage?.asset && (
+                    <img
+                      src={urlForImage(post.coverImage).width(800).height(500).fit('crop').url()}
+                      alt={post.coverImage.alt ?? ''}
+                      width={800}
+                      height={500}
+                      loading="lazy"
+                      className="aspect-[8/5] w-full object-cover"
+                    />
+                  )}
+
+                  <div className="flex flex-1 flex-col justify-between p-8">
+                    <div>
+                      <div className="mb-4 flex items-center justify-between gap-4">
+                        <span className="font-label-caps text-[10px] font-bold uppercase tracking-widest text-primary">
+                          {journalTopicLabel(post.category)}
+                        </span>
+                        <span className="shrink-0 font-body-md text-xs text-on-surface-variant">
+                          {post.readTimeMinutes ?? 1} min read
+                        </span>
+                      </div>
+
+                      <h2 className="mb-3 font-headline-md text-xl text-charcoal-text transition-colors group-hover:text-primary">
+                        {/* The stretched link makes the whole card clickable */}
+                        <Link
+                          to={`/journal/${post.slug.current}`}
+                          className="after:absolute after:inset-0"
+                        >
+                          {post.title}
+                        </Link>
+                      </h2>
+
+                      <p className="mb-6 font-body-md text-sm leading-relaxed text-on-surface-variant">
+                        {post.excerpt}
+                      </p>
                     </div>
 
-                    <h2 className="mb-3 font-headline-md text-xl text-charcoal-text transition-colors group-hover:text-primary">
-                      {article.title}
-                    </h2>
-
-                    <p className="mb-6 font-body-md text-sm leading-relaxed text-on-surface-variant">
-                      {article.excerpt}
-                    </p>
-                  </div>
-
-                  <div className="flex items-center justify-between border-t border-outline-variant/20 pt-4 text-xs text-on-surface-variant">
-                    <span className="flex items-center gap-1.5 font-label-caps text-[11px]">
-                      <Calendar size={12} className="text-gold-accent" />
-                      {article.date}
-                    </span>
-                    <span className="inline-flex items-center gap-1 font-semibold text-primary transition-transform duration-300 group-hover:translate-x-1">
-                      Read Note <ArrowRight size={13} />
-                    </span>
+                    <div className="flex items-center justify-between border-t border-outline-variant/20 pt-4 text-xs text-on-surface-variant">
+                      <span className="flex items-center gap-1.5 font-label-caps text-[11px]">
+                        <Calendar size={12} className="text-gold-accent" aria-hidden="true" />
+                        {formatArticleDate(post.publishedAt)}
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="inline-flex items-center gap-1 font-semibold text-primary transition-transform duration-300 group-hover:translate-x-1"
+                      >
+                        Read article <ArrowRight size={13} />
+                      </span>
+                    </div>
                   </div>
                 </article>
               ))}
-            </div>
-
-            {/* Newsletter Subscription Box */}
-            <div id="newsletter" className="mt-20 overflow-hidden rounded-3xl border border-[#D0B892]/25 bg-[#0f0d0b] p-8 text-center text-[#f0e8d8] shadow-2xl md:p-14">
-              <div className="mx-auto max-w-2xl">
-                <span className="mb-3 inline-block rounded-full border border-[#D0B892]/30 bg-[#D0B892]/10 px-4 py-1 font-label-caps text-[10px] uppercase tracking-widest text-[#D0B892]">
-                  Clinical Digest
-                </span>
-                <h3 className="mb-4 font-display-lg text-2xl md:text-3xl text-[#f0e8d8]">
-                  Subscribe to the Dr. Hassan Newsletter
-                </h3>
-                <p className="mb-8 font-body-md text-sm leading-relaxed text-[#f0e8d8]/70">
-                  Receive curated case breakdowns, clinical insights, and patient care guidance directly in your inbox.
-                </p>
-                <form onSubmit={(e) => e.preventDefault()} className="mx-auto flex max-w-md flex-col gap-3 sm:flex-row">
-                  <input
-                    type="email"
-                    placeholder="Enter your email address"
-                    aria-label="Email address"
-                    className="flex-1 rounded-full border border-[#D0B892]/30 bg-[#1a1410] px-5 py-3 text-xs text-[#f0e8d8] placeholder:text-[#f0e8d8]/40 focus:border-[#D0B892] focus:outline-none"
-                  />
-                  <button
-                    type="submit"
-                    className="rounded-full bg-[#D0B892] px-7 py-3 font-button text-xs font-bold uppercase tracking-wider text-[#0f0d0b] transition-all hover:bg-[#e0caa4]"
-                  >
-                    Subscribe
-                  </button>
-                </form>
-              </div>
             </div>
           </div>
         </section>

@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Play,
@@ -16,6 +16,11 @@ import {
   Radio,
 } from 'lucide-react';
 import { clinicalExperiencesContent, type ClinicalExperienceItem } from '@/content';
+import { useSanityList } from '@/hooks/useSanityList';
+import { instagramEmbedUrl } from '@/lib/instagram';
+import { urlForImage } from '@/lib/sanity/image';
+import { fetchSanityReels } from '@/lib/sanity/services';
+import type { SanityReel } from '@/lib/sanity/types';
 import styles from './ClinicalExperiences.module.css';
 
 import makeoverReel from '@/assets/images/real/makeover_reel.mp4';
@@ -44,7 +49,46 @@ const VIDEO_CONFIG: Array<{ src: string; poster: string; instagramLabel: string 
   },
 ];
 
+interface ReelCard extends ClinicalExperienceItem {
+  videoSrc?: string;
+  poster?: string;
+  instagramLabel: string;
+  /** Built-in clips carry extra production labels that don't apply to the doctor's own reels. */
+  isBuiltIn: boolean;
+}
+
+const builtInCards: ReelCard[] = clinicalExperiencesContent.items.map((item, index) => {
+  const { src, poster, instagramLabel } = VIDEO_CONFIG[index] || VIDEO_CONFIG[0];
+  return { ...item, videoSrc: src, poster, instagramLabel, isBuiltIn: true };
+});
+
+function toReelCard(reel: SanityReel, index: number): ReelCard {
+  return {
+    id: reel._id,
+    caseNumber: String(index + 1).padStart(2, '0'),
+    badge: 'Instagram Reel',
+    location: 'ASH Aesthetics, 2nd Floor, GS Tower, Peshawar',
+    title: reel.title,
+    doctor: 'Dr. Hassan (BDS, RDS)',
+    subtitle: '',
+    description: reel.description ?? '',
+    tags: [],
+    type: reel.videoUrl ? 'video' : 'instagram',
+    instagramUrl: reel.instagramUrl,
+    embedUrl: instagramEmbedUrl(reel.instagramUrl),
+    inquiryCaseName: reel.title,
+    whatsappMessage: `Hello Dr. Hassan, I watched your video "${reel.title}" on your website and would like to book a consultation.`,
+    videoSrc: reel.videoUrl ?? undefined,
+    poster: reel.coverImage?.asset ? urlForImage(reel.coverImage).width(720).url() : undefined,
+    instagramLabel: 'Instagram',
+    isBuiltIn: false,
+  };
+}
+
 export function ClinicalExperiences() {
+  const reels = useSanityList<SanityReel>(fetchSanityReels);
+  const items = useMemo(() => (reels.length > 0 ? reels.map(toReelCard) : builtInCards), [reels]);
+
   // Track playback status per card index
   const [playingStates, setPlayingStates] = useState<boolean[]>([true, true, true]);
 
@@ -53,14 +97,12 @@ export function ClinicalExperiences() {
 
   // Active item for full-screen cinematic modal
   const [activeModalItem, setActiveModalItem] = useState<{
-    item: ClinicalExperienceItem;
+    item: ReelCard;
     videoSrc: string;
   } | null>(null);
 
   // Video element refs
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
-
-  const items = clinicalExperiencesContent.items;
 
   // Autoplay all videos muted on initial mount
   useEffect(() => {
@@ -83,7 +125,7 @@ export function ClinicalExperiences() {
         }
       }
     });
-  }, [activeAudioIndex]);
+  }, [activeAudioIndex, items]);
 
   // Synchronized audio toggle: unmuting one card mutes all other cards
   const toggleAudio = (index: number) => {
@@ -116,13 +158,16 @@ export function ClinicalExperiences() {
     if (!video) return;
 
     if (video.paused) {
-      video.play().then(() => {
-        setPlayingStates((prev) => {
-          const next = [...prev];
-          next[index] = true;
-          return next;
-        });
-      }).catch(() => {});
+      video
+        .play()
+        .then(() => {
+          setPlayingStates((prev) => {
+            const next = [...prev];
+            next[index] = true;
+            return next;
+          });
+        })
+        .catch(() => {});
     } else {
       video.pause();
       setPlayingStates((prev) => {
@@ -179,16 +224,12 @@ export function ClinicalExperiences() {
         {/* 3-Column Luxury Cinematic Grid */}
         <div className={styles.grid}>
           {items.map((item, index) => {
-            const config = VIDEO_CONFIG[index] || VIDEO_CONFIG[0];
+            const { videoSrc } = item;
             const isPlaying = playingStates[index] ?? true;
             const isAudioActive = activeAudioIndex === index;
 
             return (
-              <article
-                key={item.id}
-                className={styles.card}
-                aria-label={item.title}
-              >
+              <article key={item.id} className={styles.card} aria-label={item.title}>
                 {/* Architectural Gold Corner Accents */}
                 <div className={`${styles.corner} ${styles.cornerTL}`} aria-hidden="true" />
                 <div className={`${styles.corner} ${styles.cornerBR}`} aria-hidden="true" />
@@ -212,119 +253,148 @@ export function ClinicalExperiences() {
                       aria-label={`Open Instagram post for ${item.title}`}
                     >
                       <Instagram size={11} aria-hidden="true" />
-                      <span>{config.instagramLabel}</span>
+                      <span>{item.instagramLabel}</span>
                       <ExternalLink size={9} aria-hidden="true" />
                     </a>
                   )}
                 </div>
 
                 {/* Cinematic HD Video Stage */}
-                <div className={styles.mediaWrap}>
-                  <video
-                    ref={(el) => {
-                      videoRefs.current[index] = el;
-                    }}
-                    src={config.src}
-                    poster={config.poster}
-                    className={styles.mediaVideo}
-                    autoPlay
-                    loop
-                    muted={!isAudioActive}
-                    playsInline
-                    preload="auto"
-                    aria-label={`${item.title} live clinical demonstration`}
-                    onPlay={() => {
-                      setPlayingStates((prev) => {
-                        const next = [...prev];
-                        next[index] = true;
-                        return next;
-                      });
-                    }}
-                    onPause={() => {
-                      setPlayingStates((prev) => {
-                        const next = [...prev];
-                        next[index] = false;
-                        return next;
-                      });
-                    }}
+                {!videoSrc && item.embedUrl && (
+                  <iframe
+                    src={item.embedUrl}
+                    title={`Instagram reel: ${item.title}`}
+                    loading="lazy"
+                    allow="encrypted-media; picture-in-picture; fullscreen"
+                    className={styles.mediaEmbed}
                   />
+                )}
+                {videoSrc && (
+                  <div className={styles.mediaWrap}>
+                    <video
+                      ref={(el) => {
+                        videoRefs.current[index] = el;
+                      }}
+                      src={videoSrc}
+                      poster={item.poster}
+                      className={styles.mediaVideo}
+                      autoPlay
+                      loop
+                      muted={!isAudioActive}
+                      playsInline
+                      preload="auto"
+                      aria-label={`${item.title} live clinical demonstration`}
+                      onPlay={() => {
+                        setPlayingStates((prev) => {
+                          const next = [...prev];
+                          next[index] = true;
+                          return next;
+                        });
+                      }}
+                      onPause={() => {
+                        setPlayingStates((prev) => {
+                          const next = [...prev];
+                          next[index] = false;
+                          return next;
+                        });
+                      }}
+                    />
 
-                  {/* High-End Glassmorphism Video Overlay */}
-                  <div className={styles.mediaOverlay}>
-                    {/* Top Overlay Controls */}
-                    <div className={`${styles.mediaTopRow} ${styles.interactive}`}>
-                      <div className={styles.liveIndicator}>
-                        <Radio size={12} className={styles.liveIcon} aria-hidden="true" />
-                        <span>4K CLINICAL STREAM</span>
+                    {/* High-End Glassmorphism Video Overlay */}
+                    <div className={styles.mediaOverlay}>
+                      {/* Top Overlay Controls */}
+                      <div className={`${styles.mediaTopRow} ${styles.interactive}`}>
+                        {item.isBuiltIn ? (
+                          <div className={styles.liveIndicator}>
+                            <Radio size={12} className={styles.liveIcon} aria-hidden="true" />
+                            <span>4K CLINICAL STREAM</span>
+                          </div>
+                        ) : (
+                          <span />
+                        )}
+
+                        <div className={styles.topRightControls}>
+                          {/* Audio Toggle Button with Animated Soundwave */}
+                          <button
+                            type="button"
+                            onClick={() => toggleAudio(index)}
+                            className={`${styles.glassIconBtn} ${isAudioActive ? styles.audioActiveBtn : ''}`}
+                            aria-label={
+                              isAudioActive
+                                ? `Mute audio for ${item.title}`
+                                : `Unmute audio for ${item.title}`
+                            }
+                            title={isAudioActive ? 'Click to Mute' : 'Click for Live Audio'}
+                          >
+                            {isAudioActive ? (
+                              <>
+                                <div className={styles.soundWaves} aria-hidden="true">
+                                  <span className={styles.soundBar} />
+                                  <span className={styles.soundBar} />
+                                  <span className={styles.soundBar} />
+                                </div>
+                                <Volume2 size={13} aria-hidden="true" />
+                              </>
+                            ) : (
+                              <>
+                                <VolumeX size={13} aria-hidden="true" />
+                                <span className={styles.audioLabel}>Audio Off</span>
+                              </>
+                            )}
+                          </button>
+
+                          {/* Fullscreen Expand Lightbox Button */}
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setActiveModalItem({
+                                item,
+                                videoSrc,
+                              })
+                            }
+                            className={styles.glassIconBtn}
+                            aria-label={`Expand ${item.title} to full screen`}
+                            title="Full Cinematic View"
+                          >
+                            <Maximize2 size={13} aria-hidden="true" />
+                          </button>
+                        </div>
                       </div>
 
-                      <div className={styles.topRightControls}>
-                        {/* Audio Toggle Button with Animated Soundwave */}
+                      {/* Center Play / Pause Click Target */}
+                      <div className={`${styles.centerControl} ${styles.interactive}`}>
                         <button
                           type="button"
-                          onClick={() => toggleAudio(index)}
-                          className={`${styles.glassIconBtn} ${isAudioActive ? styles.audioActiveBtn : ''}`}
-                          aria-label={isAudioActive ? `Mute audio for ${item.title}` : `Unmute audio for ${item.title}`}
-                          title={isAudioActive ? 'Click to Mute' : 'Click for Live Audio'}
+                          onClick={() => togglePlay(index)}
+                          className={`${styles.playBtn} ${!isPlaying ? styles.playBtnVisible : ''}`}
+                          aria-label={
+                            isPlaying
+                              ? `Pause video for ${item.title}`
+                              : `Play video for ${item.title}`
+                          }
                         >
-                          {isAudioActive ? (
-                            <>
-                              <div className={styles.soundWaves} aria-hidden="true">
-                                <span className={styles.soundBar} />
-                                <span className={styles.soundBar} />
-                                <span className={styles.soundBar} />
-                              </div>
-                              <Volume2 size={13} aria-hidden="true" />
-                            </>
+                          {isPlaying ? (
+                            <Pause size={20} fill="#0f0d0b" />
                           ) : (
-                            <>
-                              <VolumeX size={13} aria-hidden="true" />
-                              <span className={styles.audioLabel}>Audio Off</span>
-                            </>
+                            <Play size={20} fill="#0f0d0b" />
                           )}
                         </button>
-
-                        {/* Fullscreen Expand Lightbox Button */}
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setActiveModalItem({
-                              item,
-                              videoSrc: config.src,
-                            })
-                          }
-                          className={styles.glassIconBtn}
-                          aria-label={`Expand ${item.title} to full screen`}
-                          title="Full Cinematic View"
-                        >
-                          <Maximize2 size={13} aria-hidden="true" />
-                        </button>
                       </div>
-                    </div>
 
-                    {/* Center Play / Pause Click Target */}
-                    <div className={`${styles.centerControl} ${styles.interactive}`}>
-                      <button
-                        type="button"
-                        onClick={() => togglePlay(index)}
-                        className={`${styles.playBtn} ${!isPlaying ? styles.playBtnVisible : ''}`}
-                        aria-label={isPlaying ? `Pause video for ${item.title}` : `Play video for ${item.title}`}
-                      >
-                        {isPlaying ? <Pause size={20} fill="#0f0d0b" /> : <Play size={20} fill="#0f0d0b" />}
-                      </button>
-                    </div>
-
-                    {/* Bottom Vignette Overlay */}
-                    <div className={styles.mediaBottomRow}>
-                      <div className={styles.mediaDoctorBadge}>
-                        <span>{item.doctor}</span>
-                      </div>
-                      <div className={styles.hdPill}>
-                        <span>FULL HD · 60FPS</span>
+                      {/* Bottom Vignette Overlay */}
+                      <div className={styles.mediaBottomRow}>
+                        <div className={styles.mediaDoctorBadge}>
+                          <span>{item.doctor}</span>
+                        </div>
+                        {item.isBuiltIn && (
+                          <div className={styles.hdPill}>
+                            <span>FULL HD · 60FPS</span>
+                          </div>
+                        )}
                       </div>
                     </div>
                   </div>
-                </div>
+                )}
 
                 {/* Editorial Information Body */}
                 <div className={styles.cardBody}>
@@ -334,17 +404,19 @@ export function ClinicalExperiences() {
                   </div>
 
                   <h3 className={styles.cardTitle}>{item.title}</h3>
-                  <p className={styles.cardSubtitle}>{item.subtitle}</p>
-                  <p className={styles.cardDesc}>{item.description}</p>
+                  {item.subtitle && <p className={styles.cardSubtitle}>{item.subtitle}</p>}
+                  {item.description && <p className={styles.cardDesc}>{item.description}</p>}
 
                   {/* Clinical Procedure Tags */}
-                  <div className={styles.tagList} aria-label="Clinical procedures covered">
-                    {item.tags.map((tag) => (
-                      <span key={tag} className={styles.tag}>
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
+                  {item.tags.length > 0 && (
+                    <div className={styles.tagList} aria-label="Clinical procedures covered">
+                      {item.tags.map((tag) => (
+                        <span key={tag} className={styles.tag}>
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  )}
 
                   {/* High-Conversion Action CTAs */}
                   <div className={styles.actionRow}>
@@ -383,10 +455,7 @@ export function ClinicalExperiences() {
           aria-label={activeModalItem.item.title}
           onClick={() => setActiveModalItem(null)}
         >
-          <div
-            className={styles.modalContent}
-            onClick={(e) => e.stopPropagation()}
-          >
+          <div className={styles.modalContent} onClick={(e) => e.stopPropagation()}>
             <button
               type="button"
               className={styles.modalCloseBtn}
@@ -417,7 +486,9 @@ export function ClinicalExperiences() {
 
               <h3 className={styles.modalTitle}>{activeModalItem.item.title}</h3>
               <p className={styles.modalSubtitle}>
-                {activeModalItem.item.doctor} · {activeModalItem.item.subtitle}
+                {[activeModalItem.item.doctor, activeModalItem.item.subtitle]
+                  .filter(Boolean)
+                  .join(' · ')}
               </p>
               <p className={styles.cardDesc}>{activeModalItem.item.description}</p>
 

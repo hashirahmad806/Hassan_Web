@@ -1,0 +1,11 @@
+# Glossary
+
+Words used for the website's content. Use these in the Studio, the website and conversation.
+
+- **Blog Article**: educational writing by the doctor, shown on the Journal page. Not a newsletter or a patient story.
+- **Topic**: the one dental subject an article belongs to, such as Dental Implants. Visitors filter articles by topic.
+- **Reel**: a single Instagram video the doctor has chosen to show on the Gallery page. The website does not copy new Instagram posts by itself.
+- **Before & After Case**: one treatment shown with a before photo and an after photo, published with the patient's permission.
+- **Patient Review**: a patient's own words with a star rating, published with their permission.
+- **Verified Patient**: someone the clinic confirms it has treated.
+- **Unpublished changes**: work saved in the Studio that visitors cannot see yet.
