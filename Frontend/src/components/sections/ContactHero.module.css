@@ -285,7 +285,7 @@
 
 @media (min-width: 768px) {
   .credInner {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
     padding: 1.5rem 2rem;
     gap: 2rem;
   }

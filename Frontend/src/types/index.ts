@@ -34,7 +34,6 @@ export interface DoctorProfile {
   name: string;
   title: string;
   rating: number;
-  ratingLabel: string;
   experienceLabel: string;
   quote: string;
   imageAlt: string;

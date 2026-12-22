@@ -88,7 +88,6 @@ const builtInCases: CaseView[] = caseStudies.map((item) => ({
 const builtInReviews: ReviewView[] = testimonials.map((t) => ({
   ...t,
   id: t.author,
-  badge: '5.0 · Verified Case',
 }));
 
 /** While someone is still filling in a form in the dashboard, the preview receives unfinished items. */

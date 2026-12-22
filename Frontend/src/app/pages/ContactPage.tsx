@@ -1,16 +1,9 @@
 import { Skeleton } from 'boneyard-js/react';
-import {
-  Phone,
-  Mail,
-  Star,
-  MessageCircle,
-  Sparkles,
-  CheckCircle2,
-  ArrowRight,
-} from 'lucide-react';
+import { Phone, Mail, Star, MessageCircle, Sparkles, CheckCircle2, ArrowRight } from 'lucide-react';
 import { Header, Footer, MobileStickyActions, PageWrapper } from '@/components/layout';
 import { ContactHero, ContactForm, LocationSection } from '@/components/sections';
 import { doctorProfile } from '@/content';
+import { EditHint } from '@/components/ui';
 import { editContact, editPage, itemPath } from '@/content/editFields';
 import { useContact, usePage } from '@/content/SiteContentProvider';
 import { formatPhoneLink, formatWhatsAppLink } from '@/utils';
@@ -225,41 +218,47 @@ export default function ContactPage() {
                     </p>
                   </div>
 
-                  {/* Card 4: Verified Patient Review */}
-                  <div
-                    className="relative overflow-hidden rounded-2xl p-6"
-                    style={{ background: 'linear-gradient(135deg, #1d1b18 0%, #33302d 100%)' }}
-                  >
+                  {/* Card 4: Patient review, once there is a real one */}
+                  {content.reviewText ? (
                     <div
-                      className="absolute -right-6 -top-6 h-24 w-24 rounded-full blur-2xl"
-                      style={{ background: 'rgba(208,184,146,0.12)' }}
-                      aria-hidden="true"
-                    />
-                    <div className="relative z-10">
-                      <div className="mb-3 flex text-gold-accent" aria-label="5 star rating">
-                        {[...Array(5)].map((_, i) => (
-                          <Star key={i} size={14} fill="currentColor" />
-                        ))}
-                      </div>
-                      <p
-                        className="mb-3 font-body-md text-sm italic leading-relaxed text-inverse-on-surface/85"
-                        {...edit('reviewText')}
-                      >
-                        &ldquo;{content.reviewText}&rdquo;
-                      </p>
-                      <div className="flex items-center justify-between text-xs">
-                        <span
-                          className="font-label-caps text-[10px] uppercase tracking-widest text-gold-accent"
-                          {...edit('reviewAuthor')}
+                      className="relative overflow-hidden rounded-2xl p-6"
+                      style={{ background: 'linear-gradient(135deg, #1d1b18 0%, #33302d 100%)' }}
+                    >
+                      <div
+                        className="absolute -right-6 -top-6 h-24 w-24 rounded-full blur-2xl"
+                        style={{ background: 'rgba(208,184,146,0.12)' }}
+                        aria-hidden="true"
+                      />
+                      <div className="relative z-10">
+                        <div className="mb-3 flex text-gold-accent" aria-label="5 star rating">
+                          {[...Array(5)].map((_, i) => (
+                            <Star key={i} size={14} fill="currentColor" />
+                          ))}
+                        </div>
+                        <p
+                          className="mb-3 font-body-md text-sm italic leading-relaxed text-inverse-on-surface/85"
+                          {...edit('reviewText')}
                         >
-                          — {content.reviewAuthor}
-                        </span>
-                        <span className="font-mono text-[11px] text-inverse-on-surface/50">
-                          Peshawar Clinic
-                        </span>
+                          &ldquo;{content.reviewText}&rdquo;
+                        </p>
+                        <div className="flex items-center justify-between text-xs">
+                          <span
+                            className="font-label-caps text-[10px] uppercase tracking-widest text-gold-accent"
+                            {...edit('reviewAuthor')}
+                          >
+                            {content.reviewAuthor && `— ${content.reviewAuthor}`}
+                          </span>
+                          <span className="font-mono text-[11px] text-inverse-on-surface/50">
+                            Peshawar Clinic
+                          </span>
+                        </div>
                       </div>
                     </div>
-                  </div>
+                  ) : (
+                    <EditHint edit={edit('reviewText')}>
+                      Click here to add the words of a real patient. Visitors do not see this box.
+                    </EditHint>
+                  )}
                 </aside>
               </div>
             </div>

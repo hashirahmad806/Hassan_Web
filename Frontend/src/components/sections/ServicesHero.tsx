@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useInView } from 'motion/react';
-import { ArrowRight, ChevronDown, Sparkles, Star } from 'lucide-react';
+import { ArrowRight, ChevronDown, Sparkles } from 'lucide-react';
 import { editPage, itemPath } from '@/content/editFields';
 import { photoSource } from '@/content/photoSource';
 import { usePage } from '@/content/SiteContentProvider';
@@ -220,21 +220,6 @@ export function ServicesHero() {
             <span className={styles.thumbLabel}>{item.title}</span>
           </motion.a>
         ))}
-
-        {/* Five-star trust badge */}
-        <motion.div
-          className={styles.trustBadge}
-          initial={{ opacity: 0, scale: 0.85 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.7, ease: EASE, delay: 0.8 }}
-        >
-          <div className={styles.trustStars}>
-            {Array.from({ length: 5 }).map((_, i) => (
-              <Star key={i} size={12} fill="#D0B892" color="#D0B892" />
-            ))}
-          </div>
-          <p className={styles.trustText}>Rated 5.0 by our patients</p>
-        </motion.div>
       </motion.div>
 
       {/* ── Scroll cue anchor ─────────────────────────────── */}

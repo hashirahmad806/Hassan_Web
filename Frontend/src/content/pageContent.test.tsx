@@ -56,6 +56,22 @@ describe('page content from the dashboard', () => {
     expect(screen.queryByText('Memberships')).toBeNull();
   });
 
+  it('makes no claims of its own, and shows a patient review only once there is one', async () => {
+    for (const Page of [ServicesPage, GalleryPage, ContactPage]) {
+      const { container, unmount } = await show(Page, null);
+      expect(container).not.toHaveTextContent(
+        /500\+|50\+|10k\+|5\.0|patient satisfaction|patient rating|verified patient/i,
+      );
+      expect(screen.queryByLabelText('5 star rating')).toBeNull();
+      unmount();
+    }
+    await show(ContactPage, {
+      contactPage: { reviewText: 'Kind and careful.', reviewAuthor: 'Sana, Peshawar' },
+    });
+    expect(screen.getByText(/Kind and careful\./)).toBeInTheDocument();
+    expect(screen.getByText(/Sana, Peshawar/)).toBeInTheDocument();
+  });
+
   it('shows treatments in the order the doctor chose and keeps footer links working', async () => {
     const { container } = await show(ServicesPage, {
       servicesPage: {

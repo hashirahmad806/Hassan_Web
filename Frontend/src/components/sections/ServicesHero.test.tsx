@@ -59,12 +59,10 @@ describe('ServicesHero', () => {
     expect(exploreLink).toHaveAttribute('href', '#treatment-directory');
   });
 
-  it('renders all three clinical stats', () => {
+  it('renders the clinical stats', () => {
     renderServicesHero();
     expect(screen.getByText('3+')).toBeInTheDocument();
     expect(screen.getByText('Years Expertise')).toBeInTheDocument();
-    expect(screen.getByText('500+')).toBeInTheDocument();
-    expect(screen.getByText('Successful Procedures')).toBeInTheDocument();
   });
 
   it('renders floating preview treatment cards with anchors', () => {
@@ -73,10 +71,5 @@ describe('ServicesHero', () => {
     expect(screen.getByText('Dental Implants')).toBeInTheDocument();
     expect(screen.getByText('Orthodontics')).toBeInTheDocument();
     expect(screen.getByText('Preventative Care')).toBeInTheDocument();
-  });
-
-  it('renders the 5-star trust badge', () => {
-    renderServicesHero();
-    expect(screen.getByText(/Rated 5\.0 by our patients/i)).toBeInTheDocument();
   });
 });

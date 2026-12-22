@@ -104,7 +104,6 @@ export const doctorProfile: DoctorProfile = {
   name: 'Dr. Hassan',
   title: 'Dentist',
   rating: 5,
-  ratingLabel: '5.0 PATIENT RATING',
   experienceLabel: '3+ YEARS EXPERIENCE',
   quote: '"Every smile I craft is a signature — a permanent mark of artistry and care."',
   imageAlt: 'Editorial portrait of Dr. Hassan in a luxury clinical setting.',

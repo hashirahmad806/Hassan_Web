@@ -63,7 +63,6 @@ const servicesPage = {
     'Curated specialized dental and aesthetic treatments designed to elevate your health and confidence in a serene, luxurious environment. Every procedure merges micro-surgical precision with biomimetic artistry.',
   heroStats: [
     { value: '3+', label: 'Years Expertise' },
-    { value: '500+', label: 'Successful Procedures' },
   ] as StatItem[],
   heroPhotos: [
     { title: 'Porcelain Veneers' },
@@ -246,8 +245,6 @@ const galleryPage = {
   heroText:
     'An archive of clinical excellence — complex oral rehabilitations, bespoke porcelain veneers, and full-arch restorations, each meticulously documented from first consultation to final reveal.',
   heroStats: [
-    { value: '50+', label: 'Cases Documented' },
-    { value: '100%', label: 'Patient Satisfaction' },
     { value: '4', label: 'Specialisms' },
   ] as StatItem[],
   heroPhotos: [
@@ -313,8 +310,6 @@ const contactPage = {
   heroButton: 'Reserve Consultation Suite',
   heroStats: [
     { value: '24h', label: 'Response Protocol', sub: 'Direct surgeon evaluation' },
-    { value: '5.0★', label: 'Patient Rating', sub: 'Uncompromising distinction' },
-    { value: '10k+', label: 'Smiles Sculpted', sub: 'Precision biomimetic artistry' },
     { value: '100%', label: 'Discretion & Privacy', sub: 'Confidential surgical intake' },
   ] as StatItem[],
   visitHeading: 'What to Expect at Your Visit',
@@ -335,9 +330,9 @@ const contactPage = {
         'Comprehensive treatment plan, transparent investment breakdown, and unhurried consultation directly with Dr. Hassan.',
     },
   ] as TextItem[],
-  reviewText:
-    "The consultation was unhurried, meticulous, and Dr. Hassan's attention to proportion is unmatched. My smile transformation exceeded every expectation.",
-  reviewAuthor: 'Verified Patient Review',
+  // Empty until the doctor adds the words of a real patient
+  reviewText: '',
+  reviewAuthor: '',
   locationLabel: 'Exclusive Clinical Sanctuary • Peshawar',
   locationHeading: 'The Architectural Sanctuary Where Precision Meets Discretion',
   locationText:
