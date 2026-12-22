@@ -1,6 +1,8 @@
 import { author } from './author'
 import { blockContent } from './blockContent'
+import { clinicContact } from './clinicContact'
 import { galleryCase } from './galleryCase'
+import { homePage } from './homePage'
 import { post } from './post'
 import { reel } from './reel'
 import { service } from './service'
@@ -10,7 +12,10 @@ import { scholarlyWork } from './scholarlyWork'
 import { academicHonor } from './academicHonor'
 
 export const schemaTypes = [
-  // Singleton settings
+  // Single documents
+  homePage,
+  clinicContact,
+  // Earlier settings document, no longer used by the website
   siteSettings,
   // Clinical content
   service,

@@ -15,12 +15,16 @@ import {
   X,
   Radio,
 } from 'lucide-react';
+import { useContact } from '@/content/SiteContentProvider';
 import { clinicalExperiencesContent, type ClinicalExperienceItem } from '@/content';
 import { useSanityList } from '@/hooks/useSanityList';
 import { instagramEmbedUrl } from '@/lib/instagram';
 import { urlForImage } from '@/lib/sanity/image';
+import { editable } from '@/lib/sanity/dashboard';
+import { reelsQuery } from '@/lib/sanity/queries';
 import { fetchSanityReels } from '@/lib/sanity/services';
 import type { SanityReel } from '@/lib/sanity/types';
+import { formatWhatsAppLink } from '@/utils';
 import styles from './ClinicalExperiences.module.css';
 
 import makeoverReel from '@/assets/images/real/makeover_reel.mp4';
@@ -86,7 +90,13 @@ function toReelCard(reel: SanityReel, index: number): ReelCard {
 }
 
 export function ClinicalExperiences() {
-  const reels = useSanityList<SanityReel>(fetchSanityReels);
+  const savedReels = useSanityList<SanityReel>(fetchSanityReels, reelsQuery);
+  // The dashboard preview also receives reels that are not filled in yet
+  const reels = useMemo(
+    () => savedReels.filter((reel) => reel.title && reel.instagramUrl),
+    [savedReels],
+  );
+  const { whatsapp } = useContact();
   const items = useMemo(() => (reels.length > 0 ? reels.map(toReelCard) : builtInCards), [reels]);
 
   // Track playback status per card index
@@ -229,7 +239,12 @@ export function ClinicalExperiences() {
             const isAudioActive = activeAudioIndex === index;
 
             return (
-              <article key={item.id} className={styles.card} aria-label={item.title}>
+              <article
+                key={item.id}
+                {...(reels.length > 0 && editable(item.id, 'reel', 'title'))}
+                className={styles.card}
+                aria-label={item.title}
+              >
                 {/* Architectural Gold Corner Accents */}
                 <div className={`${styles.corner} ${styles.cornerTL}`} aria-hidden="true" />
                 <div className={`${styles.corner} ${styles.cornerBR}`} aria-hidden="true" />
@@ -429,7 +444,7 @@ export function ClinicalExperiences() {
                     </Link>
 
                     <a
-                      href={`https://wa.me/923349295638?text=${encodeURIComponent(item.whatsappMessage)}`}
+                      href={formatWhatsAppLink(whatsapp, item.whatsappMessage)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className={styles.whatsappBtn}
@@ -503,7 +518,7 @@ export function ClinicalExperiences() {
                 </Link>
 
                 <a
-                  href={`https://wa.me/923349295638?text=${encodeURIComponent(activeModalItem.item.whatsappMessage)}`}
+                  href={formatWhatsAppLink(whatsapp, activeModalItem.item.whatsappMessage)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.whatsappBtn}

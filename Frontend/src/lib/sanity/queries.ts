@@ -292,3 +292,11 @@ export const academicHonorsQuery = `
   }
 `
 
+
+/**
+ * Homepage and contact details, each a single document edited by the client.
+ */
+export const siteContentQuery = `{
+  "home": *[_id == "homePage"][0],
+  "contact": *[_id == "clinicContact"][0]
+}`

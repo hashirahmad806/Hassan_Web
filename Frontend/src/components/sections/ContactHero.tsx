@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { motion, useInView } from 'motion/react';
 import { ArrowDown, MessageCircle } from 'lucide-react';
-import { siteConfig } from '@/content';
+import { useContact } from '@/content/SiteContentProvider';
 import { formatWhatsAppLink } from '@/utils';
 import heroVideo from '@/assets/images/real/hero_video.mp4';
 import styles from './ContactHero.module.css';
@@ -76,6 +76,7 @@ const CREDIBILITY_ITEMS = [
 ] as const;
 
 export function ContactHero() {
+  const siteConfig = useContact();
   const scrollToBooking = () => {
     const el = document.getElementById('booking-suite');
     if (el) {

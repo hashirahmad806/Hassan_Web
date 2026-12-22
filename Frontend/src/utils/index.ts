@@ -24,10 +24,10 @@ export function shouldDisableHeavyEffects(
 }
 
 /**
- * Formats a phone number for tel: links.
+ * Formats a phone number for tel: links, keeping the + that international numbers need.
  */
 export function formatPhoneLink(phone: string): string {
-  return `tel:${phone.replace(/\D/g, '')}`;
+  return `tel:${phone.replace(/[^\d+]/g, '')}`;
 }
 
 /**

@@ -3,7 +3,8 @@ import { defineConfig } from 'sanity'
 import { structureTool } from 'sanity/structure'
 import { homeTool } from './components/HomeTool'
 import { StudioIcon, StudioLogo } from './components/StudioLogo'
-import { deskStructure, HIDDEN_TYPES } from './deskStructure'
+import { deskStructure, HIDDEN_TYPES, SINGLE_TYPES } from './deskStructure'
+import { editWebsiteTool } from './editWebsite'
 import { schemaTypes } from './schemas'
 import { SITE_URL } from './siteUrl'
 
@@ -27,19 +28,30 @@ export default defineConfig({
   },
 
   plugins: [
+    editWebsiteTool,
     structureTool({
-      title: 'Content',
+      title: 'All content',
       structure: deskStructure,
     }),
     // Query tool for developers; not useful to the doctor
     ...(process.env.NODE_ENV === 'development' ? [visionTool()] : []),
   ],
 
+  // Team features that one person does not need
+  tasks: { enabled: false },
+  releases: { enabled: false },
+  scheduledPublishing: { enabled: false },
+
   // Home comes first so it is the screen the Studio opens on
   tools: (tools) => [homeTool, ...tools],
 
   document: {
-    newDocumentOptions: (options) => options.filter((option) => !HIDDEN_TYPES.includes(option.templateId)),
+    comments: { enabled: false },
+    newDocumentOptions: (options) => options.filter((option) => ![...HIDDEN_TYPES, ...SINGLE_TYPES].includes(option.templateId)),
+    actions: (actions, { schemaType }) =>
+      SINGLE_TYPES.includes(schemaType)
+        ? actions.filter(({ action }) => action && ['publish', 'discardChanges', 'restore'].includes(action))
+        : actions,
     productionUrl: async (previous, { document }) => {
       const slug = (document.slug as { current?: string } | undefined)?.current
       return document._type === 'post' && slug ? `${SITE_URL}/journal/${slug}` : previous

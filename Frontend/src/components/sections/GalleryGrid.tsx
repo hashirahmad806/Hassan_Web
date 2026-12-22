@@ -9,12 +9,16 @@ import {
   CheckCircle2,
   Phone,
 } from 'lucide-react';
-import { caseStudies, galleryCategories, testimonials, siteConfig } from '@/content';
+import { caseStudies, galleryCategories, testimonials } from '@/content';
+import { useContact } from '@/content/SiteContentProvider';
 import { useSanityList } from '@/hooks/useSanityList';
 import { urlForImage } from '@/lib/sanity/image';
+import { editable } from '@/lib/sanity/dashboard';
+import { galleryCasesQuery, testimonialsQuery } from '@/lib/sanity/queries';
 import { fetchSanityGalleryCases, fetchSanityTestimonials } from '@/lib/sanity/services';
 import type { GalleryCase, SanityTestimonial } from '@/lib/sanity/types';
 import { useGalleryStore } from '@/store';
+import { formatPhoneLink, formatWhatsAppLink } from '@/utils';
 import { ClinicalExperiences } from './ClinicalExperiences';
 import styles from './GalleryGrid.module.css';
 
@@ -83,6 +87,11 @@ const builtInReviews: ReviewView[] = testimonials.map((t) => ({
   badge: '5.0 · Verified Case',
 }));
 
+/** While someone is still filling in a form in the dashboard, the preview receives unfinished items. */
+const isCompleteCase = (item: GalleryCase) =>
+  Boolean(item.caseTitle && item.beforeImage?.asset && item.afterImage?.asset);
+const isCompleteReview = (review: SanityTestimonial) => Boolean(review.patientName && review.quote);
+
 function toCaseView(item: GalleryCase): CaseView {
   const photo = (image: GalleryCase['beforeImage'], label: string) => ({
     src: urlForImage(image).width(800).height(1000).fit('crop').url(),
@@ -123,10 +132,16 @@ function toReviewView(review: SanityTestimonial): ReviewView {
  * Filterable gallery grid for clinical case studies matching design specifications.
  */
 export function GalleryGrid() {
+  const siteConfig = useContact();
   const { activeCategory, setActiveCategory } = useGalleryStore();
 
-  const sanityCases = useSanityList<GalleryCase>(fetchSanityGalleryCases);
-  const sanityReviews = useSanityList<SanityTestimonial>(fetchSanityTestimonials);
+  const sanityCases = useSanityList<GalleryCase>(fetchSanityGalleryCases, galleryCasesQuery).filter(
+    isCompleteCase,
+  );
+  const sanityReviews = useSanityList<SanityTestimonial>(
+    fetchSanityTestimonials,
+    testimonialsQuery,
+  ).filter(isCompleteReview);
 
   // The built-in cases and reviews stay until the doctor adds the first one of each
   const hasSanityCases = sanityCases.length > 0;
@@ -205,11 +220,12 @@ export function GalleryGrid() {
             {filtered.map((item, index) => {
               const isEven = index % 2 === 0;
               const inquiryUrl = `/contact?case=${encodeURIComponent(item.reference)}&title=${encodeURIComponent(item.title)}&category=${encodeURIComponent(item.category)}`;
-              const whatsappInquiryUrl = `https://wa.me/923349295638?text=${encodeURIComponent(`Hello Dr. Hassan, I am viewing ${item.reference}: "${item.title}" (${item.category}) in your gallery and would like to inquire about a similar treatment consultation.`)}`;
+              const whatsappInquiryUrl = formatWhatsAppLink(siteConfig.whatsapp, `Hello Dr. Hassan, I am viewing ${item.reference}: "${item.title}" (${item.category}) in your gallery and would like to inquire about a similar treatment consultation.`);
 
               return (
                 <article
                   key={item.id}
+                  {...(hasSanityCases && editable(item.id, 'galleryCase', 'caseTitle'))}
                   className="group grid grid-cols-1 items-center gap-12 lg:grid-cols-12"
                 >
                   <div className={`lg:col-span-7 ${isEven ? '' : 'lg:order-2'}`}>
@@ -316,7 +332,11 @@ export function GalleryGrid() {
 
           <div className={styles.testimonialGrid}>
             {reviews.map((t) => (
-              <article key={t.id} className={styles.testimonialCard}>
+              <article
+                key={t.id}
+                {...(sanityReviews.length > 0 && editable(t.id, 'testimonial', 'patientName'))}
+                className={styles.testimonialCard}
+              >
                 <div className={`${styles.corner} ${styles.cornerTL}`} aria-hidden="true" />
                 <div className={`${styles.corner} ${styles.cornerBR}`} aria-hidden="true" />
                 <div className={styles.quoteWatermark} aria-hidden="true">
@@ -426,7 +446,10 @@ export function GalleryGrid() {
               </Link>
 
               <a
-                href="https://wa.me/923349295638?text=Hello%20Dr.%20Hassan%2C%20I%20reviewed%20your%20clinical%20cases%20in%20the%20gallery%20and%20would%20like%20to%20schedule%20a%20consultation%20at%20ASH%20Aesthetics%20GS%20Tower."
+                href={formatWhatsAppLink(
+                  siteConfig.whatsapp,
+                  'Hello Dr. Hassan, I reviewed your clinical cases in the gallery and would like to schedule a consultation at ASH Aesthetics GS Tower.',
+                )}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.whatsappActionBtn}
@@ -437,7 +460,7 @@ export function GalleryGrid() {
               </a>
 
               <a
-                href={`tel:${siteConfig.phone.replace(/[^0-9+]/g, '')}`}
+                href={formatPhoneLink(siteConfig.phone)}
                 className={styles.phoneActionBtn}
                 aria-label={`Call clinic desk at ${siteConfig.phone}`}
               >

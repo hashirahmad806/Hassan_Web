@@ -11,7 +11,9 @@ import {
 } from 'lucide-react';
 import { Header, Footer, MobileStickyActions, PageWrapper } from '@/components/layout';
 import { ContactHero, ContactForm, LocationSection } from '@/components/sections';
-import { siteConfig, doctorProfile } from '@/content';
+import { doctorProfile } from '@/content';
+import { editContact } from '@/content/editFields';
+import { useContact } from '@/content/SiteContentProvider';
 import { formatPhoneLink, formatWhatsAppLink } from '@/utils';
 import drHassanFounderImg from '@/assets/images/real/dr_hassan_founder_real.jpg';
 
@@ -45,6 +47,7 @@ const CLINICAL_ASSURANCES = [
  * Harmonized with the Aura Medical Aesthetic design system (cinematic obsidian, champagne gold, warm ivory).
  */
 export default function ContactPage() {
+  const siteConfig = useContact();
   return (
     <Skeleton name="contact" loading={false}>
       <PageWrapper>
@@ -102,6 +105,7 @@ export default function ContactPage() {
                     <div className="space-y-2.5">
                       <a
                         href={formatWhatsAppLink(siteConfig.whatsapp, siteConfig.whatsappMessage)}
+                        {...editContact('whatsapp')}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="group flex items-center justify-between rounded-xl border border-emerald-200/90 bg-emerald-50/70 p-3.5 transition-all duration-200 hover:border-emerald-300 hover:bg-emerald-50"
@@ -122,6 +126,7 @@ export default function ContactPage() {
 
                       <a
                         href={formatPhoneLink(siteConfig.phone)}
+                        {...editContact('phone')}
                         className="group flex items-center justify-between rounded-xl border border-outline-variant/30 bg-surface-container-low/40 p-3.5 transition-all duration-200 hover:border-gold-accent/50 hover:bg-gold-accent/5"
                       >
                         <div className="flex items-center gap-3">
@@ -140,6 +145,7 @@ export default function ContactPage() {
 
                       <a
                         href={`mailto:${siteConfig.email}`}
+                        {...editContact('email')}
                         className="group flex items-center justify-between rounded-xl border border-outline-variant/30 bg-surface-container-low/40 p-3.5 transition-all duration-200 hover:border-gold-accent/50 hover:bg-gold-accent/5"
                       >
                         <div className="flex items-center gap-3">

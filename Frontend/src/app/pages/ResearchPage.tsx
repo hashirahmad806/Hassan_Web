@@ -35,11 +35,12 @@ import {
   fetchSanityScholarlyWorks,
   fetchSanityAcademicHonors,
 } from '@/lib/sanity/services';
-import { siteConfig } from '@/content/siteContent';
+import { useContact } from '@/content/SiteContentProvider';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function ResearchPage() {
+  const siteConfig = useContact();
   const [papers, setPapers] = useState<ScholarlyWorkItem[]>(fallbackScholarlyWorks);
   const [honors, setHonors] = useState<AcademicHonorItem[]>(fallbackAcademicHonors);
   const [searchQuery, setSearchQuery] = useState('');

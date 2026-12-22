@@ -4,6 +4,8 @@ import { ArrowRight, Calendar } from 'lucide-react';
 import { Header, Footer, MobileStickyActions, PageWrapper } from '@/components/layout';
 import { formatArticleDate, journalTopicLabel } from '@/content/journalTopics';
 import { urlForImage } from '@/lib/sanity/image';
+import { editable, onDashboardEdit } from '@/lib/sanity/dashboard';
+import { postsQuery } from '@/lib/sanity/queries';
 import { fetchSanityPosts } from '@/lib/sanity/services';
 import type { Post } from '@/lib/sanity/types';
 
@@ -23,6 +25,11 @@ export default function JournalPage() {
 
   useEffect(() => {
     loadPosts();
+    return onDashboardEdit<Post[]>(postsQuery, {}, (data) => {
+      // Leave out articles that are still being filled in
+      setPosts((data ?? []).filter((post) => post.title && post.category && post.slug?.current));
+      setLoadState('ready');
+    });
   }, [loadPosts]);
 
   // Only offer topics that have at least one article
@@ -133,6 +140,7 @@ export default function JournalPage() {
               {visiblePosts.map((post) => (
                 <article
                   key={post._id}
+                  {...editable(post._id, 'post', 'title')}
                   className="group relative flex flex-col overflow-hidden rounded-2xl border border-outline-variant/30 bg-surface-container-lowest transition-all duration-300 focus-within:border-gold-accent hover:-translate-y-1 hover:border-gold-accent/50 hover:shadow-[0_12px_36px_rgba(208,184,146,0.14)]"
                 >
                   {post.coverImage?.asset && (

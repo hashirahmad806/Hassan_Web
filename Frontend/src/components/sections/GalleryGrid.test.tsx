@@ -80,4 +80,14 @@ describe('Gallery page content from Sanity', () => {
     expect(await screen.findByRole('heading', { name: 'Complete Smile Design' })).toBeInTheDocument();
     expect(screen.getByText(/E\.R\. \(Reference Case 042\)/)).toBeInTheDocument();
   });
+
+  it('leaves out a case or review that is still being filled in', async () => {
+    mockSanity({
+      galleryCase: [veneers, { _id: 'c3', caseTitle: 'No photos yet' }],
+      testimonial: [{ _id: 't1' }],
+    });
+    renderGrid();
+    expect(await screen.findByRole('heading', { name: 'Upper veneers' })).toBeInTheDocument();
+    expect(screen.queryByText('No photos yet')).not.toBeInTheDocument();
+  });
 });

@@ -18,7 +18,8 @@ import {
   MessageCircle,
   X,
 } from 'lucide-react';
-import { siteConfig, serviceOptions } from '@/content';
+import { serviceOptions } from '@/content';
+import { useContact } from '@/content/SiteContentProvider';
 import { submitAppointment } from '@/services';
 import { formatWhatsAppLink } from '@/utils';
 import type { AppointmentFormData } from '@/types';
@@ -54,6 +55,7 @@ const FEATURED_PROCEDURES: ProcedureOption[] = [
  * Conforms to the Aura Medical Aesthetic design system (champagne gold, Playfair Display, Inter).
  */
 export function ContactForm() {
+  const siteConfig = useContact();
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [searchParams, setSearchParams] = useSearchParams();
 

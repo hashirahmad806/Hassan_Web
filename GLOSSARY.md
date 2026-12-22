@@ -9,3 +9,6 @@ Words used for the website's content. Use these in the Studio, the website and c
 - **Patient Review**: a patient's own words with a star rating, published with their permission.
 - **Verified Patient**: someone the clinic confirms it has treated.
 - **Unpublished changes**: work saved in the Studio that visitors cannot see yet.
+- **Homepage**: the photos, headings, text and numbers on the first page of the website.
+- **Contact details**: the clinic's one phone number, WhatsApp number, address and opening hours, used on every page.
+- **Built-in content**: what the website shows when a box in the Studio is left empty.

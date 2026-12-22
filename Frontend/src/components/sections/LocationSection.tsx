@@ -19,6 +19,8 @@ import {
   ArrowUpRight,
 } from 'lucide-react';
 import { locationSectionContent } from '@/content';
+import { editContact, itemPath } from '@/content/editFields';
+import { useContact, type HoursItem } from '@/content/SiteContentProvider';
 import { formatPhoneLink, formatWhatsAppLink } from '@/utils';
 import clinicOperatoryImg from '@/assets/images/real/dr_hassan_clinic_portrait.jpg';
 import styles from './LocationSection.module.css';
@@ -33,6 +35,8 @@ export function LocationSection({
   className = '',
 }: LocationSectionProps) {
   const content = locationSectionContent;
+  const contact = useContact();
+  const hours: HoursItem[] = contact.hours.length > 0 ? contact.hours : content.hours;
   const [zoomLevel, setZoomLevel] = useState<number>(1);
   const [copied, setCopied] = useState<boolean>(false);
   const [activeTransit, setActiveTransit] = useState<string>(content.transits[0]?.id ?? '');
@@ -151,12 +155,12 @@ export function LocationSection({
                     </span>
                   </div>
 
-                  <h3 className="font-headline-md text-xl font-medium text-inverse-on-surface md:text-2xl">
-                    {content.residence.name}
+                  <h3 className="font-headline-md text-xl font-medium text-inverse-on-surface md:text-2xl" {...editContact('clinicName')}>
+                    {contact.clinicName}
                   </h3>
 
-                  <p className="mt-1 font-body-md text-sm text-inverse-on-surface/80 md:text-base">
-                    {content.residence.address}
+                  <p className="mt-1 font-body-md text-sm text-inverse-on-surface/80 md:text-base" {...editContact('fullAddress')}>
+                    {contact.fullAddress}
                   </p>
 
                   {/* Building Specs Bar */}
@@ -223,9 +227,10 @@ export function LocationSection({
               </div>
 
               <div className="divide-y divide-gold-accent/10">
-                {content.hours.map((slot) => (
+                {hours.map((slot) => (
                   <div
-                    key={slot.day}
+                    key={slot._key ?? slot.day}
+                    {...editContact(itemPath('hours', slot, 'time'))}
                     className="flex flex-col justify-between py-3 sm:flex-row sm:items-center"
                   >
                     <span className="font-body-md text-sm font-medium text-inverse-on-surface">
@@ -248,7 +253,8 @@ export function LocationSection({
             <div className="flex flex-col gap-3.5 sm:flex-row">
               {/* Primary Google Maps CTA */}
               <a
-                href={content.actions.googleMapsUrl}
+                href={contact.mapsUrl}
+                {...editContact('mapsUrl')}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`flex-1 inline-flex items-center justify-center gap-2.5 rounded-full px-6 py-3.5 font-button text-xs uppercase tracking-widest ${styles.primaryGoldButton}`}
@@ -259,7 +265,8 @@ export function LocationSection({
 
               {/* WhatsApp Concierge */}
               <a
-                href={formatWhatsAppLink(content.actions.phone)}
+                href={formatWhatsAppLink(contact.whatsapp)}
+                {...editContact('whatsapp')}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`inline-flex items-center justify-center gap-2 rounded-full px-5 py-3.5 font-label-button text-xs uppercase tracking-wider ${styles.secondaryOutlineButton}`}
@@ -271,7 +278,8 @@ export function LocationSection({
 
               {/* Direct Phone Dial */}
               <a
-                href={formatPhoneLink(content.actions.phone)}
+                href={formatPhoneLink(contact.phone)}
+                {...editContact('phone')}
                 className={`inline-flex items-center justify-center gap-2 rounded-full px-5 py-3.5 font-label-button text-xs uppercase tracking-wider ${styles.secondaryOutlineButton}`}
               >
                 <Phone size={15} className="text-gold-accent" />

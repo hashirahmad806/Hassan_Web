@@ -1,9 +1,10 @@
 import { useEffect } from 'react';
+import { formatPhoneLink } from '@/utils';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { Home, Sparkles, Calendar, ArrowRight, Compass, PhoneCall } from 'lucide-react';
 import { Header, Footer, MobileStickyActions, PageWrapper } from '@/components/layout';
-import { siteConfig } from '@/content';
+import { useContact } from '@/content/SiteContentProvider';
 
 interface QuickDestination {
   title: string;
@@ -43,6 +44,7 @@ const destinations: QuickDestination[] = [
  * Luxury 404 Page Not Found — architectural aesthetic with helpful navigation pathways.
  */
 export default function NotFoundPage() {
+  const siteConfig = useContact();
   useEffect(() => {
     const originalTitle = document.title;
     document.title = '404 - Page Not Located | Dr. Hassan Salman Aesthetic Dental Surgery';
@@ -190,7 +192,7 @@ export default function NotFoundPage() {
                   </span>
                 </div>
                 <a
-                  href={`tel:${siteConfig.phone.replace(/\s+/g, '')}`}
+                  href={formatPhoneLink(siteConfig.phone)}
                   className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-primary hover:text-on-primary-fixed-variant transition-colors underline-offset-4 hover:underline flex-shrink-0"
                 >
                   <span>{siteConfig.phone}</span>

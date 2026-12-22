@@ -1,11 +1,14 @@
 import { Phone, MessageCircle } from 'lucide-react';
-import { siteConfig } from '@/content';
+import { editContact } from '@/content/editFields';
+import { useContact } from '@/content/SiteContentProvider';
 import { formatPhoneLink, formatWhatsAppLink } from '@/utils';
 
 /**
  * Mobile sticky action bar + Desktop floating WhatsApp quick contact.
  */
 export function MobileStickyActions() {
+  const siteConfig = useContact();
+
   return (
     <>
       {/* Mobile sticky call/WhatsApp action bar */}
@@ -33,6 +36,7 @@ export function MobileStickyActions() {
       {/* Desktop Floating WhatsApp Quick Connect */}
       <a
         href={formatWhatsAppLink(siteConfig.whatsapp, siteConfig.whatsappMessage)}
+        {...editContact('whatsapp')}
         target="_blank"
         rel="noopener noreferrer"
         className="group fixed bottom-6 right-6 z-50 hidden md:inline-flex items-center gap-2.5 rounded-full bg-emerald-600 px-5 py-3.5 text-white shadow-[0_8px_24px_rgba(5,150,105,0.35)] transition-all duration-300 hover:bg-emerald-700 hover:shadow-[0_12px_32px_rgba(5,150,105,0.45)] hover:-translate-y-1"

@@ -6,6 +6,8 @@ import { ArticleBody } from '@/components/journal/ArticleBody';
 import { useLenis } from '@/hooks';
 import { formatArticleDate, journalTopicLabel } from '@/content/journalTopics';
 import { urlForImage } from '@/lib/sanity/image';
+import { editable, onDashboardEdit } from '@/lib/sanity/dashboard';
+import { postBySlugQuery } from '@/lib/sanity/queries';
 import { fetchSanityPostBySlug } from '@/lib/sanity/services';
 import type { PostWithBody } from '@/lib/sanity/types';
 
@@ -43,8 +45,13 @@ export default function ArticlePage() {
       setPost(result.data);
       setLoadState(result.success ? 'ready' : 'error');
     });
+    const stopLive = onDashboardEdit<PostWithBody>(postBySlugQuery, { slug }, (data) => {
+      setPost(data);
+      setLoadState('ready');
+    });
     return () => {
       isCurrent = false;
+      stopLive();
     };
   }, [slug, attempt]);
 
@@ -101,10 +108,16 @@ export default function ArticlePage() {
                   <p className="mb-4 font-label-caps text-xs uppercase tracking-widest text-primary">
                     {journalTopicLabel(post.category)}
                   </p>
-                  <h1 className="mb-6 break-words font-display-lg text-4xl leading-tight text-charcoal-text md:text-5xl">
+                  <h1
+                    className="mb-6 break-words font-display-lg text-4xl leading-tight text-charcoal-text md:text-5xl"
+                    {...editable(post._id, 'post', 'title')}
+                  >
                     {post.title}
                   </h1>
-                  <p className="mb-6 font-body-lg text-xl leading-relaxed text-on-surface-variant">
+                  <p
+                    className="mb-6 font-body-lg text-xl leading-relaxed text-on-surface-variant"
+                    {...editable(post._id, 'post', 'excerpt')}
+                  >
                     {post.excerpt}
                   </p>
                   <p className="font-body-md text-sm text-on-surface-variant">
@@ -115,6 +128,7 @@ export default function ArticlePage() {
 
                 {post.coverImage?.asset && (
                   <img
+                    {...editable(post._id, 'post', 'coverImage')}
                     src={urlForImage(post.coverImage).width(1536).height(864).fit('crop').url()}
                     alt={post.coverImage.alt ?? ''}
                     width={1536}
@@ -123,7 +137,11 @@ export default function ArticlePage() {
                   />
                 )}
 
-                {post.body && <ArticleBody value={post.body} />}
+                {post.body && (
+                  <div {...editable(post._id, 'post', 'body')}>
+                    <ArticleBody value={post.body} />
+                  </div>
+                )}
 
                 <div className="mt-16 rounded-2xl bg-[#0f0d0b] p-8 text-center text-[#f0e8d8]">
                   <h2 className="mb-5 font-headline-md text-2xl">

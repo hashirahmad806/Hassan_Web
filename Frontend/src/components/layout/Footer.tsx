@@ -12,14 +12,15 @@ import {
   ShieldCheck,
   ArrowRight,
 } from 'lucide-react';
-import { siteConfig } from '@/content';
-import { formatWhatsAppLink } from '@/utils';
+import { editContact, itemPath } from '@/content/editFields';
+import { useContact, type HoursItem } from '@/content/SiteContentProvider';
+import { formatPhoneLink, formatWhatsAppLink } from '@/utils';
 import styles from './Footer.module.css';
 
-const socialLinks = [
-  { href: siteConfig.socials.instagram, label: 'Instagram', Icon: Instagram },
-  { href: siteConfig.socials.facebook, label: 'Facebook', Icon: Facebook },
-  { href: siteConfig.socials.linkedin, label: 'LinkedIn', Icon: Linkedin },
+const builtInHours: HoursItem[] = [
+  { day: 'Mon – Fri', time: '09:00 AM – 07:00 PM' },
+  { day: 'Saturday', time: '10:00 AM – 06:00 PM' },
+  { day: 'Sunday', time: 'VIP By Appointment' },
 ];
 
 const clinicalDisciplines = [
@@ -50,6 +51,14 @@ export interface FooterProps {
  * Architectural luxury dark footer for Dr. Hassan's practice.
  */
 export function Footer({ hidePreFooter = false }: FooterProps = {}) {
+  const siteConfig = useContact();
+  const hours = siteConfig.hours.length > 0 ? siteConfig.hours : builtInHours;
+  const socialLinks = [
+    { href: siteConfig.socials.instagram, label: 'Instagram', Icon: Instagram },
+    { href: siteConfig.socials.facebook, label: 'Facebook', Icon: Facebook },
+    { href: siteConfig.socials.linkedin, label: 'LinkedIn', Icon: Linkedin },
+  ];
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -204,25 +213,27 @@ export function Footer({ hidePreFooter = false }: FooterProps = {}) {
                 <span>Surgery Hours</span>
               </div>
               <div className={styles.hoursList}>
-                <div className={styles.hoursRow}>
-                  <span>Mon – Fri:</span>
-                  <span className={styles.hoursValue}>09:00 AM – 07:00 PM</span>
-                </div>
-                <div className={styles.hoursRow}>
-                  <span>Saturday:</span>
-                  <span className={styles.hoursValue}>10:00 AM – 06:00 PM</span>
-                </div>
-                <div className={styles.hoursRow}>
-                  <span>Sunday:</span>
-                  <span className={styles.hoursVip}>VIP By Appointment</span>
-                </div>
+                {hours.map((slot) => (
+                  <div
+                    key={slot._key ?? slot.day}
+                    className={styles.hoursRow}
+                    {...editContact(itemPath('hours', slot, 'time'))}
+                  >
+                    <span>{slot.day}:</span>
+                    {/* Times contain digits; anything else is a note such as "By appointment" */}
+                    <span className={/\d/.test(slot.time) ? styles.hoursValue : styles.hoursVip}>
+                      {slot.time}
+                    </span>
+                  </div>
+                ))}
               </div>
             </div>
 
             {/* Direct contact list */}
             <div className={styles.contactList}>
               <a
-                href={`tel:${siteConfig.phone}`}
+                href={formatPhoneLink(siteConfig.phone)}
+                {...editContact('phone')}
                 className={styles.contactLink}
                 aria-label={`Call ${siteConfig.phone}`}
               >
@@ -234,6 +245,7 @@ export function Footer({ hidePreFooter = false }: FooterProps = {}) {
 
               <a
                 href={`mailto:${siteConfig.email}`}
+                {...editContact('email')}
                 className={styles.contactLink}
                 aria-label={`Email ${siteConfig.email}`}
               >
@@ -247,7 +259,7 @@ export function Footer({ hidePreFooter = false }: FooterProps = {}) {
                 <span className={styles.contactIconCircle} aria-hidden="true">
                   <MapPin size={12} />
                 </span>
-                <span>{siteConfig.address}</span>
+                <span {...editContact('address')}>{siteConfig.address}</span>
               </div>
             </div>
           </div>

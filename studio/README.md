@@ -4,7 +4,13 @@ A bespoke, production-grade Sanity v3 Content Management Studio tailored for **D
 
 ## What the doctor can manage
 
-The Studio opens on **Home**, with a button for each kind of content and a short guide to publishing.
+The Studio opens on **Home**. **Edit my website** shows the real website; clicking anything with a blue outline
+opens its box beside it. Changes show in the preview at once and reach visitors after **Publish**.
+
+| Form | Changes | Notes |
+| --- | --- | --- |
+| Homepage | Photos, headings, text, buttons and numbers on `/` | An empty box shows the website's built-in content. |
+| Contact details | Phone, WhatsApp, address, hours and social links on every page | Numbers start with `+` and the country code. |
 
 | Menu | Appears on | Notes |
 | --- | --- | --- |
@@ -16,6 +22,15 @@ The Studio opens on **Home**, with a button for each kind of content and a short
 
 The website's built-in videos, cases and reviews each stay until the first item of that kind is published, then
 they are replaced. Published changes can take up to two minutes to appear.
+
+### How click-to-edit works
+
+- `editWebsite.ts` sets up the editor (Sanity's Presentation tool) and which form belongs to which page.
+- The website marks editable parts with `editHome`, `editContact` and `editable` (`Frontend/src/content/editFields.ts`,
+  `Frontend/src/lib/sanity/dashboard.ts`). The marks and the editor code load only inside the Studio, never for visitors.
+- To make another homepage text editable, add it to `schemas/homePage.ts` and to `builtInHome` in
+  `Frontend/src/content/SiteContentProvider.tsx`; a test checks that the two match.
+- Local editing needs the website running on port 5173.
 
 `siteSettings` and `service` are in the schema but hidden from the menus (`HIDDEN_TYPES` in `deskStructure.ts`)
 because the website does not read them yet.

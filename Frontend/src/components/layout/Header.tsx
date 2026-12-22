@@ -2,10 +2,12 @@ import { useState, useRef, useEffect, useCallback } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, Phone, ArrowRight, ChevronDown, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
-import { mainNavItems, siteConfig } from '@/content';
+import { mainNavItems } from '@/content';
+import { editContact } from '@/content/editFields';
+import { useContact } from '@/content/SiteContentProvider';
 import { useUIStore } from '@/store';
 import { usePreloaderStore } from '@/store/preloaderStore';
-import { formatWhatsAppLink } from '@/utils';
+import { formatPhoneLink, formatWhatsAppLink } from '@/utils';
 import type { NavigationItem } from '@/types';
 import styles from './Header.module.css';
 
@@ -22,6 +24,7 @@ function isRouteActive(pathname: string, href: string): boolean {
  * and contextual dropdowns for Dr. Hassan Aesthetic Dental Surgery.
  */
 export function Header() {
+  const siteConfig = useContact();
   const { mobileMenuOpen, navScrolled, setMobileMenuOpen, setNavScrolled, toggleMobileMenu } =
     useUIStore();
   const hasSeenIntro = usePreloaderStore((s) => s.hasSeenIntro);
@@ -200,7 +203,8 @@ export function Header() {
         {/* ── Action Buttons (Right) ──────────────────────── */}
         <div className={styles.actions}>
           <a
-            href={`tel:${siteConfig.phone}`}
+            href={formatPhoneLink(siteConfig.phone)}
+            {...editContact('phone')}
             className={styles.phoneLink}
             aria-label={`Call clinic at ${siteConfig.phone}`}
           >
@@ -430,7 +434,7 @@ export function Header() {
 
               {/* Mobile Contact & Booking Actions */}
               <div className={styles.mobileContactRow}>
-                <a href={`tel:${siteConfig.phone}`} className={styles.mobileContactBtn}>
+                <a href={formatPhoneLink(siteConfig.phone)} className={styles.mobileContactBtn}>
                   <Phone size={12} aria-hidden="true" />
                   <span>Call Clinic</span>
                 </a>

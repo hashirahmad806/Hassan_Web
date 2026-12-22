@@ -2,7 +2,12 @@ import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useInView } from 'motion/react';
 import { CalendarCheck, ChevronRight, Star, BadgeCheck, Phone } from 'lucide-react';
-import { heroContent, doctorProfile, siteConfig, trustBadges } from '@/content';
+import { doctorProfile } from '@/content';
+import { editContact, editHome, itemPath } from '@/content/editFields';
+import { useContact, useHomeContent } from '@/content/SiteContentProvider';
+import { urlForImage } from '@/lib/sanity/image';
+import type { EditAttribute } from '@/lib/sanity/dashboard';
+import { formatPhoneLink } from '@/utils';
 import { usePreloaderStore } from '@/store/preloaderStore';
 import styles from './Hero.module.css';
 
@@ -12,15 +17,6 @@ import heroVideo from '@/assets/images/real/hero_video.mp4';
 /* ── Constants ──────────────────────────────────────────────── */
 const EASE = [0.22, 1, 0.36, 1] as const;
 const EASE_OUT = [0.16, 1, 0.3, 1] as const;
-
-const STATS = [
-  { value: '3+', label: 'Years', sub: 'Clinical Legacy' },
-  { value: '100+', label: 'Smiles', sub: 'Bespoke Smiles' },
-  { value: '5.0', label: 'Rating', sub: 'Patient Distinction' },
-  { value: 'AACD', label: 'Accreditation', sub: 'Certified Master' },
-] as const;
-
-const ACCREDITATIONS = ['BDS', 'AACD Member', 'FRACDS'];
 
 /* ── Word-mask animated text component ─────────────────────── */
 /**
@@ -32,17 +28,19 @@ function MaskedWords({
   className,
   baseDelay = 0,
   stagger = 0.09,
+  edit,
 }: {
   text: string;
   className?: string;
   baseDelay?: number;
   stagger?: number;
+  edit?: EditAttribute;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: '-10px' });
 
   return (
-    <span ref={ref} className={className} aria-label={text}>
+    <span ref={ref} className={className} aria-label={text} {...edit}>
       {text.split(' ').map((word, i) => (
         <span key={i} className={styles.wordClip}>
           <motion.span
@@ -93,15 +91,21 @@ function FadeReveal({
 export function Hero() {
   const hasSeenIntro = usePreloaderStore((s) => s.hasSeenIntro);
   const d = hasSeenIntro ? 0 : 0.7;
+  const home = useHomeContent();
+  const contact = useContact();
+  const photo = home.heroPhoto;
 
   return (
     <section className={styles.hero} aria-label="Hero">
-
       {/* ── Background ─────────────────────────────────── */}
       <div className={styles.bgLayer} aria-hidden="true">
         <div className={styles.bgBase} />
         <video
-          autoPlay loop muted playsInline preload="auto"
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
           className={styles.bgVideo}
           src={heroVideo}
         />
@@ -117,10 +121,8 @@ export function Hero() {
 
       {/* ── Main split grid ─────────────────────────── */}
       <div className={styles.splitGrid}>
-
         {/* LEFT column */}
         <div className={styles.leftCol}>
-
           {/* Availability tag */}
           <FadeReveal delay={d + 0.05}>
             <div className={styles.availTag}>
@@ -129,8 +131,12 @@ export function Hero() {
                 className={styles.availDot}
                 aria-label="Available"
               />
-              <span className={styles.availText}>Accepting New Patients</span>
-              <span className={styles.availCity}>· ASH Aesthetics, Peshawar</span>
+              <span className={styles.availText} {...editHome('heroNote')}>
+                {home.heroNote}
+              </span>
+              <span className={styles.availCity} {...editHome('heroPlace')}>
+                {home.heroPlace}
+              </span>
             </div>
           </FadeReveal>
 
@@ -148,7 +154,8 @@ export function Hero() {
               {/* Line 1 — mask-reveal word by word */}
               <h1 className={styles.headline}>
                 <MaskedWords
-                  text={heroContent.heading}
+                  text={home.heroHeading}
+                  edit={editHome('heroHeading')}
                   baseDelay={d + 0.15}
                   stagger={0.1}
                 />
@@ -156,7 +163,8 @@ export function Hero() {
               {/* Line 2 — gold italic, slightly offset stagger */}
               <div className={styles.headlineAccentWrap}>
                 <MaskedWords
-                  text={heroContent.headingAccent}
+                  text={home.heroHeadingAccent}
+                  edit={editHome('heroHeadingAccent')}
                   className={styles.headlineAccent}
                   baseDelay={d + 0.32}
                   stagger={0.1}
@@ -167,25 +175,31 @@ export function Hero() {
 
           {/* Subtitle with blur-fade */}
           <FadeReveal delay={d + 0.55} className={styles.subtitleWrap}>
-            <p className={styles.subtitle}>{heroContent.description}</p>
+            <p className={styles.subtitle} {...editHome('heroText')}>
+              {home.heroText}
+            </p>
           </FadeReveal>
 
           {/* CTAs */}
           <FadeReveal delay={d + 0.68} className={styles.ctaRow}>
             <Link to="/contact" className={styles.ctaPrimary}>
-              <span>{heroContent.primaryCta}</span>
+              <span {...editHome('heroButton')}>{home.heroButton}</span>
               <ChevronRight size={17} aria-hidden="true" />
             </Link>
-            <Link to={`tel:${siteConfig.phone}`} className={styles.ctaGhost}>
+            <a
+              href={formatPhoneLink(contact.phone)}
+              className={styles.ctaGhost}
+              {...editContact('phone')}
+            >
               <Phone size={14} aria-hidden="true" />
-              <span>{heroContent.secondaryCta}</span>
-            </Link>
+              <span {...editHome('heroCallButton')}>{home.heroCallButton}</span>
+            </a>
           </FadeReveal>
 
           {/* Accreditation pills */}
           <FadeReveal delay={d + 0.78} className={styles.accredRow}>
-            {ACCREDITATIONS.map((a) => (
-              <span key={a} className={styles.accredPill}>
+            {home.heroQualifications.map((a) => (
+              <span key={a} className={styles.accredPill} {...editHome('heroQualifications')}>
                 <BadgeCheck size={11} className={styles.accredIcon} aria-hidden="true" />
                 {a}
               </span>
@@ -194,10 +208,10 @@ export function Hero() {
 
           {/* Trust row */}
           <FadeReveal delay={d + 0.85} className={styles.trustRow}>
-            {trustBadges.map((b) => (
-              <span key={b.label} className={styles.trustItem}>
+            {home.heroHighlights.map((label) => (
+              <span key={label} className={styles.trustItem} {...editHome('heroHighlights')}>
                 <span className={styles.trustDash} aria-hidden="true" />
-                {b.label}
+                {label}
               </span>
             ))}
           </FadeReveal>
@@ -210,26 +224,36 @@ export function Hero() {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 1.1, ease: EASE, delay: d + 0.2 }}
         >
-          <div className={styles.portraitWrap}>
+          <div className={styles.portraitWrap} {...editHome('heroPhoto')}>
             <div className={`${styles.corner} ${styles.cornerTL}`} aria-hidden="true" />
             <div className={`${styles.corner} ${styles.cornerBR}`} aria-hidden="true" />
 
-            <img src={profileImg} alt={doctorProfile.imageAlt} className={styles.portraitImg} />
+            <img
+              src={
+                photo ? urlForImage(photo).width(900).height(1125).fit('crop').url() : profileImg
+              }
+              alt={photo ? (photo.alt ?? '') : doctorProfile.imageAlt}
+              className={styles.portraitImg}
+            />
 
             <div className={styles.portraitBadge}>
               <BadgeCheck size={11} className={styles.portraitBadgeIcon} aria-hidden="true" />
-              <span>Accredited AACD</span>
+              <span {...editHome('photoTagRight')}>{home.photoTagRight}</span>
             </div>
 
             <div className={styles.clinicChip}>
               <span className={styles.clinicDot} aria-hidden="true" />
-              <span>In Clinic Today</span>
+              <span {...editHome('photoTagLeft')}>{home.photoTagLeft}</span>
             </div>
 
             <div className={styles.portraitOverlay}>
               <div>
-                <p className={styles.portraitName}>{doctorProfile.name}</p>
-                <p className={styles.portraitTitle}>{doctorProfile.title}</p>
+                <p className={styles.portraitName} {...editHome('doctorName')}>
+                  {home.doctorName}
+                </p>
+                <p className={styles.portraitTitle} {...editHome('doctorTitle')}>
+                  {home.doctorTitle}
+                </p>
               </div>
               <div className={styles.portraitRating} aria-label={doctorProfile.ratingLabel}>
                 {Array.from({ length: 5 }).map((_, i) => (
@@ -239,24 +263,34 @@ export function Hero() {
               </div>
             </div>
           </div>
-
         </motion.div>
-
       </div>
 
       {/* ── STATS BAR — BOTTOM ──────────────────────── */}
       <FadeReveal delay={d + 0.9} className={styles.credBar}>
         <div className={styles.credBarInner}>
-          {STATS.map((s, i) => (
-            <div key={s.label} className={styles.credStat}>
-              <span className={styles.credStatSub}>{s.sub}</span>
+          {home.heroStats.map((s) => (
+            <div key={s._key ?? s.label} className={styles.credStat}>
+              <span className={styles.credStatSub} {...editHome(itemPath('heroStats', s, 'sub'))}>
+                {s.sub}
+              </span>
               <div className={styles.credStatRow}>
-                <span className={styles.credStatValue}>{s.value}</span>
-                {i === 2 && (
+                <span
+                  className={styles.credStatValue}
+                  {...editHome(itemPath('heroStats', s, 'value'))}
+                >
+                  {s.value}
+                </span>
+                {/rating/i.test(s.label) && (
                   <Star size={12} className={styles.credStarIcon} fill="currentColor" />
                 )}
               </div>
-              <span className={styles.credStatLabel}>{s.label}</span>
+              <span
+                className={styles.credStatLabel}
+                {...editHome(itemPath('heroStats', s, 'label'))}
+              >
+                {s.label}
+              </span>
             </div>
           ))}
           <Link to="/contact" className={styles.credBook} aria-label="Book consultation">
@@ -281,7 +315,6 @@ export function Hero() {
         />
         <span className={styles.scrollLabel}>Scroll</span>
       </motion.div>
-
     </section>
   );
 }

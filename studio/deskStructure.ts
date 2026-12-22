@@ -3,6 +3,8 @@ import {
   DocumentTextIcon,
   DocumentsIcon,
   EditIcon,
+  EnvelopeIcon,
+  HomeIcon,
   ImagesIcon,
   PlayIcon,
   StarIcon,
@@ -18,11 +20,25 @@ const API_VERSION = '2024-03-01'
  */
 export const HIDDEN_TYPES = ['siteSettings', 'service']
 
+/** Types with exactly one document, which can be edited but not added, copied or removed. */
+export const SINGLE_TYPES = ['homePage', 'clinicContact']
+
 /** The doctor's menu. Every item here appears on the website. */
 export const deskStructure: StructureResolver = (S) =>
   S.list()
     .title('Website Content')
     .items([
+      S.listItem()
+        .id('homepage')
+        .title('Homepage')
+        .icon(HomeIcon)
+        .child(S.document().schemaType('homePage').documentId('homePage').title('Homepage')),
+      S.listItem()
+        .id('contact')
+        .title('Contact details')
+        .icon(EnvelopeIcon)
+        .child(S.document().schemaType('clinicContact').documentId('clinicContact').title('Contact details')),
+      S.divider(),
       S.listItem()
         .id('articles')
         .title('Blog Articles')

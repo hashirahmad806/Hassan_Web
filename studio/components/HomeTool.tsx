@@ -1,24 +1,64 @@
-import { AddIcon, DocumentTextIcon, HomeIcon, ImagesIcon, LaunchIcon, PlayIcon, StarIcon } from '@sanity/icons'
+import {
+  AddIcon,
+  ClockIcon,
+  DocumentTextIcon,
+  EditIcon,
+  HomeIcon,
+  ImageIcon,
+  ImagesIcon,
+  LaunchIcon,
+  MobileDeviceIcon,
+  PlayIcon,
+  StarIcon,
+} from '@sanity/icons'
 import { Box, Button, Card, Container, Flex, Grid, Heading, Stack, Text } from '@sanity/ui'
 import type { ComponentType } from 'react'
 import { useEffect, useState } from 'react'
 import { useClient, type Tool } from 'sanity'
 import { IntentLink, useRouter } from 'sanity/router'
+import { editPath } from '../editWebsite'
 import { SITE_URL } from '../siteUrl'
 
-interface Section {
+/** Parts of the website that already exist: clicking opens the website with the right box beside it. */
+const changes: { title: string; description: string; path: string; icon: ComponentType }[] = [
+  {
+    title: 'Homepage photo',
+    description: 'The large photo at the top.',
+    path: editPath('/', { document: 'homePage', name: 'heroPhoto' }),
+    icon: ImageIcon,
+  },
+  {
+    title: 'Homepage text',
+    description: 'Heading, introduction, buttons and numbers.',
+    path: editPath('/', { document: 'homePage', name: 'heroHeading' }),
+    icon: EditIcon,
+  },
+  {
+    title: 'Phone & WhatsApp',
+    description: 'Changes on every page at once.',
+    path: editPath('/contact', { document: 'clinicContact', name: 'phone' }),
+    icon: MobileDeviceIcon,
+  },
+  {
+    title: 'Address & opening hours',
+    description: 'Contact page and bottom of every page.',
+    path: editPath('/contact', { document: 'clinicContact', name: 'address' }),
+    icon: ClockIcon,
+  },
+]
+
+/** Things the client adds one by one. */
+const additions: {
   type: string
   title: string
   description: string
   action: string
   listPath: string
   icon: ComponentType
-}
-
-const sections: Section[] = [
+}[] = [
   {
     type: 'post',
-    title: 'Blog Articles',
+    title: 'Blog articles',
     description: 'Shown on the Journal page.',
     action: 'Write an article',
     listPath: '/structure/articles;all',
@@ -26,23 +66,23 @@ const sections: Section[] = [
   },
   {
     type: 'reel',
-    title: 'Instagram Reels',
-    description: 'Shown on the Gallery page. Paste a link from Instagram.',
+    title: 'Instagram reels',
+    description: 'Shown on the Gallery page.',
     action: 'Add a reel',
     listPath: '/structure/reels',
     icon: PlayIcon,
   },
   {
     type: 'galleryCase',
-    title: 'Before & After Cases',
-    description: 'Shown on the Gallery page with both photos.',
+    title: 'Before & after cases',
+    description: 'Shown on the Gallery page.',
     action: 'Add a case',
     listPath: '/structure/cases',
     icon: ImagesIcon,
   },
   {
     type: 'testimonial',
-    title: 'Patient Reviews',
+    title: 'Patient reviews',
     description: 'Shown on the Gallery page.',
     action: 'Add a review',
     listPath: '/structure/reviews',
@@ -51,9 +91,9 @@ const sections: Section[] = [
 ]
 
 const steps = [
-  { title: '1. Add', text: 'Choose what to add and fill in the form. Your work saves by itself as you type.' },
-  { title: '2. Publish', text: 'Press the Publish button at the bottom of the form. Until then, only you can see it.' },
-  { title: '3. Check', text: 'Open your website. New content can take up to two minutes to appear.' },
+  { title: '1. Click', text: 'Click the part of your website you want to change.' },
+  { title: '2. Change', text: 'Type the new words or upload a new photo. Only you can see the change so far.' },
+  { title: '3. Publish', text: 'Press Publish. Visitors see the change within about two minutes.' },
 ]
 
 interface RecentDocument {
@@ -71,9 +111,15 @@ interface HomeData {
 const HOME_QUERY = `{
   "published": *[_type in $types && !(_id in path("drafts.**"))]{ _type },
   "recent": *[_type in $types] | order(_updatedAt desc)[0...10]{
-    _id, _type, _updatedAt, "title": coalesce(title, caseTitle, patientName)
+    _id, _type, _updatedAt, "title": select(
+      _type == "homePage" => "Homepage",
+      _type == "clinicContact" => "Contact details",
+      coalesce(title, caseTitle, patientName)
+    )
   }
 }`
+
+const TRACKED_TYPES = [...additions.map((addition) => addition.type), 'homePage', 'clinicContact']
 
 const publishedId = (id: string) => id.replace(/^drafts\./, '')
 
@@ -86,7 +132,7 @@ function Home() {
   useEffect(() => {
     let isCurrent = true
     client
-      .fetch<HomeData>(HOME_QUERY, { types: sections.map((section) => section.type) }, { perspective: 'raw' })
+      .fetch<HomeData>(HOME_QUERY, { types: TRACKED_TYPES }, { perspective: 'raw' })
       .then((result) => isCurrent && setData(result))
       .catch(() => isCurrent && setHasError(true))
     return () => {
@@ -109,7 +155,7 @@ function Home() {
                 Welcome, Dr. Hassan
               </Heading>
               <Text muted size={2}>
-                What would you like to add to your website?
+                What do you want to change?
               </Text>
             </Stack>
             <Button
@@ -119,12 +165,63 @@ function Home() {
               rel="noopener noreferrer"
               icon={LaunchIcon}
               mode="ghost"
-              text="Open website"
+              text="See website as visitors do"
             />
           </Flex>
 
+          <Card padding={[4, 4, 5]} radius={3} tone="primary" border>
+            <Flex align="center" justify="space-between" gap={4} wrap="wrap">
+              <Stack space={3} flex={1} style={{ minWidth: '16rem' }}>
+                <Heading as="h2" size={2}>
+                  Edit my website
+                </Heading>
+                <Text size={2}>See your real website and click anything with a blue outline to change it.</Text>
+              </Stack>
+              <Button
+                fontSize={2}
+                padding={4}
+                icon={EditIcon}
+                text="Open the editor"
+                tone="primary"
+                onClick={() => router.navigateUrl({ path: editPath('/') })}
+              />
+            </Flex>
+          </Card>
+
+          <Stack space={4}>
+            <Heading as="h2" size={1}>
+              Or go straight to
+            </Heading>
+            <Grid columns={[1, 2, 2, 4]} gap={3}>
+              {changes.map(({ title, description, path, icon: Icon }) => (
+                <Card
+                  key={title}
+                  as="button"
+                  border
+                  padding={4}
+                  radius={3}
+                  style={{ cursor: 'pointer', textAlign: 'left' }}
+                  onClick={() => router.navigateUrl({ path })}
+                >
+                  <Stack space={4}>
+                    <Text size={3}>
+                      <Icon />
+                    </Text>
+                    <Text weight="semibold">{title}</Text>
+                    <Text size={1} muted>
+                      {description}
+                    </Text>
+                  </Stack>
+                </Card>
+              ))}
+            </Grid>
+          </Stack>
+
+          <Heading as="h2" size={1}>
+            Add something new
+          </Heading>
           <Grid columns={[1, 1, 2]} gap={4}>
-            {sections.map(({ type, title, description, action, listPath, icon: Icon }) => {
+            {additions.map(({ type, title, description, action, listPath, icon: Icon }) => {
               const count = data?.published.filter((doc) => doc._type === type).length
               return (
                 <Card key={type} border padding={4} radius={3}>
@@ -232,5 +329,5 @@ function Home() {
   )
 }
 
-/** First screen of the Studio: what the doctor can add and how publishing works. */
+/** First screen of the Studio: what the client can change or add, and how publishing works. */
 export const homeTool: Tool = { name: 'home', title: 'Home', icon: HomeIcon, component: Home }
