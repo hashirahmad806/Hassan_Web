@@ -5,6 +5,16 @@ import { SiteContentProvider } from '@/content/SiteContentProvider';
 import { sanityClient } from '@/lib/sanity/client';
 import { Treatments } from './Treatments';
 
+// As if the page were shown inside the dashboard
+vi.mock('@/lib/sanity/dashboard', async (importOriginal) => {
+  const original = await importOriginal<typeof import('@/lib/sanity/dashboard')>();
+  return {
+    ...original,
+    editable: (id: string, type: string, path: string) =>
+      original.toEditAttribute(true, id, type, path),
+  };
+});
+
 const show = async (home: object | null, servicesPage: object | null = null) => {
   vi.spyOn(sanityClient, 'fetch').mockResolvedValue({ home, servicesPage } as never);
   const view = render(
@@ -63,5 +73,10 @@ describe('homepage services', () => {
       { treatmentGroups: [{ _key: 'other', title: 'Other' }] },
     );
     expect(card('Whitening')).toHaveAttribute('href', '/services');
+  });
+
+  it('opens the service for editing wherever its card is clicked in the dashboard', async () => {
+    await show({ services: [{ _key: 'a', title: 'Whitening' }] });
+    expect(card('Whitening').dataset.sanity).toContain('path=services:a;');
   });
 });

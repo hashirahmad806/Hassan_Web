@@ -72,6 +72,8 @@ export function Treatments() {
                 key={service._key ?? index}
                 to={groupHref(treatmentGroups, service.opens)}
                 data-reveal-card
+                // Without this, a click beside the text would leave the page being edited
+                {...editHome(itemPath('services', service))}
                 className={`group relative flex overflow-hidden rounded-2xl ${
                   isLarge
                     ? `min-h-[420px] items-end bg-[#14110e] text-white lg:min-h-[620px] ${
