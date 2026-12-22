@@ -1,4 +1,5 @@
 import { Brush, Award, ShieldCheck, Sparkles, HeartPulse } from 'lucide-react';
+import { EditHint } from '@/components/ui';
 import { editHome, itemPath } from '@/content/editFields';
 import { useHomeContent } from '@/content/SiteContentProvider';
 
@@ -57,22 +58,28 @@ export function AuraStandard() {
           })}
         </div>
 
-        <div className="mt-24 border-t border-outline-variant/30 pt-12 text-center">
-          <p className="mb-8 font-label-caps text-label-caps uppercase tracking-[0.2em] text-outline">
-            Professional Accreditations
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-8 opacity-70 grayscale transition-all duration-500 hover:grayscale-0 md:gap-16">
-            {accreditations.map((badge) => (
-              <div
-                key={badge}
-                {...editHome('accreditations')}
-                className="font-display-lg text-xl font-semibold text-primary"
-              >
-                {badge}
-              </div>
-            ))}
+        {accreditations.length > 0 ? (
+          <div className="mt-24 border-t border-outline-variant/30 pt-12 text-center">
+            <p className="mb-8 font-label-caps text-label-caps uppercase tracking-[0.2em] text-outline">
+              Professional Accreditations
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-8 opacity-70 grayscale transition-all duration-500 hover:grayscale-0 md:gap-16">
+              {accreditations.map((badge) => (
+                <div
+                  key={badge}
+                  {...editHome('accreditations')}
+                  className="font-display-lg text-xl font-semibold text-primary"
+                >
+                  {badge}
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
+        ) : (
+          <EditHint edit={editHome('accreditations')}>
+            Your professional accreditations appear here. Click to add the first one.
+          </EditHint>
+        )}
       </div>
     </section>
   );

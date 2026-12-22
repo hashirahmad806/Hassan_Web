@@ -4,7 +4,6 @@ import {
   Mail,
   Star,
   MessageCircle,
-  Award,
   Sparkles,
   CheckCircle2,
   ArrowRight,
@@ -219,10 +218,6 @@ export default function ContactPage() {
                         <p className="font-body-sm text-xs text-primary font-medium">
                           {doctorProfile.title}
                         </p>
-                        <div className="mt-1 flex items-center gap-1.5 font-label-caps text-[10px] uppercase tracking-wider text-muted-silver">
-                          <Award size={12} className="text-gold-accent" />
-                          <span>AACD Accredited Protocols</span>
-                        </div>
                       </div>
                     </div>
                     <p className="border-t border-outline-variant/20 pt-3.5 font-body-md text-xs italic leading-relaxed text-on-surface-variant">

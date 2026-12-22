@@ -2,7 +2,7 @@
  * Hero section — TDD tests at public behavioral seams.
  *
  * Seams under test:
- *  1. Stats strip renders all four architectural metrics
+ *  1. Stats strip renders the clinic's numbers
  *  2. Primary CTA ("Book Appointment") and secondary CTA are reachable
  *  3. Doctor name and title are rendered from siteContent
  *  4. Availability badge is visible
@@ -54,13 +54,21 @@ function renderHero() {
 }
 
 describe('Hero', () => {
-  it('renders all four architectural stats', () => {
+  it('renders the numbers bar', () => {
     renderHero();
     // The stats strip should show labels from STATS constant
     expect(screen.getAllByText('Years').length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText('Smiles')).toBeInTheDocument();
     expect(screen.getByText('Rating')).toBeInTheDocument();
-    expect(screen.getByText('Accreditation')).toBeInTheDocument();
+  });
+
+  it('claims no accreditation or membership until the client adds one', () => {
+    const { container } = renderHero();
+    expect(container).not.toHaveTextContent(/AACD|FRACDS|accredit|certified/i);
+    expect(screen.getByText('BDS')).toBeInTheDocument();
+    // No empty label is left on the photo: only the one on the left remains
+    expect(screen.getByText('In Clinic Today')).toBeInTheDocument();
+    expect(screen.queryByTestId('photo-tag-right')).toBeNull();
   });
 
   it('renders primary and secondary CTA buttons', () => {

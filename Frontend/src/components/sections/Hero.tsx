@@ -236,10 +236,12 @@ export function Hero() {
               className={styles.portraitImg}
             />
 
-            <div className={styles.portraitBadge}>
-              <BadgeCheck size={11} className={styles.portraitBadgeIcon} aria-hidden="true" />
-              <span {...editHome('photoTagRight')}>{home.photoTagRight}</span>
-            </div>
+            {home.photoTagRight && (
+              <div className={styles.portraitBadge} data-testid="photo-tag-right">
+                <BadgeCheck size={11} className={styles.portraitBadgeIcon} aria-hidden="true" />
+                <span {...editHome('photoTagRight')}>{home.photoTagRight}</span>
+              </div>
+            )}
 
             <div className={styles.clinicChip}>
               <span className={styles.clinicDot} aria-hidden="true" />

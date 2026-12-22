@@ -1,7 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import {
   aboutContent,
-  accreditations,
   auraStandard,
   ctaContent,
   doctorProfile,
@@ -39,18 +38,18 @@ export interface HoursItem {
   note?: string;
 }
 
-const builtInHome = {
+export const builtInHome = {
   heroPhoto: null as SanityImage | null,
   heroNote: 'Accepting New Patients',
   heroPlace: '· ASH Aesthetics, Peshawar',
   photoTagLeft: 'In Clinic Today',
-  photoTagRight: 'Accredited AACD',
+  photoTagRight: '',
   heroHeading: heroContent.heading as string,
   heroHeadingAccent: heroContent.headingAccent as string,
   heroText: heroContent.description as string,
   heroButton: heroContent.primaryCta as string,
   heroCallButton: heroContent.secondaryCta as string,
-  heroQualifications: ['BDS', 'AACD Member', 'FRACDS'],
+  heroQualifications: ['BDS'],
   heroHighlights: trustBadges.map((badge) => badge.label),
   doctorName: doctorProfile.name,
   doctorTitle: doctorProfile.title,
@@ -58,7 +57,6 @@ const builtInHome = {
     { value: '3+', label: 'Years', sub: 'Clinical Legacy' },
     { value: '100+', label: 'Smiles', sub: 'Bespoke Smiles' },
     { value: '5.0', label: 'Rating', sub: 'Patient Distinction' },
-    { value: 'AACD', label: 'Accreditation', sub: 'Certified Master' },
   ] as StatItem[],
   philosophyLabel: 'Our Philosophy',
   philosophyHeading: 'The Aura Standard',
@@ -66,7 +64,8 @@ const builtInHome = {
     title,
     description,
   })) as TextItem[],
-  accreditations: [...accreditations],
+  /** Empty until the client adds accreditations he can prove. */
+  accreditations: [] as string[],
   aboutPhoto: null as SanityImage | null,
   aboutLabel: aboutContent.label as string,
   aboutHeading: aboutContent.heading as string,

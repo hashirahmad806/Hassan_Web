@@ -110,7 +110,7 @@ export function Footer({ hidePreFooter = false }: FooterProps = {}) {
       {/* ── 2. Main Architectural Footer Columns ────────────────── */}
       <div className={styles.mainContent}>
         <div className={styles.columnsGrid}>
-          {/* Brand & Accreditations Column */}
+          {/* Brand Column */}
           <div className={styles.brandCol}>
             <Link to="/" className={styles.brandLink} aria-label="Dr. Hassan Clinic Home">
               <div className={styles.brandTitleRow}>
@@ -136,10 +136,6 @@ export function Footer({ hidePreFooter = false }: FooterProps = {}) {
               <span className={styles.trustChip}>
                 <ShieldCheck size={11} aria-hidden="true" />
                 Biomimetic Protocols
-              </span>
-              <span className={styles.trustChip}>
-                <ShieldCheck size={11} aria-hidden="true" />
-                AACD Member
               </span>
             </div>
 

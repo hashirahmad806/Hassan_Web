@@ -57,7 +57,7 @@ export const mainNavItems: NavigationItem[] = [
       {
         label: 'Credentials & Training',
         href: '/about#credentials',
-        description: 'AACD Accreditation, BDS & Surgical Masteries',
+        description: 'Degrees, training and memberships',
       },
       {
         label: 'Ash Aesthetics — The Clinic',
@@ -246,7 +246,6 @@ export const auraStandard = [
   },
 ];
 
-export const accreditations = ['AACD', 'ADA Member', 'FAGD', 'ICOI Fellow'];
 
 export const treatments: Treatment[] = [
   {
