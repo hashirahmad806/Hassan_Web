@@ -168,8 +168,6 @@ export const aboutContent = {
   ctaLabel: 'Discover His Journey',
   stats: [
     { value: '3+', label: 'Years Expertise' },
-    { value: '10k+', label: 'Smiles Created' },
-    { value: '99%', label: 'Patient Satisfaction' },
   ],
   imageAlt: 'Photograph of Dr. Hassan Salman in clinical attire in his modern operatory suite.',
 } as const;
