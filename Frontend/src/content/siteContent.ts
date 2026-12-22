@@ -762,6 +762,7 @@ export const serviceOptions = [
   'Oral Surgery',
 ];
 
+// Lists stay empty until the doctor has confirmed each fact
 export const aboutDetailed = {
   hero: {
     heading: 'A Legacy of Clinical Excellence.',
@@ -770,86 +771,10 @@ export const aboutDetailed = {
     paragraph2:
       'His unwavering commitment to continuous education keeps him at the forefront of medical advancements, while his passion for mentoring junior surgeons ensures a legacy of excellence for generations to come.',
   },
-  distinctions: [
-    {
-      title: 'Board Certified Dental Surgeon',
-      description:
-        'Recognized excellence in advanced dental and aesthetic surgical procedures.',
-      icon: 'verified',
-    },
-    {
-      title: 'Fellow of ICOI',
-      description:
-        'International Congress of Oral Implantologists fellow, demonstrating mastery.',
-      icon: 'workspace_premium',
-    },
-    {
-      title: 'Pioneer in Laser Dentistry',
-      description:
-        'Early adopter and innovator in minimally invasive aesthetic treatments.',
-      icon: 'psychiatry',
-    },
-    {
-      title: 'Global Speaker',
-      description:
-        'International lecturer on Smile Design and facial aesthetics harmony.',
-      icon: 'public',
-    },
-  ],
-  timeline: [
-    {
-      year: '2003',
-      title: 'Doctorate of Dental Surgery',
-      description:
-        'Graduated with top honors, establishing the foundation for a career in surgical excellence.',
-    },
-    {
-      year: '2008',
-      title: 'NYU Specialized Training',
-      description:
-        'Completed advanced specialization in Veneers and Cosmetic Dentistry at New York University.',
-    },
-    {
-      year: '2012',
-      title: 'Aura Clinic Established',
-      description:
-        'Opened the flagship aesthetic clinic, creating a restorative sanctuary for patients.',
-    },
-    {
-      year: '2023',
-      title: 'Lifetime Achievement Award',
-      description:
-        'Recognized globally for contributions to laser aesthetic dentistry and mentorship.',
-    },
-  ],
-  education: [
-    {
-      title: 'Doctorate of Dental Surgery (DDS)',
-      institution: 'University of Medical Sciences',
-    },
-    {
-      title: 'Specialized Training in Veneers',
-      institution: 'New York University (NYU)',
-    },
-    {
-      title: 'Advanced Facial Aesthetics Certification',
-      institution: 'London Institute of Aesthetics',
-    },
-  ],
-  memberships: [
-    {
-      title: 'American Dental Association (ADA)',
-      role: 'Active Member',
-    },
-    {
-      title: 'American Academy of Cosmetic Dentistry (AACD)',
-      role: 'Accredited Member',
-    },
-    {
-      title: 'International Congress of Oral Implantologists',
-      role: 'Fellow',
-    },
-  ],
+  distinctions: [] as { title: string; description: string; icon: string }[],
+  timeline: [] as { year: string; title: string; description: string }[],
+  education: [] as { title: string; institution: string }[],
+  memberships: [] as { title: string; role: string }[],
   philosophy: {
     heading: 'Artistry Meets Medicine.',
     paragraph1:

@@ -26,7 +26,6 @@ import { Header, Footer, MobileStickyActions, PageWrapper } from '@/components/l
 import {
   fallbackScholarlyWorks,
   fallbackAcademicHonors,
-  academicStats,
   researchCategories,
   type ScholarlyWorkItem,
   type AcademicHonorItem,
@@ -212,26 +211,11 @@ export default function ResearchPage() {
                 Elevating aesthetic dental surgery beyond intuition. Grounded in peer-reviewed clinical research, biomimetic material sciences, and BDS surgical excellence.
               </p>
 
-              {/* Stats Bar */}
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8 pt-8 border-t border-outline-variant/30 mt-10">
-                {academicStats.map((stat) => (
-                  <div
-                    key={stat.label}
-                    className="p-4 rounded-xl bg-surface-container-low/80 border border-outline-variant/20 text-center"
-                  >
-                    <div className="font-display-lg text-2xl md:text-3xl font-semibold text-gold-accent">
-                      {stat.value}
-                    </div>
-                    <div className="font-label-caps text-xs text-on-surface-variant mt-1 uppercase tracking-wider">
-                      {stat.label}
-                    </div>
-                  </div>
-                ))}
-              </div>
             </div>
           </section>
 
           {/* ── 2. BDS Academic Honors & Distinctions ─────────────────── */}
+          {honors.length > 0 && (
           <section className="container-main py-12 md:py-16 animate-research-section">
             <div className="mb-10 text-center md:text-left flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div>
@@ -280,12 +264,12 @@ export default function ResearchPage() {
                     <span className="inline-flex items-center gap-1 text-gold-accent font-medium">
                       <ShieldCheck size={14} /> {honor.awardTypeLabel}
                     </span>
-                    <span className="italic">Verified Record</span>
                   </div>
                 </div>
               ))}
             </div>
           </section>
+          )}
 
           {/* ── 3. Research Publications Repository ──────────────────── */}
           <section className="container-main py-12 md:py-20 animate-research-section" id="publications">

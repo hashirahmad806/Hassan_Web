@@ -66,22 +66,16 @@ describe('ResearchPage', () => {
     ).toBeDefined();
   });
 
-  it('renders BDS achievements and honors section', () => {
+  it('shows only papers whose DOI is registered to the doctor, and no unproven awards', () => {
     render(
       <MemoryRouter>
         <ResearchPage />
       </MemoryRouter>
     );
 
-    expect(
-      screen.getByText(/BDS Achievements & Academic Honors/i)
-    ).toBeDefined();
-    expect(
-      screen.getByText(/Bachelor of Dental Surgery \(BDS\) - First Class Honours/i)
-    ).toBeDefined();
-    expect(
-      screen.getByText(/Academic Gold Medal in Restorative & Aesthetic Dental Surgery/i)
-    ).toBeDefined();
+    expect(screen.getAllByRole('article')).toHaveLength(3);
+    expect(screen.queryByText(/Gold Medal/i)).toBeNull();
+    expect(screen.queryByText(/Academic Citations/i)).toBeNull();
   });
 
   it('renders publication cards and allows live search filtering', () => {
@@ -93,20 +87,20 @@ describe('ResearchPage', () => {
 
     // Initial papers should be rendered
     expect(
-      screen.getByText(/Clinical Longevity and Marginal Adaptation of Ultra-Thin Ceramic Laminate Veneers/i)
+      screen.getByRole('heading', { name: /Enamel Defects Among Orphanage Children/i })
     ).toBeDefined();
 
     // Type a query that matches only one paper
     const searchInput = screen.getByPlaceholderText(/Search by title, topic, co-author, or journal.../i);
-    fireEvent.change(searchInput, { target: { value: 'Implant' } });
+    fireEvent.change(searchInput, { target: { value: 'chairside' } });
 
     expect(
-      screen.getByText(/Digital Emergence Profile Conditioning in Anterior Dental Implants/i)
+      screen.getByRole('heading', { name: /Chairside Challenges in Dentistry/i })
     ).toBeDefined();
 
-    // Ceramic laminate veneer paper should be filtered out
+    // The other papers should be filtered out
     expect(
-      screen.queryByText(/Clinical Longevity and Marginal Adaptation of Ultra-Thin Ceramic Laminate Veneers/i)
+      screen.queryByRole('heading', { name: /Enamel Defects Among Orphanage Children/i })
     ).toBeNull();
   });
 

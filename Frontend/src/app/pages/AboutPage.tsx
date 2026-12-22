@@ -118,6 +118,7 @@ export default function AboutPage() {
           </section>
 
           {/* Distinctions Section */}
+          {distinctions.length > 0 && (
           <section className="container-main py-16 md:py-24 animate-section">
             <div className="mb-16 text-center">
               <h2 className="mb-4 font-headline-lg text-headline-lg-mobile tracking-tight text-primary md:text-headline-lg">
@@ -148,13 +149,15 @@ export default function AboutPage() {
               })}
             </div>
           </section>
+          )}
 
           {/* 20-Year Timeline Section */}
+          {timeline.length > 0 && (
           <section className="bg-surface-container-low py-16 md:py-24 animate-section">
             <div className="container-main">
               <div className="mb-16 text-center">
                 <h2 className="mb-4 font-headline-lg text-headline-lg-mobile tracking-tight text-primary md:text-headline-lg">
-                  A 20-Year Journey
+                  My Journey
                 </h2>
                 <p className="mx-auto max-w-2xl font-body-md text-on-surface-variant">
                   A timeline of dedication, innovation, and clinical mastery.
@@ -220,9 +223,11 @@ export default function AboutPage() {
               </div>
             </div>
           </section>
+          )}
 
           {/* Credentials Section */}
           <section id="credentials" className="container-main py-16 md:py-24 animate-section">
+            {education.length + memberships.length > 0 && (
             <div className="grid grid-cols-1 gap-12 md:grid-cols-2 animate-stagger-container">
               <div className="animate-stagger-item rounded-2xl border border-outline-variant/30 bg-surface-container-highest p-8 md:p-12 transition-colors duration-500 hover:border-gold-accent/30">
                 <h3 className="mb-6 flex items-center gap-3 font-display-lg text-2xl text-primary">
@@ -268,18 +273,19 @@ export default function AboutPage() {
                 </ul>
               </div>
             </div>
+            )}
 
             {/* Academic & Research Spotlight Callout */}
             <div className="mt-8 rounded-2xl border border-gold-accent/40 bg-gradient-to-r from-surface-container to-surface-container-highest p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
               <div className="space-y-1 text-center md:text-left">
                 <span className="inline-flex items-center gap-1.5 font-label-caps text-xs uppercase tracking-[0.15em] text-gold-accent">
-                  <Award size={14} /> BDS Academic Distinction &amp; Research
+                  <Award size={14} /> Research
                 </span>
                 <h4 className="font-display-lg text-xl md:text-2xl text-primary">
-                  Peer-Reviewed Papers, Clinical Trials &amp; Honors
+                  Published Research
                 </h4>
                 <p className="font-body-md text-sm text-on-surface-variant max-w-xl">
-                  Explore Dr. Hassan&apos;s published dental surgery studies, operative longevity research, and academic medals conferred during his BDS tenure.
+                  Read the dental research papers Dr. Hassan has contributed to.
                 </p>
               </div>
               <Link
