@@ -19,8 +19,8 @@ import {
   ArrowUpRight,
 } from 'lucide-react';
 import { locationSectionContent } from '@/content';
-import { editContact, itemPath } from '@/content/editFields';
-import { useContact, type HoursItem } from '@/content/SiteContentProvider';
+import { editContact, editPage, itemPath } from '@/content/editFields';
+import { useContact, usePage, type HoursItem } from '@/content/SiteContentProvider';
 import { formatPhoneLink, formatWhatsAppLink } from '@/utils';
 import clinicOperatoryImg from '@/assets/images/real/dr_hassan_clinic_portrait.jpg';
 import styles from './LocationSection.module.css';
@@ -36,6 +36,8 @@ export function LocationSection({
 }: LocationSectionProps) {
   const content = locationSectionContent;
   const contact = useContact();
+  const { locationLabel, locationHeading, locationText } = usePage('contactPage');
+  const edit = editPage('contactPage');
   const hours: HoursItem[] = contact.hours.length > 0 ? contact.hours : content.hours;
   const [zoomLevel, setZoomLevel] = useState<number>(1);
   const [copied, setCopied] = useState<boolean>(false);
@@ -109,20 +111,26 @@ export function LocationSection({
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
             </span>
-            <span className="font-label-caps text-[11px] uppercase tracking-[0.2em] text-gold-accent">
-              {content.eyebrow}
+            <span className="font-label-caps text-[11px] uppercase tracking-[0.2em] text-gold-accent" {...edit('locationLabel')}>
+              {locationLabel}
             </span>
           </div>
 
           {/* Editorial Display Heading */}
-          <h2 className="font-display-lg text-headline-lg-mobile text-inverse-on-surface md:text-headline-lg">
-            {content.heading.split('Precision')[0]}
-            <span className="italic text-gold-accent">Precision</span>
-            {content.heading.split('Precision')[1] || ' Meets Discretion'}
+          <h2 className="font-display-lg text-headline-lg-mobile text-inverse-on-surface md:text-headline-lg" {...edit('locationHeading')}>
+            {locationHeading.split(/(Precision)/).map((part, index) =>
+              part === 'Precision' ? (
+                <span key={index} className="italic text-gold-accent">
+                  {part}
+                </span>
+              ) : (
+                part
+              ),
+            )}
           </h2>
 
-          <p className="mt-4 font-body-lg text-base leading-relaxed text-inverse-on-surface/75 md:text-lg">
-            {content.subheading}
+          <p className="mt-4 font-body-lg text-base leading-relaxed text-inverse-on-surface/75 md:text-lg" {...edit('locationText')}>
+            {locationText}
           </p>
         </header>
 

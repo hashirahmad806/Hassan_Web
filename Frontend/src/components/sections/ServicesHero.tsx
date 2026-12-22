@@ -2,6 +2,11 @@ import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useInView } from 'motion/react';
 import { ArrowRight, ChevronDown, Sparkles, Star } from 'lucide-react';
+import { editPage, itemPath } from '@/content/editFields';
+import { photoSource } from '@/content/photoSource';
+import { usePage } from '@/content/SiteContentProvider';
+import { groupId } from '@/content/treatmentGroups';
+import type { EditAttribute } from '@/lib/sanity/dashboard';
 import styles from './ServicesHero.module.css';
 
 import protoCase1 from '@/assets/images/real/proto_case1.jpg';
@@ -22,17 +27,19 @@ function MaskedWords({
   className,
   baseDelay = 0,
   stagger = 0.08,
+  edit,
 }: {
   text: string;
   className?: string;
   baseDelay?: number;
   stagger?: number;
+  edit?: EditAttribute;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: '-10px' });
 
   return (
-    <span ref={ref} className={className} aria-label={text}>
+    <span ref={ref} className={className} aria-label={text} {...edit}>
       {text.split(' ').map((word, i) => (
         <span key={i} className={styles.wordClip}>
           <motion.span
@@ -75,22 +82,25 @@ function FadeReveal({
   );
 }
 
-/* ── Preview service cards ────────────────────────────────── */
-const PREVIEW_SERVICES = [
-  { src: protoCase1, label: 'Porcelain Veneers', targetId: '#cosmetic' },
-  { src: protoCase4, label: 'Dental Implants', targetId: '#restorative' },
-  { src: serviceOrthodontics, label: 'Orthodontics', targetId: '#treatment-directory' },
-  { src: serviceGeneralCare, label: 'Preventative Care', targetId: '#preventative' },
-];
+const edit = editPage('servicesPage');
 
-const CLINICAL_STATS = [
-  { value: '3+', label: 'Years Expertise' },
-  { value: '500+', label: 'Successful Procedures' },
-
-];
+/** Photos used until the client uploads his own. */
+const builtInPhotos = [protoCase1, protoCase4, serviceOrthodontics, serviceGeneralCare];
 
 /* ── ServicesHero Component ──────────────────────────────── */
 export function ServicesHero() {
+  const content = usePage('servicesPage');
+  const { heroStats, treatmentGroups } = content;
+  const previews = content.heroPhotos.flatMap((item, index) => {
+    const src = photoSource(item, index, builtInPhotos);
+    if (!src) return [];
+    const group = treatmentGroups.find(
+      ({ title, treatments }) =>
+        title === item.title || treatments?.some((treatment) => treatment.title === item.title),
+    );
+    return [{ ...item, src, target: `#${(group && groupId(group)) ?? 'treatment-directory'}` }];
+  });
+
   return (
     <header className={styles.hero}>
       {/* ── Ambient Background Video Layer ────────────────── */}
@@ -119,16 +129,22 @@ export function ServicesHero() {
         <FadeReveal delay={0.1}>
           <div className={styles.labelTag}>
             <Sparkles size={11} className={styles.labelIcon} aria-hidden="true" />
-            <span>Treatment Portfolio · Dr. Hassan Salman</span>
+            <span {...edit('heroLabel')}>{content.heroLabel}</span>
           </div>
         </FadeReveal>
 
         {/* Cinematic Headline */}
         <h1 className={styles.headline}>
-          <MaskedWords text="The Craft " baseDelay={0.18} stagger={0.1} />
+          <MaskedWords
+            text={content.heroHeading}
+            baseDelay={0.18}
+            stagger={0.1}
+            edit={edit('heroHeading')}
+          />
           <br aria-hidden="true" />
           <MaskedWords
-            text="  of Dentistry"
+            text={content.heroHeadingAccent}
+            edit={edit('heroHeadingAccent')}
             baseDelay={0.34}
             stagger={0.08}
             className={styles.headlineAccent}
@@ -137,10 +153,8 @@ export function ServicesHero() {
 
         {/* Editorial Subtitle */}
         <FadeReveal delay={0.56}>
-          <p className={styles.subtitle}>
-            Curated specialized dental and aesthetic treatments designed to elevate your health and
-            confidence in a serene, luxurious environment. Every procedure merges micro-surgical
-            precision with biomimetic artistry.
+          <p className={styles.subtitle} {...edit('heroText')}>
+            {content.heroText}
           </p>
         </FadeReveal>
 
@@ -158,11 +172,15 @@ export function ServicesHero() {
 
         {/* Clinical Excellence Metrics */}
         <FadeReveal delay={0.78} className={styles.statsRow}>
-          {CLINICAL_STATS.map((s, i) => (
-            <div key={s.label} className={styles.stat}>
-              <span className={styles.statValue}>{s.value}</span>
-              <span className={styles.statLabel}>{s.label}</span>
-              {i < CLINICAL_STATS.length - 1 && (
+          {heroStats.map((s, i) => (
+            <div key={s._key ?? i} className={styles.stat}>
+              <span className={styles.statValue} {...edit(itemPath('heroStats', s, 'value'))}>
+                {s.value}
+              </span>
+              <span className={styles.statLabel} {...edit(itemPath('heroStats', s, 'label'))}>
+                {s.label}
+              </span>
+              {i < heroStats.length - 1 && (
                 <span className={styles.statDivider} aria-hidden="true" />
               )}
             </div>
@@ -178,10 +196,11 @@ export function ServicesHero() {
         transition={{ duration: 1.1, ease: EASE, delay: 0.25 }}
         aria-label="Preview of specialized treatments"
       >
-        {PREVIEW_SERVICES.map((item, i) => (
+        {previews.map((item, i) => (
           <motion.a
-            key={item.label}
-            href={item.targetId}
+            key={item._key ?? i}
+            href={item.target}
+            {...edit(itemPath('heroPhotos', item, 'photo'))}
             className={styles.thumbItem}
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -190,7 +209,7 @@ export function ServicesHero() {
             <div className={styles.thumbImgWrap}>
               <img
                 src={item.src}
-                alt={`${item.label} treatment preview`}
+                alt={item.photo?.alt ?? ''}
                 className={styles.thumbImg}
                 loading="eager"
               />
@@ -198,7 +217,7 @@ export function ServicesHero() {
               <div className={`${styles.corner} ${styles.cornerTL}`} aria-hidden="true" />
               <div className={`${styles.corner} ${styles.cornerBR}`} aria-hidden="true" />
             </div>
-            <span className={styles.thumbLabel}>{item.label}</span>
+            <span className={styles.thumbLabel}>{item.title}</span>
           </motion.a>
         ))}
 

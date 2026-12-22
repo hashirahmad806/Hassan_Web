@@ -1,3 +1,5 @@
+import { pageNames } from '@/content/pageContent'
+
 /**
  * Production GROQ Queries for Dr. Hassan BDS Clinic Website
  */
@@ -216,87 +218,25 @@ export const reelsQuery = `
   }
 `
 
-/**
- * Fetch all peer-reviewed research papers and publications
- */
-export const scholarlyWorksQuery = `
-  *[_type == "scholarlyWork"] | order(year desc, order asc, publicationDate desc) {
-    _id,
-    _type,
-    title,
-    slug,
-    journal,
-    publicationDate,
-    year,
-    category,
-    authors,
-    abstract,
-    doi,
-    pdfFile {
-      asset-> {
-        _id,
-        url,
-        originalFilename,
-        size
-      }
-    },
-    "pdfUrl": pdfFile.asset->url,
-    citations,
-    isFeatured,
-    order
+/** Everything on the Research page, newest first */
+export const researchQuery = `{
+  "papers": *[_type == "scholarlyWork"] | order(year desc, _createdAt desc) {
+    _id, title, authors, journal, year, topic, abstract, link, citation,
+    "pdfUrl": pdfFile.asset->url
+  },
+  "posts": *[_type == "researchPost"] | order(coalesce(date, _createdAt) desc) {
+    _id, title, link, kind, date, text, image { asset, crop, hotspot, alt }
+  },
+  "awards": *[_type == "academicHonor"] | order(year desc, _createdAt desc) {
+    _id, title, institution, year, text, certificate { asset, crop, hotspot, alt }
   }
-`
+}`
 
 /**
- * Fetch featured spotlight publications
- */
-export const featuredScholarlyWorksQuery = `
-  *[_type == "scholarlyWork" && isFeatured == true] | order(year desc, order asc)[0...4] {
-    _id,
-    _type,
-    title,
-    slug,
-    journal,
-    publicationDate,
-    year,
-    category,
-    authors,
-    abstract,
-    doi,
-    "pdfUrl": pdfFile.asset->url,
-    citations,
-    order
-  }
-`
-
-/**
- * Fetch BDS academic honors, medals, and distinctions
- */
-export const academicHonorsQuery = `
-  *[_type == "academicHonor"] | order(year desc, order asc) {
-    _id,
-    _type,
-    title,
-    awardType,
-    institution,
-    year,
-    citation,
-    credentialDoc {
-      asset->,
-      crop,
-      hotspot,
-      alt
-    },
-    "credentialDocUrl": credentialDoc.asset->url,
-    order
-  }
-`
-
-
-/**
- * Homepage and contact details, each a single document edited by the client.
+ * Text and photos of every page and the contact details, each a single document edited by the client.
  */
 export const siteContentQuery = `{
   "home": *[_id == "homePage"][0],
-  "contact": *[_id == "clinicContact"][0]
+  "contact": *[_id == "clinicContact"][0],
+  ${pageNames.map((name) => `"${name}": *[_id == "${name}"][0]`).join(',\n  ')}
 }`

@@ -168,6 +168,9 @@
   overflow: hidden;
   vertical-align: bottom;
   margin-right: 0.3em;
+  /* Room for letters that hang down, such as g and y */
+  padding-bottom: 0.18em;
+  margin-bottom: -0.12em;
 }
 
 .wordInner {

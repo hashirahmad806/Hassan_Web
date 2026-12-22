@@ -12,35 +12,12 @@ import {
 import { Header, Footer, MobileStickyActions, PageWrapper } from '@/components/layout';
 import { ContactHero, ContactForm, LocationSection } from '@/components/sections';
 import { doctorProfile } from '@/content';
-import { editContact } from '@/content/editFields';
-import { useContact } from '@/content/SiteContentProvider';
+import { editContact, editPage, itemPath } from '@/content/editFields';
+import { useContact, usePage } from '@/content/SiteContentProvider';
 import { formatPhoneLink, formatWhatsAppLink } from '@/utils';
 import drHassanFounderImg from '@/assets/images/real/dr_hassan_founder_real.jpg';
 
-const CONSULTATION_STEPS = [
-  {
-    step: '01',
-    title: 'Facial & Smile Digital Mapping',
-    desc: 'Ultra-high-definition photographic protocol & facial symmetry scan to analyze your unique anatomical proportions.',
-  },
-  {
-    step: '02',
-    title: '3D Biomimetic Smile Simulation',
-    desc: 'Preview and fine-tune your potential veneer or restorative smile design before any clinical procedure commences.',
-  },
-  {
-    step: '03',
-    title: 'Bespoke Surgical Blueprint',
-    desc: 'Comprehensive treatment plan, transparent investment breakdown, and unhurried consultation directly with Dr. Hassan.',
-  },
-];
-
-const CLINICAL_ASSURANCES = [
-  'Discreet VIP Admissions',
-  'Class-100 Sterile Surgical Suite',
-  'Swiss Leica Micro-Optics',
-  'Dedicated Valet & Private Lift',
-];
+const edit = editPage('contactPage');
 
 /**
  * Ultra-Luxury Contact & Private Consultation Page
@@ -48,6 +25,7 @@ const CLINICAL_ASSURANCES = [
  */
 export default function ContactPage() {
   const siteConfig = useContact();
+  const content = usePage('contactPage');
   return (
     <Skeleton name="contact" loading={false}>
       <PageWrapper>
@@ -58,7 +36,10 @@ export default function ContactPage() {
           <ContactHero />
 
           {/* ── 2. MAIN CONSULTATION SUITE & CONCIERGE DOCK ─────────── */}
-          <section id="booking-suite" className="relative overflow-hidden bg-surface py-16 md:py-24">
+          <section
+            id="booking-suite"
+            className="relative overflow-hidden bg-surface py-16 md:py-24"
+          >
             {/* Ambient Background Glows */}
             <div
               className="pointer-events-none absolute -left-24 top-1/4 h-96 w-96 rounded-full blur-3xl"
@@ -111,7 +92,11 @@ export default function ContactPage() {
                         className="group flex items-center justify-between rounded-xl border border-emerald-200/90 bg-emerald-50/70 p-3.5 transition-all duration-200 hover:border-emerald-300 hover:bg-emerald-50"
                       >
                         <div className="flex items-center gap-3">
-                          <MessageCircle size={18} className="text-emerald-600" aria-hidden="true" />
+                          <MessageCircle
+                            size={18}
+                            className="text-emerald-600"
+                            aria-hidden="true"
+                          />
                           <div>
                             <span className="block font-body-md text-sm font-semibold text-emerald-950">
                               WhatsApp Concierge
@@ -121,7 +106,10 @@ export default function ContactPage() {
                             </span>
                           </div>
                         </div>
-                        <ArrowRight size={14} className="text-emerald-700 transition-transform duration-200 group-hover:translate-x-1" />
+                        <ArrowRight
+                          size={14}
+                          className="text-emerald-700 transition-transform duration-200 group-hover:translate-x-1"
+                        />
                       </a>
 
                       <a
@@ -140,7 +128,10 @@ export default function ContactPage() {
                             </span>
                           </div>
                         </div>
-                        <ArrowRight size={14} className="text-on-surface-variant transition-transform duration-200 group-hover:translate-x-1 group-hover:text-primary" />
+                        <ArrowRight
+                          size={14}
+                          className="text-on-surface-variant transition-transform duration-200 group-hover:translate-x-1 group-hover:text-primary"
+                        />
                       </a>
 
                       <a
@@ -159,7 +150,10 @@ export default function ContactPage() {
                             </span>
                           </div>
                         </div>
-                        <ArrowRight size={14} className="text-on-surface-variant transition-transform duration-200 group-hover:translate-x-1 group-hover:text-primary" />
+                        <ArrowRight
+                          size={14}
+                          className="text-on-surface-variant transition-transform duration-200 group-hover:translate-x-1 group-hover:text-primary"
+                        />
                       </a>
                     </div>
                   </div>
@@ -174,24 +168,33 @@ export default function ContactPage() {
                         <span className="font-label-caps text-[10px] uppercase tracking-widest text-gold-accent">
                           CLINICAL PROCESS
                         </span>
-                        <h3 className="font-headline-md text-base text-charcoal-text font-semibold">
-                          What to Expect at Your Visit
+                        <h3
+                          className="font-headline-md text-base text-charcoal-text font-semibold"
+                          {...edit('visitHeading')}
+                        >
+                          {content.visitHeading}
                         </h3>
                       </div>
                     </div>
 
                     <div className="space-y-4">
-                      {CONSULTATION_STEPS.map((s) => (
-                        <div key={s.step} className="flex items-start gap-3.5">
+                      {content.visitSteps.map((s, index) => (
+                        <div key={s._key ?? index} className="flex items-start gap-3.5">
                           <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-gold-accent/40 bg-gold-accent/10 font-mono text-[11px] font-semibold text-primary">
-                            {s.step}
+                            0{index + 1}
                           </span>
                           <div>
-                            <h4 className="font-headline-md text-sm font-semibold text-charcoal-text">
+                            <h4
+                              className="font-headline-md text-sm font-semibold text-charcoal-text"
+                              {...edit(itemPath('visitSteps', s, 'title'))}
+                            >
                               {s.title}
                             </h4>
-                            <p className="mt-1 font-body-sm text-xs leading-relaxed text-on-surface-variant">
-                              {s.desc}
+                            <p
+                              className="mt-1 font-body-sm text-xs leading-relaxed text-on-surface-variant"
+                              {...edit(itemPath('visitSteps', s, 'description'))}
+                            >
+                              {s.description}
                             </p>
                           </div>
                         </div>
@@ -243,12 +246,18 @@ export default function ContactPage() {
                           <Star key={i} size={14} fill="currentColor" />
                         ))}
                       </div>
-                      <p className="mb-3 font-body-md text-sm italic leading-relaxed text-inverse-on-surface/85">
-                        &ldquo;The consultation was unhurried, meticulous, and Dr. Hassan&apos;s attention to proportion is unmatched. My smile transformation exceeded every expectation.&rdquo;
+                      <p
+                        className="mb-3 font-body-md text-sm italic leading-relaxed text-inverse-on-surface/85"
+                        {...edit('reviewText')}
+                      >
+                        &ldquo;{content.reviewText}&rdquo;
                       </p>
                       <div className="flex items-center justify-between text-xs">
-                        <span className="font-label-caps text-[10px] uppercase tracking-widest text-gold-accent">
-                          — Verified Patient Review
+                        <span
+                          className="font-label-caps text-[10px] uppercase tracking-widest text-gold-accent"
+                          {...edit('reviewAuthor')}
+                        >
+                          — {content.reviewAuthor}
                         </span>
                         <span className="font-mono text-[11px] text-inverse-on-surface/50">
                           Peshawar Clinic
@@ -267,10 +276,13 @@ export default function ContactPage() {
           {/* ── 4. CLINICAL ASSURANCE STRIP ─────────────────────────── */}
           <section className="border-t border-gold-accent/20 bg-[#120f0d] py-6 text-surface-bright">
             <div className="container-main flex flex-wrap items-center justify-around gap-6 text-center">
-              {CLINICAL_ASSURANCES.map((item) => (
+              {content.assurances.map((item) => (
                 <div key={item} className="flex items-center gap-2">
                   <CheckCircle2 size={15} className="text-gold-accent" />
-                  <span className="font-label-caps text-[11px] uppercase tracking-wider text-surface-bright/80">
+                  <span
+                    className="font-label-caps text-[11px] uppercase tracking-wider text-surface-bright/80"
+                    {...edit('assurances')}
+                  >
                     {item}
                   </span>
                 </div>

@@ -10,7 +10,8 @@ import {
   Phone,
 } from 'lucide-react';
 import { caseStudies, galleryCategories, testimonials } from '@/content';
-import { useContact } from '@/content/SiteContentProvider';
+import { editPage, itemPath } from '@/content/editFields';
+import { useContact, usePage } from '@/content/SiteContentProvider';
 import { useSanityList } from '@/hooks/useSanityList';
 import { urlForImage } from '@/lib/sanity/image';
 import { editable } from '@/lib/sanity/dashboard';
@@ -26,6 +27,9 @@ import protoCase1 from '@/assets/images/real/proto_case1.jpg';
 import protoCase2 from '@/assets/images/real/proto_case2.jpg';
 import protoCase3 from '@/assets/images/real/proto_case3.jpg';
 import protoCase4 from '@/assets/images/real/proto_case4.jpg';
+
+const edit = editPage('galleryPage');
+const pointIcons = [ShieldCheck, Sparkles, CheckCircle2];
 
 const caseImageMap: Record<string, string> = {
   'case-021': protoCase1,
@@ -133,6 +137,7 @@ function toReviewView(review: SanityTestimonial): ReviewView {
  */
 export function GalleryGrid() {
   const siteConfig = useContact();
+  const content = usePage('galleryPage');
   const { activeCategory, setActiveCategory } = useGalleryStore();
 
   const sanityCases = useSanityList<GalleryCase>(fetchSanityGalleryCases, galleryCasesQuery).filter(
@@ -163,24 +168,25 @@ export function GalleryGrid() {
       <div className="container-main mb-12 text-center">
         <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-gold-accent/40 bg-gold-accent/10 px-4 py-1.5 font-label-caps text-xs uppercase tracking-widest text-gold-accent">
           <Sparkles size={12} aria-hidden="true" />
-          <span>Documented Clinical Archive</span>
+          <span {...edit('casesLabel')}>{content.casesLabel}</span>
         </div>
-        <h2 className="mb-6 font-headline-lg text-headline-lg-mobile text-charcoal-text md:text-headline-lg">
-          Clinical Case Studies
+        <h2
+          className="mb-6 font-headline-lg text-headline-lg-mobile text-charcoal-text md:text-headline-lg"
+          {...edit('casesHeading')}
+        >
+          {content.casesHeading}
         </h2>
-        <p className="mx-auto max-w-2xl font-body-lg text-secondary">
-          An archive of clinical excellence. Explore detailed accounts of complex oral
-          rehabilitations, where meticulous scientific planning meets refined aesthetic execution.
+        <p className="mx-auto max-w-2xl font-body-lg text-secondary" {...edit('casesText')}>
+          {content.casesText}
         </p>
 
         {/* The Clinical Approach Philosophy Card */}
         <div className={styles.approachBlock}>
-          <h3 className={styles.approachTitle}>The Clinical Approach</h3>
-          <p className={styles.approachText}>
-            Every case presented here is a testament to our core philosophy: balancing form and
-            function. By utilizing state-of-the-art diagnostic imaging and conservative, biomimetic
-            principles, we achieve outcomes that are structurally sound and visually imperceptible
-            from natural dentition.
+          <h3 className={styles.approachTitle} {...edit('approachHeading')}>
+            {content.approachHeading}
+          </h3>
+          <p className={styles.approachText} {...edit('approachText')}>
+            {content.approachText}
           </p>
         </div>
 
@@ -220,7 +226,10 @@ export function GalleryGrid() {
             {filtered.map((item, index) => {
               const isEven = index % 2 === 0;
               const inquiryUrl = `/contact?case=${encodeURIComponent(item.reference)}&title=${encodeURIComponent(item.title)}&category=${encodeURIComponent(item.category)}`;
-              const whatsappInquiryUrl = formatWhatsAppLink(siteConfig.whatsapp, `Hello Dr. Hassan, I am viewing ${item.reference}: "${item.title}" (${item.category}) in your gallery and would like to inquire about a similar treatment consultation.`);
+              const whatsappInquiryUrl = formatWhatsAppLink(
+                siteConfig.whatsapp,
+                `Hello Dr. Hassan, I am viewing ${item.reference}: "${item.title}" (${item.category}) in your gallery and would like to inquire about a similar treatment consultation.`,
+              );
 
               return (
                 <article
@@ -318,15 +327,16 @@ export function GalleryGrid() {
           <div className={styles.header}>
             <div className={styles.labelTag}>
               <Sparkles size={12} className={styles.labelIcon} aria-hidden="true" />
-              <span>Patient Perspectives · Verified Results</span>
+              <span {...edit('reviewsLabel')}>{content.reviewsLabel}</span>
             </div>
             <h2 id="voices-of-transformation-heading" className={styles.headline}>
-              Voices of Transformation &amp;{' '}
-              <span className={styles.headlineAccent}>Lasting Confidence</span>
+              <span {...edit('reviewsHeading')}>{content.reviewsHeading}</span>{' '}
+              <span className={styles.headlineAccent} {...edit('reviewsHeadingAccent')}>
+                {content.reviewsHeadingAccent}
+              </span>
             </h2>
-            <p className={styles.subheading}>
-              Direct accounts of restorative precision, aesthetic smile makeovers, and life-changing
-              patient care under the clinical stewardship of Dr. Hassan Salman.
+            <p className={styles.subheading} {...edit('reviewsText')}>
+              {content.reviewsText}
             </p>
           </div>
 
@@ -389,53 +399,39 @@ export function GalleryGrid() {
           <div className={styles.consultationContent}>
             <div className={styles.labelTag}>
               <Sparkles size={12} className={styles.labelIcon} aria-hidden="true" />
-              <span>Tailored Consultation · GS Tower Peshawar</span>
+              <span {...edit('bannerLabel')}>{content.bannerLabel}</span>
             </div>
 
             <h2 id="consultation-heading" className={styles.headline}>
-              Begin Your Bespoke <span className={styles.headlineAccent}>Smile Journey</span>
+              <span {...edit('bannerHeading')}>{content.bannerHeading}</span>{' '}
+              <span className={styles.headlineAccent} {...edit('bannerHeadingAccent')}>
+                {content.bannerHeadingAccent}
+              </span>
             </h2>
 
-            <p className={styles.subheading} style={{ maxWidth: '680px' }}>
-              Inspired by our documented clinical cases? Schedule a private clinical evaluation with
-              Dr. Hassan Salman at ASH Aesthetics, 2nd Floor, GS Tower, Peshawar to formulate your
-              customized aesthetic blueprint.
+            <p className={styles.subheading} style={{ maxWidth: '680px' }} {...edit('bannerText')}>
+              {content.bannerText}
             </p>
 
             {/* 3 Trust Pillars */}
             <div className={styles.trustPillarsRow}>
-              <div className={styles.trustPillarCard}>
-                <div className={styles.pillarIconRow}>
-                  <ShieldCheck size={14} aria-hidden="true" />
-                  <span>Private Operatory Suite</span>
-                </div>
-                <p className={styles.pillarDesc}>
-                  Dedicated, unhurried one-on-one clinical time with Dr. Hassan in our modern GS
-                  Tower surgical operatory.
-                </p>
-              </div>
-
-              <div className={styles.trustPillarCard}>
-                <div className={styles.pillarIconRow}>
-                  <Sparkles size={14} aria-hidden="true" />
-                  <span>Digital Aesthetic Blueprint</span>
-                </div>
-                <p className={styles.pillarDesc}>
-                  Detailed 3D facial analysis and smile simulation so you visualize your outcome
-                  before treatment begins.
-                </p>
-              </div>
-
-              <div className={styles.trustPillarCard}>
-                <div className={styles.pillarIconRow}>
-                  <CheckCircle2 size={14} aria-hidden="true" />
-                  <span>Biomimetic Preservation</span>
-                </div>
-                <p className={styles.pillarDesc}>
-                  Ultra-conservative micro-dentistry designed to preserve your natural tooth
-                  structure with lifelong longevity.
-                </p>
-              </div>
+              {content.bannerPoints.map((point, index) => {
+                const Icon = pointIcons[index % pointIcons.length];
+                return (
+                  <div key={point._key ?? index} className={styles.trustPillarCard}>
+                    <div className={styles.pillarIconRow}>
+                      <Icon size={14} aria-hidden="true" />
+                      <span {...edit(itemPath('bannerPoints', point, 'title'))}>{point.title}</span>
+                    </div>
+                    <p
+                      className={styles.pillarDesc}
+                      {...edit(itemPath('bannerPoints', point, 'description'))}
+                    >
+                      {point.description}
+                    </p>
+                  </div>
+                );
+              })}
             </div>
 
             {/* Action Row */}

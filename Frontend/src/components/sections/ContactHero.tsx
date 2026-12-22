@@ -1,9 +1,11 @@
 import { useRef } from 'react';
 import { motion, useInView } from 'motion/react';
 import { ArrowDown, MessageCircle } from 'lucide-react';
-import { useContact } from '@/content/SiteContentProvider';
 import { formatWhatsAppLink } from '@/utils';
 import heroVideo from '@/assets/images/real/hero_video.mp4';
+import { editPage, itemPath } from '@/content/editFields';
+import { useContact, usePage } from '@/content/SiteContentProvider';
+import type { EditAttribute } from '@/lib/sanity/dashboard';
 import styles from './ContactHero.module.css';
 
 const EASE_OUT = [0.16, 1, 0.3, 1] as const;
@@ -15,17 +17,19 @@ function MaskedWords({
   className,
   baseDelay = 0,
   stagger = 0.08,
+  edit,
 }: {
   text: string;
   className?: string;
   baseDelay?: number;
   stagger?: number;
+  edit?: EditAttribute;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: '-10px' });
 
   return (
-    <span ref={ref} className={className} aria-label={text}>
+    <span ref={ref} className={className} aria-label={text} {...edit}>
       {text.split(' ').map((word, i) => (
         <span key={i} className={styles.wordClip}>
           <motion.span
@@ -68,15 +72,11 @@ function FadeReveal({
   );
 }
 
-const CREDIBILITY_ITEMS = [
-  { value: '24h', label: 'Response Protocol', sub: 'Direct surgeon evaluation' },
-  { value: '5.0★', label: 'Patient Rating', sub: 'Uncompromising distinction' },
-  { value: '10k+', label: 'Smiles Sculpted', sub: 'Precision biomimetic artistry' },
-  { value: '100%', label: 'Discretion & Privacy', sub: 'Confidential surgical intake' },
-] as const;
+const edit = editPage('contactPage');
 
 export function ContactHero() {
   const siteConfig = useContact();
+  const content = usePage('contactPage');
   const scrollToBooking = () => {
     const el = document.getElementById('booking-suite');
     if (el) {
@@ -112,25 +112,27 @@ export function ContactHero() {
             <span className={styles.pulsePing} />
             <span className={styles.pulseCore} />
           </span>
-          <span className={styles.badgeText}>
-            DIRECT ADMISSION • PRIVATE SURGICAL CONSULTATIONS
+          <span className={`${styles.badgeText} uppercase`} {...edit('heroNote')}>
+            {content.heroNote}
           </span>
         </div>
 
         {/* Editorial Headline */}
         <h1 className={styles.headline}>
-          <MaskedWords text="Curating Bespoke" baseDelay={0.05} />
+          <MaskedWords text={content.heroHeading} baseDelay={0.05} edit={edit('heroHeading')} />
           <br />
           <span className={styles.accentWord}>
-            <MaskedWords text="Smiles & Confidence" baseDelay={0.25} />
+            <MaskedWords
+              text={content.heroHeadingAccent}
+              baseDelay={0.25}
+              edit={edit('heroHeadingAccent')}
+            />
           </span>
         </h1>
 
         {/* Context Subtitle */}
         <FadeReveal delay={0.4} className={styles.subtitle}>
-          Step into an atmosphere of quiet discretion and bespoke surgical mastery. Schedule your
-          private clinical evaluation directly with Dr. Hassan Salman at our GS Tower surgical
-          operatory in Peshawar.
+          <span {...edit('heroText')}>{content.heroText}</span>
         </FadeReveal>
 
         {/* Action Controls */}
@@ -141,7 +143,7 @@ export function ContactHero() {
             className={styles.primaryBtn}
             aria-label="Scroll down to consultation form"
           >
-            <span>Reserve Consultation Suite</span>
+            <span {...edit('heroButton')}>{content.heroButton}</span>
             <ArrowDown size={14} />
           </button>
 
@@ -161,12 +163,18 @@ export function ContactHero() {
       {/* ── Bottom Credibility Dock ──────────────────────────── */}
       <div className={styles.credBar} aria-label="Clinical Credentials">
         <div className={styles.credInner}>
-          {CREDIBILITY_ITEMS.map((item) => (
-            <div key={item.label} className={styles.credItem}>
-              <span className={styles.credValue}>{item.value}</span>
+          {content.heroStats.map((item, index) => (
+            <div key={item._key ?? index} className={styles.credItem}>
+              <span className={styles.credValue} {...edit(itemPath('heroStats', item, 'value'))}>
+                {item.value}
+              </span>
               <div className={styles.credLabelGroup}>
-                <span className={styles.credLabel}>{item.label}</span>
-                <span className={styles.credSub}>{item.sub}</span>
+                <span className={styles.credLabel} {...edit(itemPath('heroStats', item, 'label'))}>
+                  {item.label}
+                </span>
+                <span className={styles.credSub} {...edit(itemPath('heroStats', item, 'sub'))}>
+                  {item.sub}
+                </span>
               </div>
             </div>
           ))}

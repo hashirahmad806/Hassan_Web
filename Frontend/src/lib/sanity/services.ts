@@ -4,21 +4,16 @@ import {
   galleryCasesQuery,
   testimonialsQuery,
   siteSettingsQuery,
-  scholarlyWorksQuery,
-  academicHonorsQuery,
   postsQuery,
   postBySlugQuery,
   reelsQuery,
 } from './queries';
 import { treatments, caseStudies, testimonials, siteConfig } from '@/content';
-import { fallbackScholarlyWorks, fallbackAcademicHonors } from '@/content/scholarlyContent';
 import type {
   Service,
   GalleryCase,
   SanityTestimonial,
   SiteSettings,
-  SanityScholarlyWork,
-  SanityAcademicHonor,
   Post,
   PostWithBody,
   SanityReel,
@@ -146,64 +141,6 @@ export async function fetchSanitySiteSettings(
     return {
       success: true,
       data: siteConfig,
-      isFallback: true,
-    };
-  }
-}
-
-/**
- * Fetches scholarly research papers from Sanity CMS with resilience fallback to static seed data.
- */
-export async function fetchSanityScholarlyWorks(
-  client = sanityClient,
-): Promise<FetchResult<SanityScholarlyWork[] | typeof fallbackScholarlyWorks>> {
-  try {
-    const data = await client.fetch<SanityScholarlyWork[]>(scholarlyWorksQuery);
-    if (Array.isArray(data) && data.length > 0) {
-      return {
-        success: true,
-        data,
-        isFallback: false,
-      };
-    }
-    return {
-      success: true,
-      data: fallbackScholarlyWorks,
-      isFallback: true,
-    };
-  } catch {
-    return {
-      success: true,
-      data: fallbackScholarlyWorks,
-      isFallback: true,
-    };
-  }
-}
-
-/**
- * Fetches BDS academic honors and distinctions from Sanity CMS with fallback to static seed data.
- */
-export async function fetchSanityAcademicHonors(
-  client = sanityClient,
-): Promise<FetchResult<SanityAcademicHonor[] | typeof fallbackAcademicHonors>> {
-  try {
-    const data = await client.fetch<SanityAcademicHonor[]>(academicHonorsQuery);
-    if (Array.isArray(data) && data.length > 0) {
-      return {
-        success: true,
-        data,
-        isFallback: false,
-      };
-    }
-    return {
-      success: true,
-      data: fallbackAcademicHonors,
-      isFallback: true,
-    };
-  } catch {
-    return {
-      success: true,
-      data: fallbackAcademicHonors,
       isFallback: true,
     };
   }

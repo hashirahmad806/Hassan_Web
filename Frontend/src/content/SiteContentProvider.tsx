@@ -11,12 +11,13 @@ import {
   siteConfig,
   trustBadges,
 } from '@/content/siteContent';
+import { builtInPages, pageNames, type PageName, type Pages } from '@/content/pageContent';
 import { sanityClient } from '@/lib/sanity/client';
 import { onDashboardEdit } from '@/lib/sanity/dashboard';
 import { siteContentQuery } from '@/lib/sanity/queries';
 import type { SanityImage } from '@/lib/sanity/types';
 
-/** How long the homepage waits for saved content before showing the built-in content. */
+/** How long a page waits for saved content before showing the built-in content. */
 const MAX_WAIT_MS = 1500;
 
 /** `_key` is set only on items that come from Sanity. */
@@ -131,7 +132,9 @@ function withSaved<T extends object>(
   return merged;
 }
 
-interface SavedContent {
+type SavedPages = { [Name in PageName]?: Partial<Record<keyof Pages[Name], unknown>> | null };
+
+interface SavedContent extends SavedPages {
   home: Partial<Record<keyof HomeContent, unknown>> | null;
   contact: Partial<Record<keyof ContactFields, unknown>> | null;
 }
@@ -140,6 +143,9 @@ const toSiteContent = (saved: SavedContent | null) => {
   const contact = withSaved(builtInContact, saved?.contact ?? null);
   return {
     home: withSaved(builtInHome, saved?.home ?? null),
+    pages: Object.fromEntries(
+      pageNames.map((name) => [name, withSaved<object>(builtInPages[name], saved?.[name] ?? null)]),
+    ) as Pages,
     // Same shape as siteConfig, so components can use either
     contact: {
       ...siteConfig,
@@ -155,7 +161,7 @@ const toSiteContent = (saved: SavedContent | null) => {
 
 const SiteContentContext = createContext({ ...toSiteContent(null), isReady: true });
 
-/** Loads the homepage text, photos and contact details that the client manages in Sanity. */
+/** Loads the page text, photos and contact details that the client manages in Sanity. */
 export function SiteContentProvider({ children }: { children: ReactNode }) {
   const [saved, setSaved] = useState<SavedContent | null>(null);
   const [isReady, setIsReady] = useState(false);
@@ -186,6 +192,9 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
 }
 
 export const useHomeContent = () => useContext(SiteContentContext).home;
+/** Text and photos of one page other than the homepage. */
+export const usePage = <Name extends PageName>(name: Name): Pages[Name] =>
+  useContext(SiteContentContext).pages[name];
 export const useContact = () => useContext(SiteContentContext).contact;
 /** False only while the first visit is still waiting for saved content. */
 export const useSiteContentReady = () => useContext(SiteContentContext).isReady;

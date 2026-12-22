@@ -15,7 +15,8 @@ import {
   X,
   Radio,
 } from 'lucide-react';
-import { useContact } from '@/content/SiteContentProvider';
+import { editPage } from '@/content/editFields';
+import { useContact, usePage } from '@/content/SiteContentProvider';
 import { clinicalExperiencesContent, type ClinicalExperienceItem } from '@/content';
 import { useSanityList } from '@/hooks/useSanityList';
 import { instagramEmbedUrl } from '@/lib/instagram';
@@ -52,6 +53,8 @@ const VIDEO_CONFIG: Array<{ src: string; poster: string; instagramLabel: string 
     instagramLabel: '@ashaesthetics.pk',
   },
 ];
+
+const edit = editPage('galleryPage');
 
 interface ReelCard extends ClinicalExperienceItem {
   videoSrc?: string;
@@ -90,6 +93,7 @@ function toReelCard(reel: SanityReel, index: number): ReelCard {
 }
 
 export function ClinicalExperiences() {
+  const content = usePage('galleryPage');
   const savedReels = useSanityList<SanityReel>(fetchSanityReels, reelsQuery);
   // The dashboard preview also receives reels that are not filled in yet
   const reels = useMemo(
@@ -218,17 +222,19 @@ export function ClinicalExperiences() {
         <div className={styles.header}>
           <div className={styles.labelTag}>
             <Sparkles size={12} className={styles.labelIcon} aria-hidden="true" />
-            <span>{clinicalExperiencesContent.label}</span>
+            <span {...edit('reelsLabel')}>{content.reelsLabel}</span>
           </div>
 
           <h2 id="clinical-experiences-heading" className={styles.headline}>
-            {clinicalExperiencesContent.heading.split('&')[0].trim()} &amp;{' '}
-            <span className={styles.headlineAccent}>
-              {(clinicalExperiencesContent.heading.split('&')[1] || 'In-Practice Care').trim()}
+            <span {...edit('reelsHeading')}>{content.reelsHeading}</span>{' '}
+            <span className={styles.headlineAccent} {...edit('reelsHeadingAccent')}>
+              {content.reelsHeadingAccent}
             </span>
           </h2>
 
-          <p className={styles.subheading}>{clinicalExperiencesContent.subheading}</p>
+          <p className={styles.subheading} {...edit('reelsText')}>
+            {content.reelsText}
+          </p>
         </div>
 
         {/* 3-Column Luxury Cinematic Grid */}

@@ -1,5 +1,6 @@
 import {
   BookIcon,
+  LinkIcon,
   DocumentTextIcon,
   DocumentsIcon,
   EditIcon,
@@ -11,6 +12,7 @@ import {
   UserIcon,
 } from '@sanity/icons'
 import type { StructureResolver } from 'sanity/structure'
+import { pages } from './schemas/pages'
 
 const API_VERSION = '2024-03-01'
 
@@ -21,7 +23,7 @@ const API_VERSION = '2024-03-01'
 export const HIDDEN_TYPES = ['siteSettings', 'service']
 
 /** Types with exactly one document, which can be edited but not added, copied or removed. */
-export const SINGLE_TYPES = ['homePage', 'clinicContact']
+export const SINGLE_TYPES = ['homePage', 'clinicContact', ...pages.map((page) => page.name)]
 
 /** The doctor's menu. Every item here appears on the website. */
 export const deskStructure: StructureResolver = (S) =>
@@ -33,6 +35,13 @@ export const deskStructure: StructureResolver = (S) =>
         .title('Homepage')
         .icon(HomeIcon)
         .child(S.document().schemaType('homePage').documentId('homePage').title('Homepage')),
+      ...pages.map(({ name, title, icon }) =>
+        S.listItem()
+          .id(name)
+          .title(title)
+          .icon(icon)
+          .child(S.document().schemaType(name).documentId(name).title(title)),
+      ),
       S.listItem()
         .id('contact')
         .title('Contact details')
@@ -109,12 +118,21 @@ export const deskStructure: StructureResolver = (S) =>
             .items([
               S.listItem()
                 .id('papers')
-                .title('Research papers')
+                .title('Publications')
                 .icon(BookIcon)
                 .child(
                   S.documentTypeList('scholarlyWork')
-                    .title('Research papers')
+                    .title('Publications')
                     .defaultOrdering([{ field: 'year', direction: 'desc' }]),
+                ),
+              S.listItem()
+                .id('links')
+                .title('Posts, talks & news')
+                .icon(LinkIcon)
+                .child(
+                  S.documentTypeList('researchPost')
+                    .title('Posts, talks & news')
+                    .defaultOrdering([{ field: 'date', direction: 'desc' }]),
                 ),
               S.listItem()
                 .id('awards')

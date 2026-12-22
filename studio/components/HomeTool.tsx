@@ -1,5 +1,6 @@
 import {
   AddIcon,
+  BookIcon,
   ClockIcon,
   DocumentTextIcon,
   EditIcon,
@@ -7,6 +8,7 @@ import {
   ImageIcon,
   ImagesIcon,
   LaunchIcon,
+  LinkIcon,
   MobileDeviceIcon,
   PlayIcon,
   StarIcon,
@@ -16,7 +18,8 @@ import type { ComponentType } from 'react'
 import { useEffect, useState } from 'react'
 import { useClient, type Tool } from 'sanity'
 import { IntentLink, useRouter } from 'sanity/router'
-import { editPath } from '../editWebsite'
+import { addPath, editPath } from '../editWebsite'
+import { pages } from '../schemas/pages'
 import { SITE_URL } from '../siteUrl'
 
 /** Parts of the website that already exist: clicking opens the website with the right box beside it. */
@@ -47,12 +50,20 @@ const changes: { title: string; description: string; path: string; icon: Compone
   },
 ]
 
+/** Every page that can be opened in the editor. */
+const websitePages = [
+  { title: 'Homepage', path: '/' },
+  ...pages.map(({ title, path }) => ({ title, path })),
+]
+
 /** Things the client adds one by one. */
 const additions: {
   type: string
   title: string
   description: string
   action: string
+  /** Page of the website where it is shown. */
+  page: string
   listPath: string
   icon: ComponentType
 }[] = [
@@ -61,6 +72,7 @@ const additions: {
     title: 'Blog articles',
     description: 'Shown on the Journal page.',
     action: 'Write an article',
+    page: '/journal',
     listPath: '/structure/articles;all',
     icon: DocumentTextIcon,
   },
@@ -69,6 +81,7 @@ const additions: {
     title: 'Instagram reels',
     description: 'Shown on the Gallery page.',
     action: 'Add a reel',
+    page: '/gallery',
     listPath: '/structure/reels',
     icon: PlayIcon,
   },
@@ -77,6 +90,7 @@ const additions: {
     title: 'Before & after cases',
     description: 'Shown on the Gallery page.',
     action: 'Add a case',
+    page: '/gallery',
     listPath: '/structure/cases',
     icon: ImagesIcon,
   },
@@ -85,7 +99,35 @@ const additions: {
     title: 'Patient reviews',
     description: 'Shown on the Gallery page.',
     action: 'Add a review',
+    page: '/gallery',
     listPath: '/structure/reviews',
+    icon: StarIcon,
+  },
+  {
+    type: 'scholarlyWork',
+    title: 'Publications',
+    description: 'Shown on the Research page. Paste the link and the details fill in.',
+    action: 'Add a publication',
+    page: '/research',
+    listPath: '/structure/research;papers',
+    icon: BookIcon,
+  },
+  {
+    type: 'researchPost',
+    title: 'LinkedIn posts, talks & news',
+    description: 'Shown on the Research page, with a link to the original.',
+    action: 'Add a link',
+    page: '/research',
+    listPath: '/structure/research;links',
+    icon: LinkIcon,
+  },
+  {
+    type: 'academicHonor',
+    title: 'Degrees & awards',
+    description: 'Shown on the Research page, with a photo of the certificate.',
+    action: 'Add an award',
+    page: '/research',
+    listPath: '/structure/research;awards',
     icon: StarIcon,
   },
 ]
@@ -119,7 +161,7 @@ const HOME_QUERY = `{
   }
 }`
 
-const TRACKED_TYPES = [...additions.map((addition) => addition.type), 'homePage', 'clinicContact']
+const TRACKED_TYPES = [...additions.map((addition) => addition.type), 'homePage', 'clinicContact', ...pages.map((page) => page.name)]
 
 const publishedId = (id: string) => id.replace(/^drafts\./, '')
 
@@ -186,6 +228,16 @@ function Home() {
                 onClick={() => router.navigateUrl({ path: editPath('/') })}
               />
             </Flex>
+            <Flex gap={2} wrap="wrap" marginTop={4}>
+              {websitePages.map(({ title, path }) => (
+                <Button
+                  key={path}
+                  mode="ghost"
+                  text={title}
+                  onClick={() => router.navigateUrl({ path: editPath(path) })}
+                />
+              ))}
+            </Flex>
           </Card>
 
           <Stack space={4}>
@@ -221,7 +273,7 @@ function Home() {
             Add something new
           </Heading>
           <Grid columns={[1, 1, 2]} gap={4}>
-            {additions.map(({ type, title, description, action, listPath, icon: Icon }) => {
+            {additions.map(({ type, title, description, action, page, listPath, icon: Icon }) => {
               const count = data?.published.filter((doc) => doc._type === type).length
               return (
                 <Card key={type} border padding={4} radius={3}>
@@ -246,13 +298,10 @@ function Home() {
                     </Stack>
                     <Flex gap={2} wrap="wrap">
                       <Button
-                        as={IntentLink}
-                        // @ts-expect-error -- props of IntentLink, which Button passes through
-                        intent="create"
-                        params={{ type }}
                         icon={AddIcon}
                         text={action}
                         tone="primary"
+                        onClick={() => router.navigateUrl({ path: addPath(page, type) })}
                       />
                       <Button
                         mode="bleed"
@@ -310,7 +359,7 @@ function Home() {
                     <Flex align="center" justify="space-between" gap={4}>
                       <Box flex={1}>
                         <Text size={1} weight="medium" textOverflow="ellipsis">
-                          {doc.title || 'Untitled'}
+                          {pages.find((page) => page.name === doc._type)?.title ?? (doc.title || 'Untitled')}
                         </Text>
                       </Box>
                       <Text size={1} muted>

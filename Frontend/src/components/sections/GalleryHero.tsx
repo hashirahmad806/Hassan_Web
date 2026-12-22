@@ -2,6 +2,10 @@ import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useInView } from 'motion/react';
 import { ArrowRight, Play, Sparkles, Star } from 'lucide-react';
+import { editPage, itemPath } from '@/content/editFields';
+import { photoSource } from '@/content/photoSource';
+import { usePage } from '@/content/SiteContentProvider';
+import type { EditAttribute } from '@/lib/sanity/dashboard';
 import styles from './GalleryHero.module.css';
 
 import galleryVideo from '@/assets/images/real/gallery_video.mp4';
@@ -20,17 +24,19 @@ function MaskedWords({
   className,
   baseDelay = 0,
   stagger = 0.08,
+  edit,
 }: {
   text: string;
   className?: string;
   baseDelay?: number;
   stagger?: number;
+  edit?: EditAttribute;
 }) {
   const ref    = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: '-10px' });
 
   return (
-    <span ref={ref} className={className} aria-label={text}>
+    <span ref={ref} className={className} aria-label={text} {...edit}>
       {text.split(' ').map((word, i) => (
         <span key={i} className={styles.wordClip}>
           <motion.span
@@ -73,22 +79,20 @@ function FadeReveal({
   );
 }
 
-/* ── Preview thumbnail strip ─────────────────────────────── */
-const PREVIEW_IMAGES = [
-  { src: protoCase1, label: 'Veneers'           },
-  { src: protoCase2, label: 'Orthodontics'      },
-  { src: protoCase3, label: 'Full Rehab'        },
-  { src: protoCase4, label: 'Smile Makeover'    },
-];
+const edit = editPage('galleryPage');
 
-const GALLERY_STATS = [
-  { value: '50+',  label: 'Cases Documented' },
-  { value: '100%', label: 'Patient Satisfaction' },
-  { value: '4',    label: 'Specialisms'      },
-];
+/** Photos used until the client uploads his own. */
+const builtInPhotos = [protoCase1, protoCase2, protoCase3, protoCase4];
 
 /* ── Component ───────────────────────────────────────────── */
 export function GalleryHero() {
+  const content = usePage('galleryPage');
+  const { heroStats } = content;
+  const previews = content.heroPhotos.flatMap((item, index) => {
+    const src = photoSource(item, index, builtInPhotos);
+    return src ? [{ ...item, src }] : [];
+  });
+
   return (
     <header className={styles.hero}>
 
@@ -115,25 +119,23 @@ export function GalleryHero() {
         <FadeReveal delay={0.1}>
           <div className={styles.labelTag}>
             <Sparkles size={11} className={styles.labelIcon} />
-            <span>Clinical Portfolio · Dr. Hassan Aesthetics</span>
+            <span {...edit('heroLabel')}>{content.heroLabel}</span>
           </div>
         </FadeReveal>
 
         {/* Headline */}
         <h1 className={styles.headline}>
-          <MaskedWords text="Where Art" baseDelay={0.18} stagger={0.1} />
+          <MaskedWords text={content.heroHeading} baseDelay={0.18} stagger={0.1} edit={edit('heroHeading')} />
           <br aria-hidden="true" />
-          <MaskedWords text="Meets Dentistry" baseDelay={0.34} stagger={0.09}
+          <MaskedWords text={content.heroHeadingAccent} edit={edit('heroHeadingAccent')} baseDelay={0.34} stagger={0.09}
             className={styles.headlineAccent}
           />
         </h1>
 
         {/* Subheading */}
         <FadeReveal delay={0.56}>
-          <p className={styles.subtitle}>
-            An archive of clinical excellence — complex oral rehabilitations,
-            bespoke porcelain veneers, and full-arch restorations, each
-            meticulously documented from first consultation to final reveal.
+          <p className={styles.subtitle} {...edit('heroText')}>
+            {content.heroText}
           </p>
         </FadeReveal>
 
@@ -151,11 +153,11 @@ export function GalleryHero() {
 
         {/* Stats row */}
         <FadeReveal delay={0.78} className={styles.statsRow}>
-          {GALLERY_STATS.map((s, i) => (
-            <div key={s.label} className={styles.stat}>
-              <span className={styles.statValue}>{s.value}</span>
-              <span className={styles.statLabel}>{s.label}</span>
-              {i < GALLERY_STATS.length - 1 && (
+          {heroStats.map((s, i) => (
+            <div key={s._key ?? i} className={styles.stat}>
+              <span className={styles.statValue} {...edit(itemPath('heroStats', s, 'value'))}>{s.value}</span>
+              <span className={styles.statLabel} {...edit(itemPath('heroStats', s, 'label'))}>{s.label}</span>
+              {i < heroStats.length - 1 && (
                 <span className={styles.statDivider} aria-hidden="true" />
               )}
             </div>
@@ -171,9 +173,10 @@ export function GalleryHero() {
         transition={{ duration: 1.1, ease: EASE, delay: 0.25 }}
         aria-label="Preview of case studies"
       >
-        {PREVIEW_IMAGES.map((img, i) => (
+        {previews.map((img, i) => (
           <motion.div
-            key={img.label}
+            key={img._key ?? i}
+            {...edit(itemPath('heroPhotos', img, 'photo'))}
             className={styles.thumbItem}
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0  }}
@@ -182,14 +185,14 @@ export function GalleryHero() {
             <div className={styles.thumbImgWrap}>
               <img
                 src={img.src}
-                alt={`${img.label} case preview`}
+                alt={img.photo?.alt ?? ''}
                 className={styles.thumbImg}
               />
               {/* Gold corner ornaments */}
               <div className={`${styles.corner} ${styles.cornerTL}`} aria-hidden="true" />
               <div className={`${styles.corner} ${styles.cornerBR}`} aria-hidden="true" />
             </div>
-            <span className={styles.thumbLabel}>{img.label}</span>
+            <span className={styles.thumbLabel}>{img.title}</span>
           </motion.div>
         ))}
 

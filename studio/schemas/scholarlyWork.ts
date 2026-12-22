@@ -1,149 +1,99 @@
-import { defineField, defineType } from 'sanity'
+import { BookIcon } from '@sanity/icons'
+import { defineArrayMember, defineField, defineType } from 'sanity'
+import { PaperLinkInput } from '../components/PaperLinkInput'
 
+/** A paper the doctor contributed to, shown on the Research page. */
 export const scholarlyWork = defineType({
   name: 'scholarlyWork',
-  title: 'Scholarly Publication',
+  title: 'Publication',
   type: 'document',
+  icon: BookIcon,
   fields: [
     defineField({
+      name: 'link',
+      title: 'Link to the paper',
+      type: 'url',
+      description: 'Paste the link that starts with https://doi.org/ and press Fill in details. You can also type everything yourself.',
+      components: { input: PaperLinkInput },
+      validation: (rule) =>
+        rule.custom((link, { document }) =>
+          link || document?.pdfFile ? true : 'Add the link to the paper, or upload its PDF below.',
+        ),
+    }),
+    defineField({
       name: 'title',
-      title: 'Paper / Publication Title',
+      title: 'Title',
       type: 'string',
-      description: 'e.g., Clinical Longevity of Ultra-Thin Ceramic Laminate Veneers in Anterior Aesthetic Rehabilitation',
-      validation: (Rule) => Rule.required().error('Paper title is required.'),
-    }),
-    defineField({
-      name: 'slug',
-      title: 'Slug',
-      type: 'slug',
-      options: {
-        source: 'title',
-        maxLength: 96,
-      },
-      validation: (Rule) => Rule.required(),
-    }),
-    defineField({
-      name: 'journal',
-      title: 'Journal / Publisher / Conference',
-      type: 'string',
-      description: 'e.g., International Journal of Esthetic Dentistry (IJED)',
-      validation: (Rule) => Rule.required().error('Journal or publishing body is required.'),
-    }),
-    defineField({
-      name: 'publicationDate',
-      title: 'Publication Date',
-      type: 'date',
-      options: {
-        dateFormat: 'YYYY-MM-DD',
-      },
-      validation: (Rule) => Rule.required(),
-    }),
-    defineField({
-      name: 'year',
-      title: 'Publication Year',
-      type: 'string',
-      description: 'e.g., 2025',
-      validation: (Rule) => Rule.required(),
-    }),
-    defineField({
-      name: 'category',
-      title: 'Research Category / Domain',
-      type: 'string',
-      options: {
-        list: [
-          { title: 'Pediatric & Preventive Dentistry', value: 'pediatric-preventive' },
-          { title: 'Orthodontics & Malocclusion Diagnosis', value: 'orthodontics' },
-          { title: 'Behavioral Dentistry & Patient Care', value: 'behavioral-dentistry' },
-          { title: 'Aesthetic Dentistry & Smile Design', value: 'aesthetic' },
-          { title: 'Biomimetic Restorative Dentistry', value: 'biomimetic' },
-          { title: 'Oral & Maxillofacial Surgery', value: 'oral-surgery' },
-          { title: 'Prosthodontics & Rehabilitation', value: 'prosthodontics' },
-          { title: 'Implantology & Bone Regeneration', value: 'implantology' },
-          { title: 'Clinical Case Series', value: 'clinical-case' },
-        ],
-      },
-      validation: (Rule) => Rule.required(),
+      validation: (rule) => rule.required().error('Add the title of the paper.'),
     }),
     defineField({
       name: 'authors',
-      title: 'Authors & Contributors',
+      title: 'Authors',
       type: 'array',
-      of: [{ type: 'string' }],
-      description: 'List authors in order of contribution. e.g., Dr. Hassan Salman (Lead Author), Dr. Tariq Mahmood',
-      validation: (Rule) => Rule.required().min(1).error('At least one author must be specified.'),
+      description: 'One name per line, in the same order as in the paper. Your own name must be in the list.',
+      of: [defineArrayMember({ type: 'string' })],
+      validation: (rule) => rule.required().min(1).error('Add the authors.'),
+    }),
+    defineField({ name: 'journal', title: 'Journal', type: 'string' }),
+    defineField({
+      name: 'year',
+      title: 'Year',
+      type: 'number',
+      description: 'Newest papers are shown first.',
+      validation: (rule) =>
+        rule
+          .required()
+          .integer()
+          .min(1950)
+          .max(new Date().getFullYear() + 1)
+          .error('Add the year, for example 2026.'),
+    }),
+    defineField({
+      name: 'topic',
+      title: 'Topic',
+      type: 'string',
+      options: {
+        list: [
+          'Pediatric & Preventive Dentistry',
+          'Orthodontics & Malocclusion Diagnosis',
+          'Behavioral Dentistry & Patient Care',
+          'Aesthetic Dentistry',
+          'Restorative Dentistry',
+          'Oral Surgery',
+          'Implantology',
+          'Prosthodontics',
+          'Case Reports',
+        ],
+      },
     }),
     defineField({
       name: 'abstract',
-      title: 'Abstract',
+      title: 'Summary',
       type: 'text',
       rows: 6,
-      description: 'Summary of the clinical study, objectives, methodology, and conclusions.',
-      validation: (Rule) => Rule.required().error('Abstract is required.'),
-    }),
-    defineField({
-      name: 'doi',
-      title: 'DOI / PubMed Link or Identifier',
-      type: 'url',
-      description: 'https://doi.org/... or PubMed URL',
+      description: 'Copy the abstract from the paper, or write a few sentences.',
     }),
     defineField({
       name: 'pdfFile',
-      title: 'Research Paper PDF Document',
+      title: 'PDF of the paper',
       type: 'file',
-      options: {
-        accept: '.pdf',
-      },
-      description: 'Upload the full peer-reviewed paper or clinical reprint (PDF).',
+      options: { accept: 'application/pdf' },
+      description: 'Only upload it if the journal allows you to share it. A link is always fine.',
     }),
     defineField({
-      name: 'citations',
-      title: 'Pre-formatted Citation (APA / BibTeX)',
-      type: 'object',
-      fields: [
-        {
-          name: 'apa',
-          title: 'APA Citation',
-          type: 'text',
-          rows: 2,
-        },
-        {
-          name: 'bibtex',
-          title: 'BibTeX Citation',
-          type: 'text',
-          rows: 4,
-        },
-        {
-          name: 'harvard',
-          title: 'Harvard Citation',
-          type: 'text',
-          rows: 2,
-        },
-      ],
-    }),
-    defineField({
-      name: 'isFeatured',
-      title: 'Feature as Spotlight Research',
-      type: 'boolean',
-      initialValue: false,
-    }),
-    defineField({
-      name: 'order',
-      title: 'Display Priority Order',
-      type: 'number',
-      initialValue: 0,
+      name: 'citation',
+      title: 'Citation',
+      type: 'text',
+      rows: 3,
+      description: 'Copied when a visitor presses Copy citation. Leave it empty to have one made for you.',
     }),
   ],
+  orderings: [{ name: 'newest', title: 'Newest first', by: [{ field: 'year', direction: 'desc' }] }],
   preview: {
-    select: {
-      title: 'title',
-      subtitle: 'journal',
-      year: 'year',
-    },
-    prepare({ title, subtitle, year }) {
-      return {
-        title,
-        subtitle: `${year ? `[${year}] ` : ''}${subtitle ?? ''}`,
-      }
-    },
+    select: { title: 'title', journal: 'journal', year: 'year' },
+    prepare: ({ title, journal, year }) => ({
+      title: title || 'Untitled publication',
+      subtitle: [year, journal].filter(Boolean).join(' · '),
+    }),
   },
 })

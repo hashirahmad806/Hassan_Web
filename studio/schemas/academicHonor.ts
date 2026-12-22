@@ -1,86 +1,51 @@
+import { StarIcon } from '@sanity/icons'
 import { defineField, defineType } from 'sanity'
 
+/** A degree or award, shown on the Research page. */
 export const academicHonor = defineType({
   name: 'academicHonor',
-  title: 'BDS Honors & Academic Distinction',
+  title: 'Degree or award',
   type: 'document',
+  icon: StarIcon,
   fields: [
     defineField({
       name: 'title',
-      title: 'Honor / Degree / Distinction Title',
+      title: 'Name of the degree or award',
       type: 'string',
-      description: 'e.g., Bachelor of Dental Surgery (BDS) - Magna Cum Laude',
-      validation: (Rule) => Rule.required().error('Title is required.'),
-    }),
-    defineField({
-      name: 'awardType',
-      title: 'Type of Distinction',
-      type: 'string',
-      options: {
-        list: [
-          { title: 'Gold Medal / First Position', value: 'gold-medal' },
-          { title: 'BDS Degree & Academic Honors', value: 'degree' },
-          { title: 'Clinical Distinction (Surgery / Prosthodontics)', value: 'clinical-distinction' },
-          { title: 'Fellowship & Professional Membership', value: 'fellowship' },
-          { title: 'Best Scientific Presentation Award', value: 'presentation-award' },
-        ],
-      },
-      validation: (Rule) => Rule.required(),
+      description: 'Exactly as written on the certificate.',
+      validation: (rule) => rule.required().error('Add the name.'),
     }),
     defineField({
       name: 'institution',
-      title: 'Awarding University / Medical Institution / Board',
+      title: 'Given by',
       type: 'string',
-      description: 'e.g., Khyber College of Dentistry (KCD) / Khyber Medical University',
-      validation: (Rule) => Rule.required(),
+      description: 'The university or organisation.',
+      validation: (rule) => rule.required().error('Add who gave it.'),
     }),
     defineField({
       name: 'year',
-      title: 'Year Conferred',
-      type: 'string',
-      description: 'e.g., 2023',
-      validation: (Rule) => Rule.required(),
-    }),
-    defineField({
-      name: 'citation',
-      title: 'Citation / Citation Summary',
-      type: 'text',
-      rows: 3,
-      description: 'Details of the distinction, criteria, or notable milestone.',
-    }),
-    defineField({
-      name: 'credentialDoc',
-      title: 'Certificate or Seal Document / Image',
-      type: 'image',
-      options: {
-        hotspot: true,
-      },
-      fields: [
-        {
-          name: 'alt',
-          type: 'string',
-          title: 'Alt text',
-        },
-      ],
-    }),
-    defineField({
-      name: 'order',
-      title: 'Display Priority Order',
+      title: 'Year',
       type: 'number',
-      initialValue: 0,
+      description: 'Newest is shown first.',
+      validation: (rule) =>
+        rule.integer().min(1950).max(new Date().getFullYear()).error('Add the year, for example 2021.'),
+    }),
+    defineField({ name: 'text', title: 'Short text', type: 'text', rows: 3 }),
+    defineField({
+      name: 'certificate',
+      title: 'Photo of the certificate',
+      type: 'image',
+      description: 'Visitors can open it. Cover private details first, such as an ID number.',
+      options: { hotspot: true, accept: 'image/*' },
+      fields: [defineField({ name: 'alt', title: 'Describe the photo', type: 'string' })],
     }),
   ],
   preview: {
-    select: {
-      title: 'title',
-      subtitle: 'institution',
-      year: 'year',
-    },
-    prepare({ title, subtitle, year }) {
-      return {
-        title,
-        subtitle: `${year ? `(${year}) ` : ''}${subtitle ?? ''}`,
-      }
-    },
+    select: { title: 'title', institution: 'institution', year: 'year', media: 'certificate' },
+    prepare: ({ title, institution, year, media }) => ({
+      title,
+      subtitle: [institution, year].filter(Boolean).join(' · '),
+      media,
+    }),
   },
 })

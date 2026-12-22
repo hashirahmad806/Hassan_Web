@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Calendar } from 'lucide-react';
 import { Header, Footer, MobileStickyActions, PageWrapper } from '@/components/layout';
 import { formatArticleDate, journalTopicLabel } from '@/content/journalTopics';
+import { editPage } from '@/content/editFields';
+import { usePage } from '@/content/SiteContentProvider';
 import { urlForImage } from '@/lib/sanity/image';
 import { editable, onDashboardEdit } from '@/lib/sanity/dashboard';
 import { postsQuery } from '@/lib/sanity/queries';
@@ -11,7 +13,10 @@ import type { Post } from '@/lib/sanity/types';
 
 type LoadState = 'loading' | 'ready' | 'error';
 
+const edit = editPage('journalPage');
+
 export default function JournalPage() {
+  const content = usePage('journalPage');
   const [posts, setPosts] = useState<Post[]>([]);
   const [loadState, setLoadState] = useState<LoadState>('loading');
   const [activeTopic, setActiveTopic] = useState('all');
@@ -53,14 +58,23 @@ export default function JournalPage() {
           />
 
           <div className="container-main relative z-10 mx-auto max-w-4xl">
-            <span className="mb-4 inline-block font-label-caps text-xs uppercase tracking-[0.24em] text-[#D0B892]">
-              Dr. Hassan · Clinical Journal
+            <span
+              className="mb-4 inline-block font-label-caps text-xs uppercase tracking-[0.24em] text-[#D0B892]"
+              {...edit('label')}
+            >
+              {content.label}
             </span>
             <h1 className="mb-6 font-display-lg text-4xl font-semibold tracking-tight text-[#f0e8d8] md:text-6xl">
-              Knowledge, Artistry &amp; <span className="italic text-[#D0B892]">Perspectives</span>
+              <span {...edit('heading')}>{content.heading}</span>{' '}
+              <span className="italic text-[#D0B892]" {...edit('headingAccent')}>
+                {content.headingAccent}
+              </span>
             </h1>
-            <p className="mx-auto max-w-2xl font-body-md text-base leading-relaxed text-[#f0e8d8]/70 md:text-lg">
-              Practical advice on dental care and treatment, written by Dr. Hassan.
+            <p
+              className="mx-auto max-w-2xl font-body-md text-base leading-relaxed text-[#f0e8d8]/70 md:text-lg"
+              {...edit('text')}
+            >
+              {content.text}
             </p>
 
             {topics.length > 1 && (

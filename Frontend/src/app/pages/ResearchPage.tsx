@@ -1,712 +1,265 @@
-import { useState, useMemo, useEffect, useRef } from 'react';
+import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Skeleton } from 'boneyard-js/react';
-import {
-  BookOpen,
-  FileText,
-  Download,
-  ExternalLink,
-  Copy,
-  Check,
-  Search,
-  ChevronDown,
-  ChevronUp,
-  Sparkles,
-  GraduationCap,
-  Medal,
-  ShieldCheck,
-  ArrowRight,
-  Calendar,
-  X,
-} from 'lucide-react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useGSAP } from '@gsap/react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Header, Footer, MobileStickyActions, PageWrapper } from '@/components/layout';
-import {
-  fallbackScholarlyWorks,
-  fallbackAcademicHonors,
-  researchCategories,
-  type ScholarlyWorkItem,
-  type AcademicHonorItem,
-} from '@/content/scholarlyContent';
-import {
-  fetchSanityScholarlyWorks,
-  fetchSanityAcademicHonors,
-} from '@/lib/sanity/services';
-import { useContact } from '@/content/SiteContentProvider';
+import { PublicationList } from '@/components/research/PublicationList';
+import { EditHint } from '@/components/ui';
+import { editPage } from '@/content/editFields';
+import { formatArticleDate } from '@/content/journalTopics';
+import { usePage } from '@/content/SiteContentProvider';
+import { useResearch } from '@/hooks/useResearch';
+import { linkLabel, type Award, type ResearchPost } from '@/lib/research';
+import { editable, type EditAttribute } from '@/lib/sanity/dashboard';
+import { urlForImage } from '@/lib/sanity/image';
 
-gsap.registerPlugin(ScrollTrigger);
+const edit = editPage('researchPage');
 
-export default function ResearchPage() {
-  const siteConfig = useContact();
-  const [papers, setPapers] = useState<ScholarlyWorkItem[]>(fallbackScholarlyWorks);
-  const [honors, setHonors] = useState<AcademicHonorItem[]>(fallbackAcademicHonors);
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('all');
-  const [expandedAbstracts, setExpandedAbstracts] = useState<Record<string, boolean>>({});
-  const [citationModalPaper, setCitationModalPaper] = useState<ScholarlyWorkItem | null>(null);
-  const [citationFormat, setCitationFormat] = useState<'apa' | 'bibtex' | 'harvard'>('apa');
-  const [copiedState, setCopiedState] = useState(false);
-  const [downloadModalPaper, setDownloadModalPaper] = useState<ScholarlyWorkItem | null>(null);
-
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  // Fetch from Sanity CMS with fallback resilience
-  useEffect(() => {
-    async function loadData() {
-      try {
-        const [worksRes, honorsRes] = await Promise.all([
-          fetchSanityScholarlyWorks(),
-          fetchSanityAcademicHonors(),
-        ]);
-
-        if (worksRes.success && Array.isArray(worksRes.data) && worksRes.data.length > 0) {
-          // Normalize Sanity documents or fallback to structured format
-          const formatted: ScholarlyWorkItem[] = worksRes.data.map((item: any, idx) => ({
-            id: item._id || item.id || `paper-${idx}`,
-            title: item.title,
-            slug: item.slug?.current || item.slug || `paper-${idx}`,
-            journal: item.journal,
-            publicationDate: item.publicationDate || item.year,
-            year: item.year || (item.publicationDate ? new Date(item.publicationDate).getFullYear().toString() : '2024'),
-            category: item.category || 'aesthetic',
-            categoryLabel: item.categoryLabel || item.category || 'Aesthetic Dentistry',
-            authors: item.authors || ['Dr. Hassan Salman'],
-            leadAuthor: item.leadAuthor || (item.authors?.[0] ?? 'Dr. Hassan Salman'),
-            abstract: typeof item.abstract === 'string' ? item.abstract : 'Abstract available upon publication request.',
-            doi: item.doi,
-            doiUrl: item.doiUrl || (item.doi?.startsWith('http') ? item.doi : item.doi ? `https://doi.org/${item.doi}` : undefined),
-            pdfUrl: item.pdfUrl || item.pdfFile?.asset?.url || '#',
-            citations: item.citations || {
-              apa: `${item.authors?.[0] || 'Salman, H.'} (${item.year || '2024'}). ${item.title}. ${item.journal}.`,
-              bibtex: `@article{paper_${idx},\n  title={${item.title}},\n  author={${item.authors?.[0] || 'Salman, Hassan'}},\n  journal={${item.journal}},\n  year={${item.year || '2024'}}\n}`,
-              harvard: `${item.authors?.[0] || 'Salman, H.'}, ${item.year || '2024'}. ${item.title}. ${item.journal}.`,
-            },
-            isFeatured: item.isFeatured,
-            order: item.order ?? idx,
-          }));
-          setPapers(formatted);
-        }
-
-        if (honorsRes.success && Array.isArray(honorsRes.data) && honorsRes.data.length > 0) {
-          const formattedHonors: AcademicHonorItem[] = honorsRes.data.map((h: any, idx) => ({
-            id: h._id || h.id || `honor-${idx}`,
-            title: h.title,
-            awardType: h.awardType || 'degree',
-            awardTypeLabel: h.awardTypeLabel || h.awardType || 'Academic Distinction',
-            institution: h.institution,
-            year: h.year,
-            citation: h.citation || '',
-            credentialDocUrl: h.credentialDocUrl,
-            badge: h.badge || 'Verified Credential',
-            order: h.order ?? idx,
-          }));
-          setHonors(formattedHonors);
-        }
-      } catch {
-        // Retain fallback data gracefully
-      }
-    }
-    loadData();
-  }, []);
-
-  // GSAP Entrance Animations
-  useGSAP(
-    () => {
-      const sections = gsap.utils.toArray('.animate-research-section') as HTMLElement[];
-      sections.forEach((section) => {
-        gsap.fromTo(
-          section,
-          { opacity: 0, y: 35 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.9,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: section,
-              start: 'top 85%',
-              toggleActions: 'play none none reverse',
-            },
-          }
-        );
-      });
-
-      const staggers = gsap.utils.toArray('.animate-stagger-group') as HTMLElement[];
-      staggers.forEach((group) => {
-        const items = group.querySelectorAll('.animate-stagger-card');
-        gsap.fromTo(
-          items,
-          { opacity: 0, y: 25 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.7,
-            stagger: 0.12,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: group,
-              start: 'top 85%',
-              toggleActions: 'play none none reverse',
-            },
-          }
-        );
-      });
-    },
-    { scope: containerRef }
+function PageSection({
+  id,
+  heading,
+  headingEdit,
+  children,
+}: {
+  id: string;
+  heading: string;
+  headingEdit: EditAttribute;
+  children: ReactNode;
+}) {
+  return (
+    <section
+      id={id}
+      aria-labelledby={`${id}-heading`}
+      className="container-main scroll-mt-28 py-12 md:py-16"
+    >
+      <h2
+        id={`${id}-heading`}
+        className="mb-8 font-display-lg text-3xl text-primary md:text-4xl"
+        {...headingEdit}
+      >
+        {heading}
+      </h2>
+      {children}
+    </section>
   );
+}
 
-  // Filtered papers based on search query and category
-  const filteredPapers = useMemo(() => {
-    return papers.filter((paper) => {
-      const matchesCategory =
-        selectedCategory === 'all' ||
-        paper.category.toLowerCase() === selectedCategory.toLowerCase();
+function PostCard({ post }: { post: ResearchPost }) {
+  return (
+    <li
+      className="flex flex-col overflow-hidden rounded-xl border border-outline-variant/50 bg-surface-container-lowest"
+      {...editable(post._id, 'researchPost', 'title')}
+    >
+      {post.image?.asset && (
+        <img
+          src={urlForImage(post.image).width(800).height(450).fit('crop').url()}
+          alt={post.image.alt ?? ''}
+          loading="lazy"
+          className="aspect-video w-full object-cover"
+        />
+      )}
+      <div className="flex flex-1 flex-col gap-3 p-6">
+        {(post.kind || post.date) && (
+          <p className="font-body-md text-sm text-on-surface-variant">
+            {post.kind}
+            {post.kind && post.date && ' · '}
+            {post.date && <time dateTime={post.date}>{formatArticleDate(post.date)}</time>}
+          </p>
+        )}
+        <h3 className="text-pretty font-display-lg text-xl leading-snug text-on-surface">
+          {post.title}
+        </h3>
+        {post.text && (
+          <p className="whitespace-pre-line font-body-md text-sm leading-relaxed text-on-surface-variant">
+            {post.text}
+          </p>
+        )}
+        <a
+          href={post.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-auto inline-flex min-h-11 items-center gap-1.5 font-body-md text-sm font-medium text-primary underline-offset-4 hover:underline"
+        >
+          {linkLabel(post.link)}
+          <ArrowUpRight size={15} aria-hidden="true" />
+          <span className="sr-only">: {post.title} (opens in a new tab)</span>
+        </a>
+      </div>
+    </li>
+  );
+}
 
-      const query = searchQuery.toLowerCase().trim();
-      if (!query) return matchesCategory;
+function AwardItem({ award }: { award: Award }) {
+  const certificate = award.certificate?.asset ? award.certificate : null;
+  return (
+    <li
+      className="flex gap-5 border-t border-outline-variant/50 py-6"
+      {...editable(award._id, 'academicHonor', 'title')}
+    >
+      {certificate && (
+        <a
+          href={urlForImage(certificate).width(1600).url()}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="h-24 w-24 shrink-0 overflow-hidden rounded-lg border border-outline-variant/50"
+        >
+          <img
+            src={urlForImage(certificate).width(240).height(240).fit('crop').url()}
+            alt={certificate.alt || `Certificate: ${award.title}`}
+            loading="lazy"
+            className="h-full w-full object-cover"
+          />
+        </a>
+      )}
+      <div className="space-y-1.5">
+        <h3 className="font-display-lg text-xl leading-snug text-on-surface">{award.title}</h3>
+        <p className="font-body-md text-sm text-primary">
+          {[award.institution, award.year].filter(Boolean).join(' · ')}
+        </p>
+        {award.text && (
+          <p className="font-body-md text-sm leading-relaxed text-on-surface-variant">
+            {award.text}
+          </p>
+        )}
+      </div>
+    </li>
+  );
+}
 
-      const matchesSearch =
-        paper.title.toLowerCase().includes(query) ||
-        paper.abstract.toLowerCase().includes(query) ||
-        paper.journal.toLowerCase().includes(query) ||
-        paper.authors.some((author) => author.toLowerCase().includes(query)) ||
-        paper.year.includes(query);
+/** The doctor's publications, posts and awards, all added by him in the dashboard. */
+export default function ResearchPage() {
+  const content = usePage('researchPage');
+  const research = useResearch();
+  const { papers = [], posts = [], awards = [] } = research ?? {};
 
-      return matchesCategory && matchesSearch;
-    });
-  }, [papers, selectedCategory, searchQuery]);
-
-  const toggleAbstract = (id: string) => {
-    setExpandedAbstracts((prev) => ({ ...prev, [id]: !prev[id] }));
-  };
-
-  const handleCopyCitation = (text: string) => {
-    navigator.clipboard.writeText(text);
-    setCopiedState(true);
-    setTimeout(() => setCopiedState(false), 2400);
-  };
+  const contents = [
+    { id: 'publications', count: papers.length, one: 'publication', many: 'publications' },
+    { id: 'posts', count: posts.length, one: 'post', many: 'posts' },
+    { id: 'awards', count: awards.length, one: 'award', many: 'awards' },
+  ].filter(({ count }) => count > 0);
 
   return (
     <Skeleton name="research" loading={false}>
       <PageWrapper>
         <Header />
-        <main className="w-full pt-28 pb-20 bg-background" ref={containerRef}>
-          {/* ── 1. Hero Section ──────────────────────────────────────── */}
-          <section className="container-main py-12 md:py-20 animate-research-section">
-            <div className="max-w-4xl mx-auto text-center space-y-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-gold-accent/40 bg-surface-container-low px-4 py-1.5 shadow-sm">
-                <Sparkles size={14} className="text-gold-accent animate-pulse" />
-                <span className="font-label-caps text-xs uppercase tracking-[0.2em] text-primary">
-                  Academic Rigor &amp; Clinical Evidence
-                </span>
-              </div>
-
-              <h1 className="font-display-lg text-headline-lg-mobile md:text-display-lg text-primary tracking-tight leading-tight">
-                Scholarly Inquiries in Contemporary Smile Artistry
+        <main className="min-h-screen bg-background pb-20">
+          <section className="bg-[#0f0d0b] pb-16 pt-36 text-[#f0e8d8] md:pb-20 md:pt-44">
+            <div className="container-main">
+              <p
+                className="mb-4 font-label-caps text-xs uppercase tracking-[0.24em] text-[#D0B892]"
+                {...edit('label')}
+              >
+                {content.label}
+              </p>
+              <h1
+                className="mb-6 max-w-4xl text-balance font-display-lg text-4xl font-semibold tracking-tight md:text-6xl"
+                {...edit('heading')}
+              >
+                {content.heading}
               </h1>
-
-              <p className="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto leading-relaxed">
-                Elevating aesthetic dental surgery beyond intuition. Grounded in peer-reviewed clinical research, biomimetic material sciences, and BDS surgical excellence.
+              <p
+                className="max-w-2xl font-body-md text-base leading-relaxed text-[#f0e8d8]/75 md:text-lg"
+                {...edit('text')}
+              >
+                {content.text}
               </p>
-
+              {contents.length > 0 && (
+                <nav aria-label="On this page" className="mt-8 flex flex-wrap gap-x-8">
+                  {contents.map(({ id, count, one, many }) => (
+                    <a
+                      key={id}
+                      href={`#${id}`}
+                      className="inline-flex min-h-11 items-center font-body-md text-sm text-[#D0B892] underline underline-offset-4 hover:text-[#f0e8d8]"
+                    >
+                      {count} {count === 1 ? one : many}
+                    </a>
+                  ))}
+                </nav>
+              )}
             </div>
           </section>
 
-          {/* ── 2. BDS Academic Honors & Distinctions ─────────────────── */}
-          {honors.length > 0 && (
-          <section className="container-main py-12 md:py-16 animate-research-section">
-            <div className="mb-10 text-center md:text-left flex flex-col md:flex-row md:items-end justify-between gap-4">
-              <div>
-                <span className="font-label-caps text-xs uppercase tracking-[0.2em] text-gold-accent flex items-center gap-1.5 justify-center md:justify-start">
-                  <Medal size={14} /> Medical Credentials &amp; Honors
-                </span>
-                <h2 className="mt-2 font-display-lg text-3xl md:text-4xl text-primary">
-                  BDS Achievements &amp; Academic Honors
-                </h2>
-              </div>
-              <p className="font-body-md text-sm text-on-surface-variant max-w-md">
-                Formal medical qualifications and academic distinctions awarded by leading dental and health authorities.
+          <PageSection
+            id="publications"
+            heading={content.publicationsHeading}
+            headingEdit={edit('publicationsHeading')}
+          >
+            {!research && (
+              <p role="status" className="min-h-[50vh] font-body-md text-on-surface-variant">
+                Loading publications…
               </p>
-            </div>
+            )}
+            {research && papers.length === 0 && (
+              <p className="border-t border-outline-variant/50 py-10 font-body-md text-on-surface-variant">
+                No publications yet. Please check back soon.
+              </p>
+            )}
+            {papers.length > 0 && (
+              <PublicationList papers={papers} doctorName={content.authorName} />
+            )}
+          </PageSection>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-stagger-group">
-              {honors.map((honor) => (
-                <div
-                  key={honor.id}
-                  className="animate-stagger-card group relative rounded-2xl border border-outline-variant/30 bg-surface-container-low p-6 md:p-8 transition-all duration-300 hover:border-gold-accent/50 hover:shadow-lg flex flex-col justify-between"
-                >
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full bg-primary/10 text-primary">
-                        <GraduationCap size={13} /> {honor.year}
-                      </span>
-                      <span className="text-xs uppercase tracking-wider font-semibold text-gold-accent border border-gold-accent/30 rounded-full px-2.5 py-0.5">
-                        {honor.badge}
-                      </span>
-                    </div>
-
-                    <h3 className="font-display-lg text-xl text-on-surface group-hover:text-primary transition-colors">
-                      {honor.title}
-                    </h3>
-
-                    <p className="font-body-md text-xs uppercase tracking-wider text-primary font-medium">
-                      {honor.institution}
-                    </p>
-
-                    <p className="font-body-md text-sm text-on-surface-variant leading-relaxed">
-                      {honor.citation}
-                    </p>
-                  </div>
-
-                  <div className="mt-6 pt-4 border-t border-outline-variant/20 flex items-center justify-between text-xs text-on-surface-variant">
-                    <span className="inline-flex items-center gap-1 text-gold-accent font-medium">
-                      <ShieldCheck size={14} /> {honor.awardTypeLabel}
-                    </span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
+          {posts.length > 0 && (
+            <PageSection
+              id="posts"
+              heading={content.postsHeading}
+              headingEdit={edit('postsHeading')}
+            >
+              <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {posts.map((post) => (
+                  <PostCard key={post._id} post={post} />
+                ))}
+              </ul>
+            </PageSection>
+          )}
+          {research && posts.length === 0 && (
+            <EditHint>
+              Posts, talks and news appear here. To add one, open Home and press Add a link.
+            </EditHint>
           )}
 
-          {/* ── 3. Research Publications Repository ──────────────────── */}
-          <section className="container-main py-12 md:py-20 animate-research-section" id="publications">
-            <div className="mb-10 text-center md:text-left flex flex-col md:flex-row md:items-end justify-between gap-6">
-              <div>
-                <span className="font-label-caps text-xs uppercase tracking-[0.2em] text-gold-accent flex items-center gap-1.5 justify-center md:justify-start">
-                  <BookOpen size={14} /> Clinical Library
-                </span>
-                <h2 className="mt-2 font-display-lg text-3xl md:text-4xl text-primary">
-                  Peer-Reviewed Papers &amp; Clinical Investigations
-                </h2>
-              </div>
-              <p className="font-body-md text-sm text-on-surface-variant max-w-md">
-                Search and download scientific publications, biomimetic case investigations, and clinical protocols.
-              </p>
-            </div>
+          {awards.length > 0 && (
+            <PageSection
+              id="awards"
+              heading={content.awardsHeading}
+              headingEdit={edit('awardsHeading')}
+            >
+              <ul className="grid gap-x-12 md:grid-cols-2">
+                {awards.map((award) => (
+                  <AwardItem key={award._id} award={award} />
+                ))}
+              </ul>
+            </PageSection>
+          )}
+          {research && awards.length === 0 && (
+            <EditHint>
+              Degrees and awards appear here. To add one, open Home and press Add an award.
+            </EditHint>
+          )}
 
-            {/* Filter & Search Toolbar */}
-            <div className="mb-8 space-y-4 rounded-2xl border border-outline-variant/30 bg-surface-container-low p-4 md:p-6 shadow-sm">
-              <div className="flex flex-col md:flex-row gap-4 items-center justify-between">
-                {/* Search Bar */}
-                <div className="relative w-full md:w-96">
-                  <Search
-                    size={18}
-                    className="absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant"
-                  />
-                  <input
-                    type="text"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search by title, topic, co-author, or journal..."
-                    className="w-full rounded-xl border border-outline-variant/40 bg-surface pl-10 pr-10 py-2.5 text-sm text-on-surface focus:border-gold-accent focus:outline-none transition-colors"
-                  />
-                  {searchQuery && (
-                    <button
-                      type="button"
-                      onClick={() => setSearchQuery('')}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-on-surface"
-                      aria-label="Clear search"
-                    >
-                      <X size={16} />
-                    </button>
-                  )}
-                </div>
-
-                <div className="text-xs text-on-surface-variant font-medium">
-                  Showing <span className="font-bold text-primary">{filteredPapers.length}</span> of {papers.length} publications
-                </div>
-              </div>
-
-              {/* Category Pills */}
-              <div className="flex flex-wrap gap-2 pt-2 border-t border-outline-variant/20">
-                {researchCategories.map((cat) => {
-                  const isActive = selectedCategory === cat.key;
-                  return (
-                    <button
-                      key={cat.key}
-                      type="button"
-                      onClick={() => setSelectedCategory(cat.key)}
-                      className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-200 ${
-                        isActive
-                          ? 'bg-primary text-on-primary shadow-sm'
-                          : 'bg-surface hover:bg-surface-container border border-outline-variant/30 text-on-surface-variant hover:text-on-surface'
-                      }`}
-                    >
-                      {cat.label}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Publication List */}
-            {filteredPapers.length === 0 ? (
-              <div className="text-center py-16 rounded-2xl border border-dashed border-outline-variant/40 bg-surface-container-low p-8">
-                <BookOpen size={36} className="mx-auto text-gold-accent mb-3" />
-                <h3 className="font-display-lg text-lg text-primary">No publications found</h3>
-                <p className="text-sm text-on-surface-variant mt-1">
-                  Try adjusting your search keywords or resetting the category filter.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSearchQuery('');
-                    setSelectedCategory('all');
-                  }}
-                  className="mt-4 inline-flex items-center gap-1.5 text-xs uppercase tracking-wider font-semibold text-gold-accent hover:underline"
+          <section className="container-main py-12">
+            <div className="flex flex-col items-start justify-between gap-6 rounded-2xl bg-surface-container-high p-8 md:flex-row md:items-center md:p-12">
+              <div className="max-w-xl space-y-2">
+                <h2
+                  className="font-display-lg text-2xl text-primary md:text-3xl"
+                  {...edit('contactHeading')}
                 >
-                  Reset all filters
-                </button>
-              </div>
-            ) : (
-              <div className="space-y-6">
-                {filteredPapers.map((paper) => {
-                  const isExpanded = !!expandedAbstracts[paper.id];
-                  return (
-                    <article
-                      key={paper.id}
-                      className="group rounded-2xl border border-outline-variant/30 bg-surface-container-low p-6 md:p-8 transition-all duration-300 hover:border-gold-accent/40 hover:shadow-md"
-                    >
-                      <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
-                        <div className="space-y-3 flex-1">
-                          {/* Metadata row */}
-                          <div className="flex flex-wrap items-center gap-2">
-                            <span className="inline-flex items-center gap-1 rounded-md bg-gold-accent/15 px-2.5 py-0.5 font-label-caps text-xs font-semibold text-primary">
-                              <Calendar size={12} /> {paper.year}
-                            </span>
-                            <span className="rounded-md border border-outline-variant/30 bg-surface px-2.5 py-0.5 text-xs text-on-surface-variant">
-                              {paper.journal}
-                            </span>
-                            {paper.isFeatured && (
-                              <span className="inline-flex items-center gap-1 rounded-md bg-primary text-on-primary px-2.5 py-0.5 text-xs font-medium">
-                                <Sparkles size={11} /> Spotlight Research
-                              </span>
-                            )}
-                          </div>
-
-                          {/* Paper Title */}
-                          <h3 className="font-display-lg text-xl md:text-2xl text-on-surface group-hover:text-primary transition-colors leading-snug">
-                            {paper.title}
-                          </h3>
-
-                          {/* Authors */}
-                          <div className="text-sm text-on-surface-variant flex flex-wrap items-center gap-1.5">
-                            <span className="font-medium text-on-surface">Authors:</span>
-                            {paper.authors.map((author, i) => {
-                              const isHassan = author.toLowerCase().includes('hassan');
-                              return (
-                                <span
-                                  key={author}
-                                  className={
-                                    isHassan
-                                      ? 'font-semibold text-primary underline decoration-gold-accent/50 underline-offset-2'
-                                      : 'text-on-surface-variant'
-                                  }
-                                >
-                                  {author}
-                                  {i < paper.authors.length - 1 ? ',' : ''}
-                                </span>
-                              );
-                            })}
-                          </div>
-
-                          {/* Abstract Preview / Accordion */}
-                          <div className="pt-2">
-                            <p
-                              className={`font-body-md text-sm text-on-surface-variant leading-relaxed ${
-                                isExpanded ? '' : 'line-clamp-2'
-                              }`}
-                            >
-                              <strong className="text-on-surface font-medium">Abstract: </strong>
-                              {paper.abstract}
-                            </p>
-
-                            <button
-                              type="button"
-                              onClick={() => toggleAbstract(paper.id)}
-                              className="mt-2 inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-gold-accent hover:text-primary transition-colors"
-                            >
-                              <span>{isExpanded ? 'Collapse Abstract' : 'Read Full Abstract'}</span>
-                              {isExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
-                            </button>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Action Bar */}
-                      <div className="mt-6 pt-5 border-t border-outline-variant/20 flex flex-wrap items-center justify-between gap-4">
-                        <div className="flex flex-wrap items-center gap-3">
-                          {/* PDF Download Button */}
-                          {paper.pdfUrl && paper.pdfUrl !== '#' ? (
-                            <a
-                              href={paper.pdfUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2 text-xs font-button text-on-primary transition-all hover:bg-gold-accent hover:text-on-surface shadow-sm"
-                            >
-                              <Download size={14} />
-                              <span>Download Paper (PDF)</span>
-                            </a>
-                          ) : (
-                            <button
-                              type="button"
-                              onClick={() => setDownloadModalPaper(paper)}
-                              className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2 text-xs font-button text-on-primary transition-all hover:bg-gold-accent hover:text-on-surface shadow-sm"
-                            >
-                              <Download size={14} />
-                              <span>Download Paper (PDF)</span>
-                            </button>
-                          )}
-
-                          {/* DOI Link */}
-                          {paper.doiUrl && (
-                            <a
-                              href={paper.doiUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 rounded-xl border border-outline-variant/40 bg-surface px-4 py-2 text-xs font-button text-on-surface transition-colors hover:border-gold-accent hover:text-primary"
-                            >
-                              <ExternalLink size={13} />
-                              <span>View Journal / DOI</span>
-                            </a>
-                          )}
-
-                          {/* Copy Citation */}
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setCitationModalPaper(paper);
-                              setCitationFormat('apa');
-                            }}
-                            className="inline-flex items-center gap-1.5 rounded-xl border border-outline-variant/40 bg-surface px-4 py-2 text-xs font-button text-on-surface transition-colors hover:border-gold-accent hover:text-primary"
-                          >
-                            <Copy size={13} />
-                            <span>Cite Paper</span>
-                          </button>
-                        </div>
-
-                        {paper.doi && (
-                          <div className="text-xs text-on-surface-variant font-mono">
-                            DOI: {paper.doi}
-                          </div>
-                        )}
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
-            )}
-          </section>
-
-          {/* ── 4. Academic Inquiries & Collaboration CTA ─────────────── */}
-          <section className="container-main py-12 md:py-16 animate-research-section">
-            <div className="rounded-3xl border border-gold-accent/40 bg-gradient-to-br from-surface-container to-surface-container-highest p-8 md:p-14 text-center md:text-left relative overflow-hidden shadow-md">
-              <div className="max-w-2xl space-y-4 relative z-10">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-gold-accent/20 px-3 py-1 font-label-caps text-xs uppercase tracking-widest text-primary font-semibold">
-                  <FileText size={13} /> Clinical Research Collaborations
-                </span>
-
-                <h2 className="font-display-lg text-2xl md:text-4xl text-primary leading-tight">
-                  Request Clinical Reprints or Discuss Academic Inquiries
+                  {content.contactHeading}
                 </h2>
-
-                <p className="font-body-lg text-sm md:text-base text-on-surface-variant leading-relaxed">
-                  Are you a clinician, researcher, or postgraduate resident seeking full datasets, surgical protocols, or lecture symposiums? We welcome academic dialogues and peer collaborations.
+                <p className="font-body-md text-on-surface-variant" {...edit('contactText')}>
+                  {content.contactText}
                 </p>
-
-                <div className="flex flex-wrap items-center gap-4 pt-4">
-                  <Link
-                    to="/contact"
-                    className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3 font-button text-sm text-on-primary transition-all hover:bg-gold-accent hover:text-on-surface shadow-md"
-                  >
-                    <span>Send Academic Inquiry</span>
-                    <ArrowRight size={15} />
-                  </Link>
-
-                  <a
-                    href={`mailto:${siteConfig.email}?subject=Academic%20Research%20Inquiry%20-%20Dr.%20Hassan`}
-                    className="inline-flex items-center gap-2 rounded-full border border-outline-variant/60 bg-surface px-6 py-3 font-button text-sm text-on-surface transition-colors hover:border-gold-accent hover:text-primary"
-                  >
-                    <span>Direct Email Reprints</span>
-                  </a>
-                </div>
               </div>
-
-              {/* Decorative Luxury Watermark */}
-              <div
-                className="absolute right-4 bottom-4 md:right-12 md:bottom-8 opacity-10 pointer-events-none text-primary"
-                aria-hidden="true"
+              <Link
+                to="/contact"
+                className="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-full bg-primary px-7 font-button text-sm text-on-primary transition-colors hover:bg-gold-accent hover:text-on-surface"
               >
-                <BookOpen size={240} strokeWidth={1} />
-              </div>
+                <span {...edit('contactButton')}>{content.contactButton}</span>
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
             </div>
           </section>
         </main>
-
-        {/* ── Citation Modal ───────────────────────────────────────── */}
-        {citationModalPaper && (
-          <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="citation-dialog-title"
-          >
-            <div className="w-full max-w-xl rounded-2xl border border-gold-accent/30 bg-surface p-6 md:p-8 shadow-2xl space-y-5">
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <span className="font-label-caps text-xs uppercase tracking-wider text-gold-accent">
-                    Citation Tool
-                  </span>
-                  <h3 id="citation-dialog-title" className="font-display-lg text-lg md:text-xl text-primary mt-1">
-                    Cite This Research Paper
-                  </h3>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setCitationModalPaper(null)}
-                  className="rounded-lg p-1.5 text-on-surface-variant hover:bg-surface-container hover:text-on-surface"
-                  aria-label="Close modal"
-                >
-                  <X size={20} />
-                </button>
-              </div>
-
-              {/* Format selection tabs */}
-              <div className="flex border-b border-outline-variant/30 pb-2 gap-4 text-xs font-semibold uppercase tracking-wider">
-                {(['apa', 'bibtex', 'harvard'] as const).map((fmt) => (
-                  <button
-                    key={fmt}
-                    type="button"
-                    onClick={() => setCitationFormat(fmt)}
-                    className={`pb-2 transition-colors relative ${
-                      citationFormat === fmt
-                        ? 'text-primary border-b-2 border-gold-accent font-bold'
-                        : 'text-on-surface-variant hover:text-on-surface'
-                    }`}
-                  >
-                    {fmt.toUpperCase()}
-                  </button>
-                ))}
-              </div>
-
-              {/* Citation Content Box */}
-              <div className="rounded-xl border border-outline-variant/30 bg-surface-container-low p-4 font-mono text-xs text-on-surface whitespace-pre-wrap select-all leading-relaxed max-h-56 overflow-y-auto">
-                {citationModalPaper.citations[citationFormat]}
-              </div>
-
-              <div className="flex items-center justify-between gap-4 pt-2">
-                <span className="text-xs text-on-surface-variant">
-                  {copiedState ? '✓ Citation copied to clipboard!' : 'Click copy to copy formatted text.'}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => handleCopyCitation(citationModalPaper.citations[citationFormat])}
-                  className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 font-button text-xs text-on-primary transition-all hover:bg-gold-accent hover:text-on-surface shadow-sm"
-                >
-                  {copiedState ? <Check size={14} /> : <Copy size={14} />}
-                  <span>{copiedState ? 'Copied!' : 'Copy to Clipboard'}</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* ── Download / Document Viewer Modal ─────────────────────── */}
-        {downloadModalPaper && (
-          <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="download-dialog-title"
-          >
-            <div className="w-full max-w-2xl rounded-2xl border border-gold-accent/30 bg-surface p-6 md:p-8 shadow-2xl space-y-5">
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <span className="font-label-caps text-xs uppercase tracking-wider text-gold-accent">
-                    Document Access &amp; Reprints
-                  </span>
-                  <h3 id="download-dialog-title" className="font-display-lg text-lg md:text-xl text-primary mt-1">
-                    {downloadModalPaper.title}
-                  </h3>
-                  <p className="text-xs text-on-surface-variant mt-1">
-                    {downloadModalPaper.journal} ({downloadModalPaper.year})
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setDownloadModalPaper(null)}
-                  className="rounded-lg p-1.5 text-on-surface-variant hover:bg-surface-container hover:text-on-surface"
-                  aria-label="Close modal"
-                >
-                  <X size={20} />
-                </button>
-              </div>
-
-              <div className="rounded-xl border border-outline-variant/30 bg-surface-container-low p-5 space-y-3">
-                <div className="flex items-center gap-2 text-xs font-semibold text-primary">
-                  <FileText size={16} className="text-gold-accent" />
-                  <span>Clinical Reprint Notice</span>
-                </div>
-                <p className="text-xs text-on-surface-variant leading-relaxed">
-                  The complete peer-reviewed PDF manuscript, clinical methodology figures, and high-resolution clinical photography are provided under educational fair-use for healthcare professionals and patients.
-                </p>
-                {downloadModalPaper.doi && (
-                  <p className="text-xs font-mono text-on-surface">
-                    Registered Identifier: <strong>{downloadModalPaper.doi}</strong>
-                  </p>
-                )}
-              </div>
-
-              <div className="flex flex-wrap items-center justify-end gap-3 pt-2">
-                <button
-                  type="button"
-                  onClick={() => setDownloadModalPaper(null)}
-                  className="rounded-xl border border-outline-variant/40 px-4 py-2.5 text-xs font-button text-on-surface hover:bg-surface-container transition-colors"
-                >
-                  Close
-                </button>
-
-                {downloadModalPaper.doiUrl && (
-                  <a
-                    href={downloadModalPaper.doiUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-gold-accent/50 bg-surface-container px-4 py-2.5 text-xs font-button text-primary hover:bg-gold-accent hover:text-on-surface transition-colors"
-                  >
-                    <ExternalLink size={13} />
-                    <span>Publisher DOI Portal</span>
-                  </a>
-                )}
-
-                {downloadModalPaper.pdfUrl && downloadModalPaper.pdfUrl !== '#' ? (
-                  <a
-                    href={downloadModalPaper.pdfUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 font-button text-xs text-on-primary hover:bg-gold-accent hover:text-on-surface transition-all shadow-sm"
-                  >
-                    <Download size={14} />
-                    <span>Download Full Manuscript PDF</span>
-                  </a>
-                ) : (
-                  <a
-                    href={`mailto:${siteConfig.email}?subject=Full%20PDF%20Manuscript%20Request%20-%20${encodeURIComponent(
-                      downloadModalPaper.title
-                    )}`}
-                    className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 font-button text-xs text-on-primary hover:bg-gold-accent hover:text-on-surface transition-all shadow-sm"
-                  >
-                    <Download size={14} />
-                    <span>Request Full Manuscript PDF</span>
-                  </a>
-                )}
-              </div>
-            </div>
-          </div>
-        )}
-
         <MobileStickyActions />
         <Footer />
       </PageWrapper>
