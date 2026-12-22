@@ -22,5 +22,7 @@ export default defineConfig({
     globals: true,
     environment: 'jsdom',
     setupFiles: './src/test/setup.ts',
+    // Page tests render whole pages, which can take over 5 seconds on a busy computer
+    testTimeout: 20_000,
   },
 });

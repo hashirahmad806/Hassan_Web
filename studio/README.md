@@ -9,7 +9,7 @@ opens its box beside it. Changes show in the preview at once and reach visitors 
 
 | Form | Changes | Notes |
 | --- | --- | --- |
-| Homepage | Photos, headings, text, buttons and numbers on `/` | An empty box shows the website's built-in content. |
+| Homepage | Photos, headings, text, buttons, services and numbers on `/`, and the invitation above the footer | An empty box shows the website's built-in content. |
 | About, Services, Gallery, Research, Journal, Contact | Headings, text and photos of that page; career years, degrees and treatments can be added, removed and moved | Empty lists are hidden from visitors. |
 | Contact details | Phone, WhatsApp, address, hours and social links on every page | Numbers start with `+` and the country code. |
 

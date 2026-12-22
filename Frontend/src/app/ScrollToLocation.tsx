@@ -1,6 +1,7 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useLocation, useNavigationType } from 'react-router-dom';
 import { useLenis } from '@/hooks';
+import { isInDashboard } from '@/lib/sanity/dashboard';
 
 /** How long to wait for a part of a page that is still loading. */
 const MAX_WAIT_MS = 4000;
@@ -10,8 +11,14 @@ export function ScrollToLocation() {
   const { pathname, hash, key } = useLocation();
   const isBackOrForward = useNavigationType() === 'POP';
   const { lenis } = useLenis();
+  const shown = useRef({ pathname, hash: '' });
 
   useEffect(() => {
+    const isSamePage = shown.current.pathname === pathname;
+    const isSamePart = isSamePage && shown.current.hash === hash;
+    shown.current = { pathname, hash };
+    // The dashboard keeps updating the address of the page being edited, which must not move it
+    if (isSamePart && (!hash || isInDashboard)) return undefined;
     if (!hash) {
       // The browser restores the position itself when going back
       if (isBackOrForward) return undefined;
@@ -33,7 +40,7 @@ export function ScrollToLocation() {
     return () => clearInterval(timer);
     // `key` changes on every click, so the same link works twice
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pathname, hash, key, lenis]);
+  }, [pathname, hash, key]);
 
   return null;
 }

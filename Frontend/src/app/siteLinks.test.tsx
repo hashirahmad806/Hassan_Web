@@ -63,10 +63,9 @@ describe('links in the menu and footer', () => {
     const collect = () =>
       container.querySelectorAll('a[href*="#"]').forEach((a) => hrefs.add(a.getAttribute('href')!));
     collect();
-    for (const name of [/^About$/, /^Services$/]) {
-      fireEvent.mouseEnter(
-        screen.getAllByRole('link', { name }).find((a) => a.closest('nav'))!.parentElement!,
-      );
+    // Role queries are slow on whole pages, so look the menu items up directly
+    for (const href of ['/about', '/services']) {
+      fireEvent.mouseEnter(container.querySelector(`header nav a[href="${href}"]`)!.parentElement!);
       collect();
     }
     unmount();
@@ -103,12 +102,16 @@ describe('arriving at a link', () => {
         <ScrollToLocation />
         <Link to="/a">Plain</Link>
         <Link to="/a#part">Part</Link>
+        <Link to="/a?from=dashboard">Same page</Link>
         <Routes>
           <Route path="*" element={<div id="part" />} />
         </Routes>
       </MemoryRouter>,
     );
     fireEvent.click(screen.getByText('Plain'));
+    expect(scrolled).toEqual(['top']);
+    // The dashboard changes the address of the page being edited; that must not move the page
+    fireEvent.click(screen.getByText('Same page'));
     expect(scrolled).toEqual(['top']);
     fireEvent.click(screen.getByText('Part'));
     await vi.waitFor(() => expect(scrolled.at(-1)).toBe('part'));
