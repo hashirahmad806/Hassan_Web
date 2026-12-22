@@ -1,6 +1,6 @@
 import { HomeIcon } from '@sanity/icons'
 import { defineType } from 'sanity'
-import { line, numbers, paragraph, photo, shortTexts, titledItems } from './fields'
+import { line, numbers, paragraph, photo, serviceCards, shortTexts, titledItems } from './fields'
 
 /** One document only: the editable words and photos of the homepage. Empty fields keep the built-in content. */
 export const homePage = defineType({
@@ -10,10 +10,11 @@ export const homePage = defineType({
   icon: HomeIcon,
   groups: [
     { name: 'top', title: 'Top of page', default: true },
+    { name: 'services', title: 'Services' },
     { name: 'philosophy', title: 'Philosophy' },
     { name: 'about', title: 'About' },
     { name: 'journey', title: 'Patient journey' },
-    { name: 'banner', title: 'Bottom banner' },
+    { name: 'banner', title: 'Bottom of page' },
   ],
   fields: [
     photo(
@@ -26,16 +27,13 @@ export const homePage = defineType({
     line('heroHeadingAccent', 'Main heading, gold line', 'top', undefined, 40),
     paragraph('heroText', 'Introduction', 'top', 260),
     line('heroButton', 'Gold button', 'top', 'Opens the contact page.', 25),
-    line('heroCallButton', 'Call button', 'top', 'Calls your phone number.', 25),
-    line('heroNote', 'Small note above the heading', 'top', 'For example: Accepting New Patients', 40),
-    line('heroPlace', 'Place beside the small note', 'top', undefined, 40),
-    line('photoTagLeft', 'Label on the photo, left', 'top', 'For example: In Clinic Today', 25),
-    line('photoTagRight', 'Label on the photo, right', 'top', undefined, 25),
-    line('doctorName', 'Name on the photo', 'top', undefined, 40),
-    line('doctorTitle', 'Job title on the photo', 'top', undefined, 40),
-    shortTexts('heroQualifications', 'Qualifications', 'top', 4),
-    shortTexts('heroHighlights', 'Highlights', 'top', 3),
-    numbers('heroStats', 'Numbers bar', 'top', 4, true),
+    line('heroCallButton', 'Call button', 'top', 'Your phone number is added after this word.', 25),
+    numbers('heroStats', 'Numbers below the photo', 'top', 2),
+
+    line('servicesHeading', 'Heading', 'services', undefined, 50),
+    line('servicesText', 'Text beside the heading', 'services', undefined, 120),
+    serviceCards('services', 'Services', 'services'),
+    line('servicesNote', 'Line below the services', 'services', undefined, 120),
 
     line('philosophyLabel', 'Small line above the heading', 'philosophy'),
     line('philosophyHeading', 'Heading', 'philosophy'),
@@ -48,15 +46,14 @@ export const homePage = defineType({
     line('aboutHeadingAccent', 'Second line', 'about'),
     paragraph('aboutParagraph1', 'First paragraph', 'about', 400),
     paragraph('aboutParagraph2', 'Second paragraph', 'about', 400),
-    numbers('aboutStats', 'Numbers on the photo', 'about', 3, false),
+    numbers('aboutStats', 'Numbers on the photo', 'about', 3),
 
     line('journeyLabel', 'Small line above the heading', 'journey'),
     line('journeyHeading', 'Heading', 'journey'),
     titledItems('journeySteps', 'Four steps', 'journey'),
 
-    line('bannerLabel', 'Small line above the heading', 'banner'),
-    line('bannerHeading', 'Heading', 'banner'),
-    paragraph('bannerText', 'Text', 'banner', 260),
+    line('bannerHeading', 'Heading', 'banner', 'Shown at the bottom of most pages.', 40),
+    line('bannerHeadingAccent', 'Heading, gold words (optional)', 'banner', undefined, 30),
     line('bannerButton', 'Button', 'banner', 'Opens the contact page.', 30),
   ],
   preview: { prepare: () => ({ title: 'Homepage' }) },

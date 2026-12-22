@@ -30,9 +30,8 @@ describe('Header & Mega-Menu Navigation', () => {
     });
   });
 
-  it('retains clinic phone number and gold Book Consultation CTA button', () => {
+  it('keeps the Book Consultation button', () => {
     renderHeader();
-    expect(screen.getByText('+92 334 9295638')).toBeInTheDocument();
     expect(screen.getAllByText('Book Consultation').length).toBeGreaterThan(0);
   });
 
@@ -44,28 +43,15 @@ describe('Header & Mega-Menu Navigation', () => {
     expect(await screen.findByText('Meet Dr. Hassan')).toBeInTheDocument();
     expect(screen.getByText('Credentials & Training')).toBeInTheDocument();
     expect(screen.getByText('Ash Aesthetics — The Clinic')).toBeInTheDocument();
-    expect(screen.getByText('Patient Reviews')).toBeInTheDocument();
   });
 
-  it('displays 4 service categories and gallery panel when hovering over Services', async () => {
+  it('lists every group and treatment of the Services page', async () => {
     renderHeader();
-    const servicesLink = screen.getByRole('link', { name: /^Services/i });
-    fireEvent.mouseEnter(servicesLink);
-
-    expect(await screen.findByText('Aesthetic')).toBeInTheDocument();
-    expect(screen.getByText('Restorative')).toBeInTheDocument();
-    expect(screen.getByText('Orthodontic')).toBeInTheDocument();
-    expect(screen.getByText('Surgical')).toBeInTheDocument();
-
-    // Specific services
-    expect(screen.getByText('Smile Design')).toBeInTheDocument();
-    expect(screen.getByText('Veneers')).toBeInTheDocument();
-    expect(screen.getByText('Implants')).toBeInTheDocument();
-    expect(screen.getByText('Invisalign / Clear Aligners')).toBeInTheDocument();
-
-    // Gallery visual preview panel
-    expect(screen.getByText('Clinical Gallery')).toBeInTheDocument();
-    expect(screen.getByText('100+ Bespoke Cases')).toBeInTheDocument();
+    fireEvent.mouseEnter(screen.getByRole('link', { name: /^Services/i }));
+    expect(await screen.findByText('Restorative Dentistry')).toBeInTheDocument();
+    for (const name of ['Dental Implants', 'Root Canal Treatment', 'Clear Aligners', 'Extractions'])
+      expect(screen.getByRole('link', { name })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /smile gallery/i })).toHaveAttribute('href', '/gallery');
   });
 
   it('toggles mobile menu drawer on hamburger click with accordion sections', () => {
@@ -81,6 +67,6 @@ describe('Header & Mega-Menu Navigation', () => {
     fireEvent.click(servicesAccordion);
 
     expect(screen.getByText('Explore All Services')).toBeInTheDocument();
-    expect(screen.getByText('View Clinical Before/After Cases')).toBeInTheDocument();
+    expect(screen.getByText('Smile gallery')).toBeInTheDocument();
   });
 });

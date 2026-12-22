@@ -3,15 +3,13 @@ import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, Phone, ArrowRight, ChevronDown, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { mainNavItems } from '@/content';
-import { editContact } from '@/content/editFields';
-import { useContact } from '@/content/SiteContentProvider';
+import { useContact, usePage } from '@/content/SiteContentProvider';
+import { groupHref, groupId, namedTreatments, treatmentId } from '@/content/treatmentGroups';
 import { useUIStore } from '@/store';
 import { usePreloaderStore } from '@/store/preloaderStore';
 import { formatPhoneLink, formatWhatsAppLink } from '@/utils';
 import type { NavigationItem } from '@/types';
 import styles from './Header.module.css';
-
-import galleryCaseThumbnail from '@/assets/images/real/proto_case2.jpg';
 
 /** Returns true if the given href matches or is a parent of the current pathname. */
 function isRouteActive(pathname: string, href: string): boolean {
@@ -20,11 +18,23 @@ function isRouteActive(pathname: string, href: string): boolean {
 }
 
 /**
- * Architectural luxury site header featuring a high-precision mega-menu
- * and contextual dropdowns for Dr. Hassan Aesthetic Dental Surgery.
+ * Navigation bar. The Services menu lists whatever the client has on the Services page, so its
+ * links always lead somewhere.
  */
 export function Header() {
   const siteConfig = useContact();
+  const { treatmentGroups } = usePage('servicesPage');
+  const menuGroups = treatmentGroups
+    .filter((group) => group.title)
+    .map((group) => ({
+      title: group.title,
+      key: groupId(group) ?? group.title,
+      href: groupHref(treatmentGroups, groupId(group)),
+      items: namedTreatments(group).map((treatment) => ({
+        label: treatment.title,
+        href: `/services#${treatmentId(group, treatment)}`,
+      })),
+    }));
   const { mobileMenuOpen, navScrolled, setMobileMenuOpen, setNavScrolled, toggleMobileMenu } =
     useUIStore();
   const hasSeenIntro = usePreloaderStore((s) => s.hasSeenIntro);
@@ -44,10 +54,13 @@ export function Header() {
     }
   }, []);
 
-  const handleMouseEnter = useCallback((itemId: string) => {
-    clearHoverTimeout();
-    setActiveDropdown(itemId);
-  }, [clearHoverTimeout]);
+  const handleMouseEnter = useCallback(
+    (itemId: string) => {
+      clearHoverTimeout();
+      setActiveDropdown(itemId);
+    },
+    [clearHoverTimeout],
+  );
 
   const handleMouseLeave = useCallback(() => {
     clearHoverTimeout();
@@ -74,7 +87,7 @@ export function Header() {
   useEffect(() => {
     closeAllMenus();
     setMobileExpanded(null);
-  }, [location.pathname, closeAllMenus]);
+  }, [location.pathname, location.hash, closeAllMenus]);
 
   // Close dropdown on Escape key or outside click
   useEffect(() => {
@@ -87,13 +100,19 @@ export function Header() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  // Find the services item for the top-level mega-menu
-  const servicesItem = mainNavItems.find((item) => item.type === 'mega');
   const isServicesOpen = activeDropdown === 'services';
+
+  // Over the homepage photo the bar has no background until the visitor scrolls or opens a menu
+  const isOverPhoto = location.pathname === '/' && !activeDropdown && !mobileMenuOpen;
+  const barStyle = navScrolled
+    ? styles.headerScrolled
+    : isOverPhoto
+      ? styles.headerClear
+      : styles.headerDefault;
 
   return (
     <motion.header
-      className={`${styles.header} ${navScrolled ? styles.headerScrolled : styles.headerDefault}`}
+      className={`${styles.header} ${barStyle}`}
       initial={{ opacity: 0, y: -12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{
@@ -112,17 +131,12 @@ export function Header() {
         >
           <div className={styles.brandTop}>
             <span className={styles.brandTitle}>Dr. Hassan</span>
-            <span className={styles.brandDot} aria-hidden="true" />
           </div>
           <span className={styles.brandSubtitle}>Aesthetic Dental Surgery</span>
         </Link>
 
         {/* ── Desktop Navigation Bar ──────────────────────── */}
-        <nav
-          className={styles.nav}
-          aria-label="Main navigation"
-          onMouseLeave={handleMouseLeave}
-        >
+        <nav className={styles.nav} aria-label="Main navigation" onMouseLeave={handleMouseLeave}>
           {mainNavItems.map((item: NavigationItem) => {
             const hasChildren = item.type !== 'link';
             const isMenuOpen = activeDropdown === item.id;
@@ -132,7 +146,9 @@ export function Header() {
               <div
                 key={item.id}
                 className={styles.navItem}
-                onMouseEnter={() => hasChildren ? handleMouseEnter(item.id) : handleMouseEnter('')}
+                onMouseEnter={() =>
+                  hasChildren ? handleMouseEnter(item.id) : handleMouseEnter('')
+                }
               >
                 <Link
                   to={item.href}
@@ -184,7 +200,11 @@ export function Header() {
                           >
                             <div className={styles.dropdownItemHeader}>
                               <span className={styles.dropdownItemTitle}>{sub.label}</span>
-                              <ChevronRight size={13} className={styles.dropdownItemArrow} aria-hidden="true" />
+                              <ChevronRight
+                                size={13}
+                                className={styles.dropdownItemArrow}
+                                aria-hidden="true"
+                              />
                             </div>
                             {sub.description && (
                               <span className={styles.dropdownItemDesc}>{sub.description}</span>
@@ -202,21 +222,8 @@ export function Header() {
 
         {/* ── Action Buttons (Right) ──────────────────────── */}
         <div className={styles.actions}>
-          <a
-            href={formatPhoneLink(siteConfig.phone)}
-            {...editContact('phone')}
-            className={styles.phoneLink}
-            aria-label={`Call clinic at ${siteConfig.phone}`}
-          >
-            <span className={styles.phoneIconWrap} aria-hidden="true">
-              <Phone size={11} />
-            </span>
-            <span>{siteConfig.phone}</span>
-          </a>
-
           <Link to="/contact" className={styles.ctaBtn} onClick={closeAllMenus}>
-            <span>Book Consultation</span>
-            <ArrowRight size={13} aria-hidden="true" />
+            Book Consultation
           </Link>
 
           <button
@@ -233,7 +240,7 @@ export function Header() {
 
       {/* ── SERVICES MEGA-MENU (Global Centered Below Header) ── */}
       <AnimatePresence>
-        {isServicesOpen && servicesItem?.megaColumns && (
+        {isServicesOpen && (
           <div
             className={styles.megaMenuContainer}
             onMouseEnter={() => handleMouseEnter('services')}
@@ -247,66 +254,33 @@ export function Header() {
               transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
             >
               <div className={styles.megaGrid}>
-                {/* 4 Service Group Columns */}
-                {servicesItem.megaColumns.map((col) => (
-                  <div key={col.category} className={styles.megaCol}>
-                    <Link
-                      to={col.categoryHref || servicesItem.href}
-                      className={styles.megaColHeader}
-                      onClick={closeAllMenus}
-                    >
-                      <span className={styles.megaCategory}>{col.category}</span>
+                {menuGroups.map((group) => (
+                  <div key={group.key}>
+                    <Link to={group.href} className={styles.megaCategory} onClick={closeAllMenus}>
+                      {group.title}
                     </Link>
-                    <div className={styles.megaList}>
-                      {col.items.map((sub) => (
-                        <Link
-                          key={sub.label}
-                          to={sub.href}
-                          className={styles.megaLink}
-                          onClick={closeAllMenus}
-                        >
-                          <span className={styles.megaLinkTitle}>{sub.label}</span>
-                          {sub.description && (
-                            <span className={styles.megaLinkDesc}>{sub.description}</span>
-                          )}
-                        </Link>
-                      ))}
-                    </div>
+                    {group.items.map((item) => (
+                      <Link
+                        key={item.href}
+                        to={item.href}
+                        className={styles.megaLink}
+                        onClick={closeAllMenus}
+                      >
+                        {item.label}
+                      </Link>
+                    ))}
                   </div>
                 ))}
-
-                {/* 5th Column: Visual Gallery Panel */}
-                <div className={styles.megaGalleryPanel}>
-                  <Link
-                    to="/gallery"
-                    className={styles.galleryCard}
-                    onClick={closeAllMenus}
-                    aria-label="View Smile Gallery Before & After Transformations"
-                  >
-                    <img
-                      src={galleryCaseThumbnail}
-                      alt="Before and after smile transformation case"
-                      className={styles.galleryImg}
-                      loading="lazy"
-                    />
-                    <div className={styles.galleryOverlay}>
-                      <span className={styles.galleryTag}>Transformations</span>
-                      <h4 className={styles.galleryTitle}>Clinical Gallery</h4>
-                    </div>
-                  </Link>
-
-                  <div className={styles.galleryBottomRow}>
-                    <p className={styles.gallerySubtitle}>100+ Bespoke Cases</p>
-                    <Link
-                      to="/gallery"
-                      className={styles.galleryCtaLink}
-                      onClick={closeAllMenus}
-                    >
-                      <span>View Cases</span>
-                      <ChevronRight size={13} aria-hidden="true" />
-                    </Link>
-                  </div>
-                </div>
+              </div>
+              <div className={styles.megaFooter}>
+                <Link to="/services" className={styles.megaFooterLink} onClick={closeAllMenus}>
+                  See all treatments
+                  <ArrowRight size={15} aria-hidden="true" />
+                </Link>
+                <Link to="/gallery" className={styles.megaFooterLink} onClick={closeAllMenus}>
+                  Smile gallery
+                  <ArrowRight size={15} aria-hidden="true" />
+                </Link>
               </div>
             </motion.div>
           </div>
@@ -340,7 +314,6 @@ export function Header() {
                       onClick={closeAllMenus}
                     >
                       <span>{item.label}</span>
-                      {isCurrentPage && <span className={styles.mobileActiveDot} aria-hidden="true" />}
                     </Link>
                   );
                 }
@@ -391,38 +364,53 @@ export function Header() {
                                 onClick={closeAllMenus}
                               >
                                 <span>{sub.label}</span>
-                                <ChevronRight size={13} className="text-[#D0B892]/60" aria-hidden="true" />
+                                <ChevronRight
+                                  size={13}
+                                  className="text-[#D0B892]/60"
+                                  aria-hidden="true"
+                                />
                               </Link>
                             ))}
 
-                          {/* Mega-menu grouped columns */}
                           {item.type === 'mega' &&
-                            item.megaColumns?.map((col) => (
-                              <div key={col.category} className="mb-2">
-                                <p className={styles.mobileSubCategoryTitle}>{col.category}</p>
-                                {col.items.map((sub) => (
+                            menuGroups.map((group) => (
+                              <div key={group.key} className="mb-2">
+                                <Link
+                                  to={group.href}
+                                  className={styles.mobileSubCategoryTitle}
+                                  onClick={closeAllMenus}
+                                >
+                                  {group.title}
+                                </Link>
+                                {group.items.map((sub) => (
                                   <Link
-                                    key={sub.label}
+                                    key={sub.href}
                                     to={sub.href}
                                     className={styles.mobileSubLink}
                                     onClick={closeAllMenus}
                                   >
                                     <span>{sub.label}</span>
-                                    <ChevronRight size={13} className="text-[#D0B892]/60" aria-hidden="true" />
+                                    <ChevronRight
+                                      size={15}
+                                      className="text-[#D0B892]"
+                                      aria-hidden="true"
+                                    />
                                   </Link>
                                 ))}
                               </div>
                             ))}
-
-                          {/* Gallery quick link inside Services */}
                           {item.type === 'mega' && (
                             <Link
                               to="/gallery"
-                              className="mt-2 flex items-center justify-between rounded-lg border border-[#D0B892]/20 bg-[#D0B892]/10 p-3 text-xs font-semibold text-[#D0B892]"
+                              className={styles.mobileSubLink}
                               onClick={closeAllMenus}
                             >
-                              <span>View Clinical Before/After Cases</span>
-                              <ChevronRight size={14} aria-hidden="true" />
+                              <span>Smile gallery</span>
+                              <ChevronRight
+                                size={15}
+                                className="text-[#D0B892]"
+                                aria-hidden="true"
+                              />
                             </Link>
                           )}
                         </motion.div>

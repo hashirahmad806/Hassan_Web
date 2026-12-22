@@ -1,5 +1,5 @@
 import { Header, Footer, MobileStickyActions, PageWrapper } from '@/components/layout';
-import { Hero, Treatments, AuraStandard, About, Journey, CTA } from '@/components/sections';
+import { Hero, Treatments, AuraStandard, About, Journey } from '@/components/sections';
 import { PagePreloader } from '@/components/animations/PagePreloader';
 import { useSiteContentReady } from '@/content/SiteContentProvider';
 
@@ -14,7 +14,7 @@ export default function HomePage() {
       <PagePreloader />
       <Header />
       {/* Wait briefly for saved content, so an old photo or heading never flashes first */}
-      <main className={isReady ? undefined : 'min-h-screen bg-[#0f0d0b]'} aria-busy={!isReady}>
+      <main className={isReady ? undefined : 'min-h-screen bg-[#14110e]'} aria-busy={!isReady}>
         {isReady && (
           <>
             <Hero />
@@ -22,11 +22,10 @@ export default function HomePage() {
             <AuraStandard />
             <About />
             <Journey />
-            <CTA />
           </>
         )}
       </main>
-      <Footer hidePreFooter />
+      <Footer />
       <MobileStickyActions />
     </PageWrapper>
   );

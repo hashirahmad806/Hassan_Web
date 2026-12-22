@@ -1,12 +1,10 @@
 import type {
   DoctorProfile,
-  FooterLinkGroup,
   JourneyStep,
   LocationSectionData,
   NavigationItem,
   NavLink,
   Treatment,
-  TrustBadge,
 } from '@/types';
 
 export const siteConfig = {
@@ -64,11 +62,6 @@ export const mainNavItems: NavigationItem[] = [
         href: '/about#clinic',
         description: 'State-of-the-art clinical sanctuary in Peshawar',
       },
-      {
-        label: 'Patient Reviews',
-        href: '/about#reviews',
-        description: '5.0 patient distinction rating & experiences',
-      },
     ],
   },
   {
@@ -76,108 +69,12 @@ export const mainNavItems: NavigationItem[] = [
     label: 'Services',
     href: '/services',
     type: 'mega',
-    megaColumns: [
-      {
-        category: 'Aesthetic',
-        categoryHref: '/services#aesthetic',
-        items: [
-          {
-            label: 'Smile Design',
-            href: '/services#aesthetic-smile-design',
-            description: 'Digital smile sculpting & facial harmony',
-          },
-          {
-            label: 'Veneers',
-            href: '/services#aesthetic-veneers',
-            description: 'Ultra-thin handcrafted porcelain veneers',
-          },
-          {
-            label: 'Teeth Whitening',
-            href: '/services#aesthetic-whitening',
-            description: 'Advanced laser enamel brightening',
-          },
-        ],
-      },
-      {
-        category: 'Restorative',
-        categoryHref: '/services#restorative',
-        items: [
-          {
-            label: 'Implants',
-            href: '/services#restorative-implants',
-            description: 'Biocompatible titanium & ceramic root implants',
-          },
-          {
-            label: 'Crowns & Bridges',
-            href: '/services#restorative-crowns-bridges',
-            description: 'Monolithic ceramic structural restorations',
-          },
-          {
-            label: 'Root Canal',
-            href: '/services#restorative-root-canal',
-            description: 'Micro-endodontic tooth preservation',
-          },
-        ],
-      },
-      {
-        category: 'Orthodontic',
-        categoryHref: '/services#orthodontic',
-        items: [
-          {
-            label: 'Invisalign / Clear Aligners',
-            href: '/services#orthodontics-invisalign',
-            description: 'Invisible precision orthodontic alignment',
-          },
-        ],
-      },
-      {
-        category: 'Surgical',
-        categoryHref: '/services#surgical',
-        items: [
-          {
-            label: 'Extractions',
-            href: '/services#surgical-extractions',
-            description: 'Atraumatic surgical tooth removal',
-          },
-          {
-            label: 'Oral Surgery',
-            href: '/services#surgical-oral-surgery',
-            description: 'Complex tissue management & reconstruction',
-          },
-        ],
-      },
-    ],
-    featuredPanel: {
-      title: 'Clinical Transformations',
-      subtitle: 'Explore 100+ Bespoke Cases',
-      tag: 'Before & After Archive',
-      image: '',
-      href: '/gallery',
-      ctaLabel: 'View Gallery',
-    },
   },
   {
     id: 'research',
     label: 'Research',
     href: '/research',
-    type: 'dropdown',
-    dropdownItems: [
-      {
-        label: 'Published Articles',
-        href: '/research#articles',
-        description: 'Peer-reviewed clinical dentistry publications',
-      },
-      {
-        label: 'Scholarly Work & Presentations',
-        href: '/research#presentations',
-        description: 'Academic lectures, keynotes & case presentations',
-      },
-      {
-        label: 'Clinical Case Documentation',
-        href: '/research#cases',
-        description: 'High-resolution photographic surgical logs',
-      },
-    ],
+    type: 'link',
   },
   {
     id: 'journal',
@@ -200,7 +97,7 @@ export const heroContent = {
   description:
     'Every smile is crafted with precision and purpose, thoughtfully shaped around your anatomy, character, and natural expression, creating a result that feels uniquely and unmistakably yours.',
   primaryCta: 'Book Consultation',
-  secondaryCta: 'Call Now',
+  secondaryCta: 'Call',
 } as const;
 
 export const doctorProfile: DoctorProfile = {
@@ -213,71 +110,50 @@ export const doctorProfile: DoctorProfile = {
   imageAlt: 'Editorial portrait of Dr. Hassan in a luxury clinical setting.',
 };
 
-export const trustBadges: TrustBadge[] = [
-  { icon: 'verified', label: '3+ Years Clinical Mastery' },
-  { icon: 'precision', label: '10k+ Smiles Created' },
-];
-
 export const auraStandard = [
   {
     icon: 'brush',
     title: 'Precision Artistry',
-    description:
-      'Meticulous attention to every micro-detail, ensuring a masterpiece of design.',
+    description: 'Meticulous attention to every micro-detail, ensuring a masterpiece of design.',
   },
   {
     icon: 'verified',
     title: 'Surgical Excellence',
-    description:
-      'Mastery in technique yielding seamless, minimally invasive procedures.',
+    description: 'Mastery in technique yielding seamless, minimally invasive procedures.',
   },
   {
     icon: 'spa',
     title: 'Patient Sanctuary',
-    description:
-      'An atmosphere of tranquility crafted to elevate your clinical experience.',
+    description: 'An atmosphere of tranquility crafted to elevate your clinical experience.',
   },
   {
     icon: 'nature',
     title: 'Innate Naturalism',
-    description:
-      'Restorations that harmoniously blend with your inherent facial aesthetics.',
+    description: 'Restorations that harmoniously blend with your inherent facial aesthetics.',
   },
 ];
-
 
 export const treatments: Treatment[] = [
   {
     id: 'cosmetic',
     title: 'Cosmetic Dentistry',
-    priceLabel: 'FROM $500',
-    priceSubtext: 'Varies by treatment',
     description:
       'Veneers, whitening, and complete smile makeovers tailored to your unique facial structure.',
   },
   {
     id: 'implants',
     title: 'Dental Implants',
-    priceLabel: 'FROM $2,500',
-    priceSubtext: 'Per implant',
-    description:
-      'Permanent, natural-looking tooth replacement utilizing the latest surgical advancements.',
+    description: 'Permanent, natural-looking tooth replacement.',
   },
   {
     id: 'orthodontics',
     title: 'Orthodontics',
-    priceLabel: '12-24 MONTHS',
-    priceSubtext: 'Duration',
-    description:
-      'Discreet alignment solutions including Invisalign for a perfectly balanced smile.',
+    description: 'Discreet alignment for a balanced smile.',
   },
   {
     id: 'general',
     title: 'General Care',
-    priceLabel: 'COMPREHENSIVE',
-    priceSubtext: 'Preventative & Restorative',
-    description:
-      'Comprehensive preventative and restorative treatments to maintain optimal oral health.',
+    description: 'Preventative and restorative care for lasting oral health.',
   },
 ];
 
@@ -295,8 +171,7 @@ export const aboutContent = {
     { value: '10k+', label: 'Smiles Created' },
     { value: '99%', label: 'Patient Satisfaction' },
   ],
-  imageAlt:
-    'Photograph of Dr. Hassan Salman in clinical attire in his modern operatory suite.',
+  imageAlt: 'Photograph of Dr. Hassan Salman in clinical attire in his modern operatory suite.',
 } as const;
 
 export const journeyContent = {
@@ -308,68 +183,29 @@ export const journeyContent = {
     {
       step: 1,
       title: 'Consultation',
-      description:
-        'In-depth analysis and understanding of your aesthetic aspirations.',
+      description: 'In-depth analysis and understanding of your aesthetic aspirations.',
     },
     {
       step: 2,
       title: 'Design',
-      description:
-        'Digital smile mapping and bespoke treatment plan formulation.',
+      description: 'Digital smile mapping and bespoke treatment plan formulation.',
     },
     {
       step: 3,
       title: 'Transformation',
-      description:
-        'Precision execution of your personalized aesthetic protocol.',
+      description: 'Precision execution of your personalized aesthetic protocol.',
     },
     {
       step: 4,
       title: 'Aftercare',
-      description:
-        'Dedicated follow-up to ensure lasting brilliance and health.',
+      description: 'Dedicated follow-up to ensure lasting brilliance and health.',
     },
   ] satisfies JourneyStep[],
 } as const;
 
 export const ctaContent = {
-  heading: 'Ready to Experience Excellence in Dentistry?',
-  description:
-    'Schedule your comprehensive consultation today and take the first step towards your ideal smile in a serene, luxury environment.',
-  buttonLabel: 'Book Appointment Now',
-} as const;
-
-export const footerContent = {
-  description:
-    'Excellence in Aesthetic Care. Redefining modern dentistry with precision and luxury.',
-  linkGroups: [
-    {
-      title: 'Navigation',
-      links: [
-        { label: 'Home', href: '/' },
-        { label: 'About', href: '/about' },
-        { label: 'Services', href: '/services' },
-        { label: 'Gallery', href: '/gallery' },
-      ],
-    },
-    {
-      title: 'Services',
-      links: [
-        { label: 'Restorative Dentistry', href: '/services#restorative' },
-        { label: 'Cosmetic Enhancement', href: '/services#cosmetic' },
-        { label: 'Preventative Care', href: '/services#preventative' },
-        { label: 'Dental Implants', href: '/services#implants' },
-      ],
-    },
-    {
-      title: 'Connect',
-      links: [
-        { label: 'Book Appointment', href: '/contact' },
-        { label: 'Office Hours', href: '/contact#hours' },
-        { label: 'Location Map', href: '/contact#location' },
-      ],
-    },
-  ] satisfies FooterLinkGroup[],
+  heading: 'Let’s talk about your smile.',
+  buttonLabel: 'Book Consultation',
 } as const;
 
 export const galleryCategories = [
@@ -404,8 +240,7 @@ export const caseStudies: CaseStudy[] = [
       'Complete digital mock-up, neuromuscular bite deprogramming, and full-arch layered ceramic restorations to restore natural biological contours.',
     result:
       'Harmonious facial aesthetics, restored vertical height, and a natural, radiantly confident smile with optimal biomechanics.',
-    beforeAlt:
-      'Clinical photography showing severe tooth wear and collapsed bite',
+    beforeAlt: 'Clinical photography showing severe tooth wear and collapsed bite',
     afterAlt:
       'Clinical photography showing completed full mouth aesthetic and functional reconstruction',
   },
@@ -420,10 +255,8 @@ export const caseStudies: CaseStudy[] = [
       'A conservative approach utilizing minimal-prep, ultra-thin porcelain veneers across the maxillary anterior segment to establish ideal proportions and shade harmony.',
     result:
       'A luminous, structurally sound restoration that perfectly balances with the patient’s facial architecture, delivering a natural and vibrant aesthetic.',
-    beforeAlt:
-      'Close-up photography of patient smile before anterior aesthetic restoration',
-    afterAlt:
-      'Close-up photography of patient smile after porcelain veneer restoration',
+    beforeAlt: 'Close-up photography of patient smile before anterior aesthetic restoration',
+    afterAlt: 'Close-up photography of patient smile after porcelain veneer restoration',
   },
   {
     id: 'case-089',
@@ -437,8 +270,7 @@ export const caseStudies: CaseStudy[] = [
     result:
       'Significant shade elevation and surface smoothing, restoring the youthful translucency and vibrance of the natural smile.',
     beforeAlt: 'Photography showing discolored and micro-fractured enamel',
-    afterAlt:
-      'Photography showing whitened and rejuvenated smooth tooth surface',
+    afterAlt: 'Photography showing whitened and rejuvenated smooth tooth surface',
   },
   {
     id: 'case-112',
@@ -452,8 +284,7 @@ export const caseStudies: CaseStudy[] = [
     result:
       'Flawless integration with adjacent dentition, restoring full function and achieving an undetectable margin at the gingival level.',
     beforeAlt: 'Dental photo showing missing central incisor',
-    afterAlt:
-      'Dental photo showing completed implant restoration with natural gingival contour',
+    afterAlt: 'Dental photo showing completed implant restoration with natural gingival contour',
   },
   {
     id: 'case-135',
@@ -466,10 +297,8 @@ export const caseStudies: CaseStudy[] = [
       'Biomimetic stress-reduced foundation combined with a custom-milled ceramic onlay meticulously replicating natural cuspal anatomy.',
     result:
       'Total anatomical preservation, reinforcement of natural tooth biomechanics, and invisible margin integration.',
-    beforeAlt:
-      'Dental macro photograph of compromised molar with recurrent decay',
-    afterAlt:
-      'Dental macro photograph of completed biomimetic ceramic onlay restoration',
+    beforeAlt: 'Dental macro photograph of compromised molar with recurrent decay',
+    afterAlt: 'Dental macro photograph of completed biomimetic ceramic onlay restoration',
   },
 ];
 
@@ -720,4 +549,3 @@ export const clinicalExperiencesContent = {
     },
   ],
 };
-

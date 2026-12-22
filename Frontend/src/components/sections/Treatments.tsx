@@ -1,27 +1,27 @@
 import { useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { useGSAP } from '@gsap/react';
 import { ArrowRight } from 'lucide-react';
-import { SectionHeading } from '@/components/ui';
-import { treatments } from '@/content';
 import { createCardsRevealTimeline } from '@/animations/gsap';
+import { editHome, itemPath } from '@/content/editFields';
+import { photoSource } from '@/content/photoSource';
+import { useHomeContent, usePage } from '@/content/SiteContentProvider';
+import { groupHref } from '@/content/treatmentGroups';
 
 import cosmeticImg from '@/assets/images/real/proto_case2.jpg';
 import implantsImg from '@/assets/images/real/proto_case4.jpg';
 import orthodonticsImg from '@/assets/images/real/service_orthodontics.jpg';
-import generalImg from '@/assets/images/real/dr_hassan_clinic_action.jpg';
+import generalImg from '@/assets/images/real/service_general_care.jpg';
 
-const treatmentImages: Record<string, string> = {
-  cosmetic: cosmeticImg,
-  implants: implantsImg,
-  orthodontics: orthodonticsImg,
-  general: generalImg,
-};
+/** Photos used until the client uploads his own, in the order of the built-in services. */
+const builtInPhotos = [cosmeticImg, implantsImg, orthodonticsImg, generalImg];
 
-/**
- * Premium treatments/services grid section with imagery for the homepage.
- */
+/** Homepage services: one large treatment and up to three smaller ones, all edited by the client. */
 export function Treatments() {
   const sectionRef = useRef<HTMLElement>(null);
+  const home = useHomeContent();
+  const { treatmentGroups } = usePage('servicesPage');
+  const services = home.services.filter((service) => service.title);
 
   useGSAP(
     () => {
@@ -36,84 +36,142 @@ export function Treatments() {
     <section
       ref={sectionRef}
       id="treatments"
-      className="section-padding bg-surface"
+      className="bg-surface py-16 md:py-28"
       aria-labelledby="treatments-heading"
     >
       <div className="container-main">
-        <SectionHeading
-          label="Our Services"
-          heading="Premium Treatments"
-          description="Every treatment is planned with mathematical proportion and artistic intuition to restore both biology and beauty."
-        />
+        <div className="mb-10 flex flex-col justify-between gap-5 md:mb-12 lg:flex-row lg:items-end">
+          <h2
+            id="treatments-heading"
+            className="max-w-2xl text-balance font-headline-lg text-4xl leading-[1.12] text-charcoal-text md:text-5xl"
+            {...editHome('servicesHeading')}
+          >
+            {home.servicesHeading}
+          </h2>
+          <p
+            className="max-w-sm font-body-md text-base leading-relaxed text-on-surface-variant"
+            {...editHome('servicesText')}
+          >
+            {home.servicesText}
+          </p>
+        </div>
 
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-          {treatments.map((treatment) => {
-            const imgSrc = treatmentImages[treatment.id] || cosmeticImg;
+        <div className="grid gap-5 lg:auto-rows-fr lg:grid-cols-[1.25fr_1fr] lg:gap-6">
+          {services.map((service, index) => {
+            const isLarge = index === 0;
+            const src = photoSource(
+              service,
+              index,
+              builtInPhotos,
+              isLarge ? [1000, 950] : [600, 500],
+            );
+            const edit = (field: string) => editHome(itemPath('services', service, field));
 
             return (
-              <article
-                key={treatment.id}
+              <Link
+                key={service._key ?? index}
+                to={groupHref(treatmentGroups, service.opens)}
                 data-reveal-card
-                className="group relative flex flex-col overflow-hidden rounded-2xl border border-outline-variant/40 bg-surface-container-lowest transition-all duration-300 hover:-translate-y-1 hover:border-gold-accent/50 hover:shadow-[0_12px_40px_rgba(208,184,146,0.18)]"
+                className={`group relative flex overflow-hidden rounded-2xl ${
+                  isLarge
+                    ? `min-h-[420px] items-end bg-[#14110e] text-white lg:min-h-[620px] ${
+                        services.length > 1 ? '' : 'lg:col-span-2'
+                      }`
+                    : 'min-h-[180px] bg-surface-container-lowest shadow-[0_1px_0_#e8ddcf] transition-shadow duration-300 hover:shadow-[0_14px_36px_rgba(110,92,60,0.14)]'
+                }`}
+                style={
+                  isLarge && services.length > 1
+                    ? { gridRow: `span ${services.length - 1}` }
+                    : undefined
+                }
               >
-                {/* Visual treatment image showcase */}
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-surface-container">
-                  <img
-                    src={imgSrc}
-                    alt={treatment.title}
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    loading="eager"
-                    decoding="async"
-                  />
+                {src && (
                   <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-charcoal-text/40 via-transparent to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-30"
-                  />
-                  {/* Price Tag Overlay */}
-                  <div className="absolute bottom-3 right-3 rounded-full border border-outline-variant/30 bg-surface-container-lowest/90 px-3.5 py-1 backdrop-blur-md">
-                    <span className="font-label-caps text-[11px] font-semibold text-primary">
-                      {treatment.priceLabel}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Content details */}
-                <div className="relative z-10 flex flex-1 flex-col p-6 sm:p-8">
-                  <div className="mb-3 flex items-start justify-between">
-                    <h3 className="font-headline-md text-2xl text-charcoal-text transition-colors group-hover:text-primary">
-                      {treatment.title}
-                    </h3>
-                    <span className="font-body-md text-xs text-on-surface-variant">
-                      {treatment.priceSubtext}
-                    </span>
-                  </div>
-
-                  <p className="mb-6 flex-1 font-body-md text-sm leading-relaxed text-on-surface-variant">
-                    {treatment.description}
-                  </p>
-
-                  <div className="flex items-center justify-between border-t border-outline-variant/20 pt-4">
-                    <a
-                      href="/contact"
-                      className="group/link inline-flex items-center gap-2 font-label-caps text-[11px] uppercase tracking-widest text-primary transition-colors hover:text-gold-accent"
-                    >
-                      <span className="border-b border-current pb-0.5">Book Consultation</span>
-                      <ArrowRight
-                        size={13}
-                        className="transition-transform duration-200 group-hover/link:translate-x-1"
+                    className={
+                      isLarge ? 'absolute inset-0' : 'relative w-[38%] shrink-0 overflow-hidden'
+                    }
+                    {...edit('photo')}
+                  >
+                    <img
+                      src={src}
+                      alt={service.photo?.asset ? (service.photo.alt ?? '') : ''}
+                      loading="lazy"
+                      decoding="async"
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-[1.04]"
+                    />
+                    {isLarge && (
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#14110e]/95 via-[#14110e]/35 to-transparent"
                       />
-                    </a>
-                    <a
-                      href="/services"
-                      className="font-label-caps text-[11px] uppercase tracking-widest text-on-surface-variant/70 transition-colors hover:text-primary"
-                    >
-                      Learn More
-                    </a>
+                    )}
                   </div>
+                )}
+
+                <div
+                  className={
+                    isLarge ? 'relative p-7 md:p-10' : 'relative flex-1 self-center p-5 sm:p-7'
+                  }
+                >
+                  <h3
+                    className={`font-headline-md leading-tight ${
+                      isLarge ? 'text-3xl md:text-4xl' : 'text-xl text-charcoal-text sm:text-2xl'
+                    }`}
+                    {...edit('title')}
+                  >
+                    {service.title}
+                  </h3>
+                  {service.description && (
+                    <p
+                      className={`mt-2 font-body-md leading-relaxed ${
+                        isLarge
+                          ? 'max-w-md text-base text-white/85'
+                          : 'text-[15px] text-on-surface-variant'
+                      }`}
+                      {...edit('description')}
+                    >
+                      {service.description}
+                    </p>
+                  )}
+                  {service.price && (
+                    <p
+                      className={`mt-2 font-body-md text-[15px] font-medium ${
+                        isLarge ? 'text-white' : 'text-charcoal-text'
+                      }`}
+                      {...edit('price')}
+                    >
+                      {service.price}
+                    </p>
+                  )}
+                  <span
+                    className={`mt-4 inline-flex items-center gap-2 font-body-md text-[15px] font-semibold ${
+                      isLarge ? 'text-gold-accent' : 'text-primary'
+                    }`}
+                  >
+                    See details
+                    <ArrowRight
+                      size={16}
+                      aria-hidden="true"
+                      className="transition-transform duration-200 group-hover:translate-x-1"
+                    />
+                  </span>
                 </div>
-              </article>
+              </Link>
             );
           })}
+        </div>
+
+        <div className="mt-8 flex flex-col justify-between gap-4 border-t border-outline-variant/60 pt-6 font-body-md text-base sm:flex-row sm:items-center">
+          <p className="text-on-surface-variant" {...editHome('servicesNote')}>
+            {home.servicesNote}
+          </p>
+          <Link
+            to="/services"
+            className="inline-flex shrink-0 items-center gap-2 font-semibold text-primary underline-offset-4 hover:underline"
+          >
+            See all treatments
+            <ArrowRight size={16} aria-hidden="true" />
+          </Link>
         </div>
       </div>
     </section>

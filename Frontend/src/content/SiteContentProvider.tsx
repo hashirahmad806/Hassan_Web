@@ -3,12 +3,11 @@ import {
   aboutContent,
   auraStandard,
   ctaContent,
-  doctorProfile,
   heroContent,
   journeyContent,
   locationSectionContent,
   siteConfig,
-  trustBadges,
+  treatments,
 } from '@/content/siteContent';
 import { builtInPages, pageNames, type PageName, type Pages } from '@/content/pageContent';
 import { sanityClient } from '@/lib/sanity/client';
@@ -38,26 +37,37 @@ export interface HoursItem {
   note?: string;
 }
 
+export interface ServiceItem extends TextItem {
+  price?: string;
+  photo?: SanityImage;
+  /** Group of the Services page that the card opens. */
+  opens?: string;
+}
+
+/** Where each built-in homepage service leads on the Services page. */
+const builtInOpens: Record<string, string> = {
+  cosmetic: 'cosmetic',
+  implants: 'restorative',
+  orthodontics: 'orthodontics',
+  general: 'preventative',
+};
+
 export const builtInHome = {
   heroPhoto: null as SanityImage | null,
-  heroNote: 'Accepting New Patients',
-  heroPlace: '· ASH Aesthetics, Peshawar',
-  photoTagLeft: 'In Clinic Today',
-  photoTagRight: '',
   heroHeading: heroContent.heading as string,
   heroHeadingAccent: heroContent.headingAccent as string,
   heroText: heroContent.description as string,
   heroButton: heroContent.primaryCta as string,
   heroCallButton: heroContent.secondaryCta as string,
-  heroQualifications: ['BDS'],
-  heroHighlights: trustBadges.map((badge) => badge.label),
-  doctorName: doctorProfile.name,
-  doctorTitle: doctorProfile.title,
-  heroStats: [
-    { value: '3+', label: 'Years', sub: 'Clinical Legacy' },
-    { value: '100+', label: 'Smiles', sub: 'Bespoke Smiles' },
-    { value: '5.0', label: 'Rating', sub: 'Patient Distinction' },
-  ] as StatItem[],
+  heroStats: [{ value: '3+ years', label: 'Clinical experience' }] as StatItem[],
+  servicesHeading: 'Treatments planned around your smile',
+  servicesText: 'Choose a treatment to see what it involves, who it helps and what to expect.',
+  services: treatments.map(({ id, title, description }) => ({
+    title,
+    description,
+    opens: builtInOpens[id],
+  })) as ServiceItem[],
+  servicesNote: 'Not sure which treatment you need? Dr. Hassan can advise you at a consultation.',
   philosophyLabel: 'Our Philosophy',
   philosophyHeading: 'The Aura Standard',
   philosophyItems: auraStandard.map(({ title, description }) => ({
@@ -79,9 +89,9 @@ export const builtInHome = {
     title,
     description,
   })) as TextItem[],
-  bannerLabel: 'Begin Your Journey',
   bannerHeading: ctaContent.heading as string,
-  bannerText: ctaContent.description as string,
+  /** Optional gold words after the heading. */
+  bannerHeadingAccent: '',
   bannerButton: ctaContent.buttonLabel as string,
 };
 export type HomeContent = typeof builtInHome;

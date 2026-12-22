@@ -131,6 +131,12 @@ const servicesPage = {
             'Custom-milled ceramic caps that encase severely damaged teeth. Designed to perfectly match the translucency and shade of your natural dentition.',
           benefit: 'Long-lasting structural reinforcement with elite aesthetics.',
         },
+        {
+          title: 'Root Canal Treatment',
+          description:
+            'Removes infection from inside a tooth and seals it, so the natural tooth can often be kept instead of taken out.',
+          benefit: 'Treats the infection and keeps your own tooth.',
+        },
       ],
     },
     {
@@ -139,6 +145,12 @@ const servicesPage = {
       subtitle: 'Refining symmetry, shade, and proportion.',
       indications: ['Discoloration or staining', 'Minor misalignments', 'Gaps or irregular shapes'],
       treatments: [
+        {
+          title: 'Smile Design',
+          description:
+            'A plan for the shape, shade and proportion of your teeth, made to suit your face and discussed with you before treatment starts.',
+          benefit: 'You see and agree the plan before any treatment begins.',
+        },
         {
           title: 'Porcelain Veneers',
           description:
@@ -174,6 +186,40 @@ const servicesPage = {
           description:
             'Advanced cleaning protocols (scaling and root planing) to manage gum disease, remove subgingival calculus, and promote tissue reattachment.',
           benefit: 'Preserves the supporting structures of your teeth.',
+        },
+      ],
+    },
+    {
+      id: 'orthodontics',
+      title: 'Orthodontics',
+      subtitle: 'Straighter teeth and a balanced bite.',
+      indications: ['Crowded or crooked teeth', 'Gaps between teeth', 'Bite problems'],
+      treatments: [
+        {
+          title: 'Clear Aligners',
+          description:
+            'Removable, nearly invisible trays that move your teeth step by step. You change to a new set as your teeth move.',
+          benefit: 'Easy to take out for eating, brushing and flossing.',
+        },
+      ],
+    },
+    {
+      id: 'surgical',
+      title: 'Oral Surgery',
+      subtitle: 'Careful treatment when a tooth cannot be saved.',
+      indications: ['Badly damaged teeth', 'Painful wisdom teeth', 'Preparation for implants'],
+      treatments: [
+        {
+          title: 'Extractions',
+          description:
+            'Removal of a tooth that is too damaged to repair, with the area numbed first and clear advice for healing at home.',
+          benefit: 'Ends pain and infection from a tooth that cannot be saved.',
+        },
+        {
+          title: 'Surgical Procedures',
+          description:
+            'Minor surgery in the mouth, such as removing a tooth that has not come through properly or preparing the gum and bone.',
+          benefit: 'Prepares the mouth for healing or for later treatment.',
         },
       ],
     },

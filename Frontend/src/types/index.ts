@@ -10,36 +10,17 @@ export interface SubMenuItem {
   tag?: string;
 }
 
-export interface MegaMenuColumn {
-  category: string;
-  categoryHref?: string;
-  items: SubMenuItem[];
-}
-
-export interface MegaFeaturedPanel {
-  title: string;
-  subtitle: string;
-  tag: string;
-  image: string;
-  href: string;
-  ctaLabel: string;
-}
-
 export interface NavigationItem {
   id: string;
   label: string;
   href: string;
   type: 'link' | 'dropdown' | 'mega';
   dropdownItems?: SubMenuItem[];
-  megaColumns?: MegaMenuColumn[];
-  featuredPanel?: MegaFeaturedPanel;
 }
 
 export interface Treatment {
   id: string;
   title: string;
-  priceLabel: string;
-  priceSubtext: string;
   description: string;
 }
 
@@ -47,16 +28,6 @@ export interface JourneyStep {
   step: number;
   title: string;
   description: string;
-}
-
-export interface TrustBadge {
-  icon: string;
-  label: string;
-}
-
-export interface FooterLinkGroup {
-  title: string;
-  links: { label: string; href: string }[];
 }
 
 export interface DoctorProfile {

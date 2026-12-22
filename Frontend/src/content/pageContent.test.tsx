@@ -70,7 +70,7 @@ describe('page content from the dashboard', () => {
       },
     });
     expect(screen.getByText('Tooth gems')).toBeInTheDocument();
-    expect(screen.getByText('Children')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Children' })).toBeInTheDocument();
     expect(screen.queryByText('Dental Implants', { selector: 'h3' })).toBeNull();
     expect(container.querySelector('#cosmetic')).toHaveTextContent('Smile design');
     expect(container.textContent).not.toMatch(/undefined/);

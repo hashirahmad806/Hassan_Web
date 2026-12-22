@@ -16,7 +16,7 @@ import { Header, Footer, MobileStickyActions, PageWrapper } from '@/components/l
 import { ServicesHero } from '@/components/sections';
 import { editPage, itemPath } from '@/content/editFields';
 import { usePage } from '@/content/SiteContentProvider';
-import { groupId } from '@/content/treatmentGroups';
+import { groupId, namedTreatments, treatmentId } from '@/content/treatmentGroups';
 
 const edit = editPage('servicesPage');
 
@@ -207,68 +207,67 @@ export default function ServicesPage() {
                   </div>
 
                   <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:w-2/3">
-                    {(cat.treatments ?? [])
-                      .filter((card) => card.title)
-                      .map((card, index) => {
-                        const cardEdit = (field: string) =>
-                          edit(
-                            itemPath(
-                              'treatmentGroups',
-                              cat,
-                              card._key ? `treatments:${card._key}.${field}` : 'treatments',
-                            ),
-                          );
-                        const Icon = treatmentIcons[card.title] ?? CircleDot;
-                        return (
-                          <div
-                            key={card._key ?? index}
-                            className="glass-panel flex flex-col justify-between rounded-xl border border-outline-variant/30 p-8 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-gold-accent/60 hover:shadow-md"
-                          >
-                            <div>
-                              <div className="mb-6 flex items-center justify-between">
-                                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-primary/10 bg-surface-container-low text-primary shadow-xs">
-                                  <Icon size={22} />
-                                </div>
-                                <span className="rounded-full border border-gold-accent/25 bg-gold-accent/5 px-2.5 py-0.5 font-label-caps text-[9px] uppercase tracking-wider text-primary font-bold">
-                                  Bespoke Care
-                                </span>
-                              </div>
-                              <h3
-                                className="mb-3 font-headline-md text-2xl text-primary"
-                                {...cardEdit('title')}
-                              >
-                                {card.title}
-                              </h3>
-                              <p
-                                className="mb-5 font-body-md text-sm text-on-surface-variant leading-relaxed"
-                                {...cardEdit('description')}
-                              >
-                                {card.description}
-                              </p>
-                              {card.benefit && (
-                                <div
-                                  className="mb-6 rounded-lg border border-gold-accent/20 bg-gold-accent/5 p-3.5"
-                                  {...cardEdit('benefit')}
-                                >
-                                  <span className="font-label-caps text-[10px] font-bold uppercase tracking-wider text-primary block mb-0.5">
-                                    Clinical Benefit:
-                                  </span>
-                                  <p className="font-body-md text-xs text-on-surface-variant leading-snug">
-                                    {card.benefit}
-                                  </p>
-                                </div>
-                              )}
-                            </div>
-                            <Link
-                              to="/contact"
-                              className="inline-flex items-center gap-2 font-label-caps text-xs uppercase tracking-widest text-primary font-bold transition-all duration-200 hover:text-gold-accent hover:gap-3"
-                            >
-                              <span>Schedule Treatment</span>
-                              <ArrowRight size={14} />
-                            </Link>
-                          </div>
+                    {namedTreatments(cat).map((card, index) => {
+                      const cardEdit = (field: string) =>
+                        edit(
+                          itemPath(
+                            'treatmentGroups',
+                            cat,
+                            card._key ? `treatments:${card._key}.${field}` : 'treatments',
+                          ),
                         );
-                      })}
+                      const Icon = treatmentIcons[card.title] ?? CircleDot;
+                      return (
+                        <div
+                          key={card._key ?? index}
+                          id={treatmentId(cat, card)}
+                          className="glass-panel flex flex-col justify-between rounded-xl border border-outline-variant/30 p-8 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-gold-accent/60 hover:shadow-md"
+                        >
+                          <div>
+                            <div className="mb-6 flex items-center justify-between">
+                              <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-primary/10 bg-surface-container-low text-primary shadow-xs">
+                                <Icon size={22} />
+                              </div>
+                              <span className="rounded-full border border-gold-accent/25 bg-gold-accent/5 px-2.5 py-0.5 font-label-caps text-[9px] uppercase tracking-wider text-primary font-bold">
+                                Bespoke Care
+                              </span>
+                            </div>
+                            <h3
+                              className="mb-3 font-headline-md text-2xl text-primary"
+                              {...cardEdit('title')}
+                            >
+                              {card.title}
+                            </h3>
+                            <p
+                              className="mb-5 font-body-md text-sm text-on-surface-variant leading-relaxed"
+                              {...cardEdit('description')}
+                            >
+                              {card.description}
+                            </p>
+                            {card.benefit && (
+                              <div
+                                className="mb-6 rounded-lg border border-gold-accent/20 bg-gold-accent/5 p-3.5"
+                                {...cardEdit('benefit')}
+                              >
+                                <span className="font-label-caps text-[10px] font-bold uppercase tracking-wider text-primary block mb-0.5">
+                                  Clinical Benefit:
+                                </span>
+                                <p className="font-body-md text-xs text-on-surface-variant leading-snug">
+                                  {card.benefit}
+                                </p>
+                              </div>
+                            )}
+                          </div>
+                          <Link
+                            to="/contact"
+                            className="inline-flex items-center gap-2 font-label-caps text-xs uppercase tracking-widest text-primary font-bold transition-all duration-200 hover:text-gold-accent hover:gap-3"
+                          >
+                            <span>Schedule Treatment</span>
+                            <ArrowRight size={14} />
+                          </Link>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
               </section>

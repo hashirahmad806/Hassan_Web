@@ -66,7 +66,7 @@ describe('homepage content from the dashboard', () => {
     renderHome();
     expect(await screen.findByText('New banner')).toBeInTheDocument();
     expect(screen.getByLabelText(builtInHeading)).toBeInTheDocument();
-    expect(screen.getByText('Smiles')).toBeInTheDocument();
+    expect(screen.getByText('3+ years')).toBeInTheDocument();
   });
 
   it('shows the built-in homepage when Sanity cannot be reached', async () => {
@@ -89,7 +89,7 @@ describe('contact details from the dashboard', () => {
     publish({ contact: { phone: '+92 (300) 111-2222', whatsapp: '+92 300-333 4444' } });
     const { container } = renderHome();
     await waitFor(() =>
-      expect(screen.getAllByText('+92 (300) 111-2222').length).toBeGreaterThan(1),
+      expect(screen.getAllByText('+92 (300) 111-2222').length).toBeGreaterThan(0),
     );
     const links = [...container.querySelectorAll('a')].map(
       (link) => link.getAttribute('href') ?? '',
@@ -102,7 +102,7 @@ describe('contact details from the dashboard', () => {
     expect(chats.every((href) => href.startsWith('https://wa.me/923003334444'))).toBe(true);
   });
 
-  it('shows the same opening hours in the footer and on the contact page', async () => {
+  it('shows the same opening hours at the top, in the footer and on the contact page', async () => {
     publish({ contact: { hours: [{ _key: 'h', day: 'Every day', time: '8 AM – 4 PM' }] } });
     render(
       <MemoryRouter>
@@ -112,7 +112,7 @@ describe('contact details from the dashboard', () => {
         </SiteContentProvider>
       </MemoryRouter>,
     );
-    await waitFor(() => expect(screen.getAllByText('8 AM – 4 PM')).toHaveLength(2));
+    await waitFor(() => expect(screen.getAllByText('8 AM – 4 PM')).toHaveLength(3));
   });
 
   it('ignores a link that is not a web address', async () => {
@@ -137,7 +137,7 @@ describe('homepage fields', () => {
     const form = readFileSync('../studio/schemas/homePage.ts', 'utf8');
     const inForm = [
       ...form.matchAll(
-        /^ {4}(?:photo|line|paragraph|numbers|titledItems|shortTexts)\(\s*'(\w+)'/gm,
+        /^ {4}(?:photo|line|paragraph|numbers|titledItems|shortTexts|serviceCards)\(\s*'(\w+)'/gm,
       ),
     ].map((match) => match[1]);
     expect(inForm.sort()).toEqual([...homeFields].sort());

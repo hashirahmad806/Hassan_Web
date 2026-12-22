@@ -286,7 +286,7 @@ export default function ContactPage() {
           </section>
         </main>
 
-        <Footer />
+        <Footer hidePreFooter />
         <MobileStickyActions />
       </PageWrapper>
     </Skeleton>

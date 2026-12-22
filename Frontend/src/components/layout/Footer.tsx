@@ -1,286 +1,150 @@
 import { Link } from 'react-router-dom';
-import {
-  Instagram,
-  Facebook,
-  Linkedin,
-  MapPin,
-  Phone,
-  Mail,
-  Clock,
-  ArrowUp,
-  Sparkles,
-  ShieldCheck,
-  ArrowRight,
-} from 'lucide-react';
-import { editContact, itemPath } from '@/content/editFields';
-import { useContact, type HoursItem } from '@/content/SiteContentProvider';
+import { ArrowRight } from 'lucide-react';
+import { clinicHours } from '@/content/clinicHours';
+import { editContact, editHome, itemPath } from '@/content/editFields';
+import { useContact, useHomeContent, usePage } from '@/content/SiteContentProvider';
+import { groupHref, groupId } from '@/content/treatmentGroups';
 import { formatPhoneLink, formatWhatsAppLink } from '@/utils';
 import styles from './Footer.module.css';
 
-const builtInHours: HoursItem[] = [
-  { day: 'Mon – Fri', time: '09:00 AM – 07:00 PM' },
-  { day: 'Saturday', time: '10:00 AM – 06:00 PM' },
-  { day: 'Sunday', time: 'VIP By Appointment' },
-];
-
-const clinicalDisciplines = [
-  { label: 'Complete Smile Design', href: '/services#cosmetic' },
-  { label: 'Full Mouth Rehabilitation', href: '/services#restorative' },
-  { label: 'Porcelain Veneers & Crowns', href: '/services#cosmetic' },
-  { label: 'Dental Implants & All-on-X', href: '/services#implants' },
-  { label: 'Biomimetic Restorations', href: '/gallery' },
-  { label: 'Orthodontics & Clear Aligners', href: '/services#orthodontics' },
-  { label: 'Laser Teeth Whitening', href: '/services#cosmetic' },
-];
-
-const practiceLinks = [
+const clinicLinks = [
   { label: 'About Dr. Hassan', href: '/about' },
-  { label: 'Research & Publications', href: '/research' },
-  { label: 'Clinical Philosophy', href: '/about#philosophy' },
-  { label: 'Case Studies Gallery', href: '/gallery' },
-  { label: 'Consultation Guide', href: '/contact' },
-  { label: 'Patient Testimonials', href: '/gallery#contact' },
-  { label: 'Safety & Sterilization Standards', href: '/about' },
+  { label: 'Smile gallery', href: '/gallery' },
+  { label: 'Research', href: '/research' },
+  { label: 'Journal', href: '/journal' },
+  { label: 'Contact', href: '/contact' },
 ];
 
 export interface FooterProps {
+  /** For pages that already end with their own invitation to book. */
   hidePreFooter?: boolean;
 }
 
-/**
- * Architectural luxury dark footer for Dr. Hassan's practice.
- */
+/** Bottom of every page: an invitation to book, how to reach the clinic, and where to go next. */
 export function Footer({ hidePreFooter = false }: FooterProps = {}) {
-  const siteConfig = useContact();
-  const hours = siteConfig.hours.length > 0 ? siteConfig.hours : builtInHours;
+  const contact = useContact();
+  const home = useHomeContent();
+  const { treatmentGroups } = usePage('servicesPage');
   const socialLinks = [
-    { href: siteConfig.socials.instagram, label: 'Instagram', Icon: Instagram },
-    { href: siteConfig.socials.facebook, label: 'Facebook', Icon: Facebook },
-    { href: siteConfig.socials.linkedin, label: 'LinkedIn', Icon: Linkedin },
+    { href: contact.socials.instagram, label: 'Instagram' },
+    { href: contact.socials.facebook, label: 'Facebook' },
+    { href: contact.socials.linkedin, label: 'LinkedIn' },
   ];
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   return (
-    <footer className={styles.footer} role="contentinfo">
-      {/* ── 1. Pre-Footer Luxury Consultation Bar ──────────────── */}
-      {!hidePreFooter && (
-        <section className={styles.preFooter} aria-label="Consultation invitation">
-          <div className={styles.preFooterGlow} aria-hidden="true" />
-          <div className={styles.preFooterGrid}>
-            <div className={styles.preFooterText}>
-              <div className={styles.preFooterTag}>
-                <Sparkles size={12} aria-hidden="true" />
-                <span>Private Operatory Suite · ASH Aesthetics, Peshawar</span>
-              </div>
-              <h2 className={styles.preFooterTitle}>
-                Sculpting Confident, Bespoke Smiles
-              </h2>
-              <p className={styles.preFooterDesc}>
-                Reserve your dedicated clinical assessment with Dr. Hassan. Digital Smile Design™,
-                clinical photography, and meticulous personalized treatment planning.
-              </p>
-            </div>
-
-            <div className={styles.preFooterCtas}>
-              <Link to="/contact" className={styles.ctaPrimary}>
-                <span>Reserve Consultation</span>
-                <ArrowRight size={13} aria-hidden="true" />
+    <footer className={styles.footer}>
+      <div className="container-main">
+        {!hidePreFooter && (
+          <div className={styles.invitation}>
+            <h2 className={styles.invitationHeading}>
+              <span {...editHome('bannerHeading')}>{home.bannerHeading}</span>
+              {home.bannerHeadingAccent && (
+                <>
+                  {' '}
+                  <em {...editHome('bannerHeadingAccent')}>{home.bannerHeadingAccent}</em>
+                </>
+              )}
+            </h2>
+            <div className={styles.buttons}>
+              <Link to="/contact" className={styles.buttonGold} {...editHome('bannerButton')}>
+                {home.bannerButton}
               </Link>
-
               <a
-                href={formatWhatsAppLink(siteConfig.whatsapp, siteConfig.whatsappMessage)}
+                href={formatWhatsAppLink(contact.whatsapp, contact.whatsappMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={styles.ctaWhatsApp}
+                className={styles.buttonOutline}
               >
-                <span className={styles.waDotWrap} aria-hidden="true">
-                  <span className={styles.waDotPing} />
-                  <span className={styles.waDot} />
-                </span>
-                <span>WhatsApp Concierge</span>
+                WhatsApp
               </a>
             </div>
           </div>
-        </section>
-      )}
+        )}
 
-      {/* ── 2. Main Architectural Footer Columns ────────────────── */}
-      <div className={styles.mainContent}>
-        <div className={styles.columnsGrid}>
-          {/* Brand Column */}
-          <div className={styles.brandCol}>
-            <Link to="/" className={styles.brandLink} aria-label="Dr. Hassan Clinic Home">
-              <div className={styles.brandTitleRow}>
-                <span className={styles.brandName}>{siteConfig.name}</span>
-                <span className={styles.brandDot} aria-hidden="true" />
-              </div>
-              <span className={styles.brandRole}>
-                BDS • Aesthetic & Reconstructive Surgery
-              </span>
-            </Link>
-
-            <p className={styles.brandDesc}>
-              Pioneering minimally invasive biomimetic dentistry and bespoke smile architectures.
-              Crafted with microscopic precision and refined aesthetic harmony.
-            </p>
-
-            {/* Credential Chips */}
-            <div className={styles.trustChips}>
-              <span className={styles.trustChip}>
-                <ShieldCheck size={11} aria-hidden="true" />
-                Digital Smile Design™
-              </span>
-              <span className={styles.trustChip}>
-                <ShieldCheck size={11} aria-hidden="true" />
-                Biomimetic Protocols
-              </span>
-            </div>
-
-            {/* Social Links */}
-            <div className={styles.socialsRow}>
-              <span className={styles.socialsLabel}>Follow Transformations</span>
-              <div className={styles.socialsIcons} aria-label="Social media profiles">
-                {socialLinks.map(({ href, label, Icon }) => (
-                  <a
-                    key={label}
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={label}
-                    className={styles.socialIconBtn}
-                  >
-                    <Icon size={15} />
-                  </a>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Clinical Disciplines Column */}
-          <div>
-            <div className={styles.colHeader}>
-              <span className={styles.colHeaderDot} aria-hidden="true" />
-              <h3 className={styles.colTitle}>Clinical Disciplines</h3>
-            </div>
-            <ul className={styles.linksList}>
-              {clinicalDisciplines.map((item) => (
-                <li key={item.label}>
-                  <Link to={item.href} className={styles.linkItem}>
-                    <span className={styles.linkDash} aria-hidden="true" />
-                    <span>{item.label}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* The Practice Column */}
-          <div>
-            <div className={styles.colHeader}>
-              <span className={styles.colHeaderDot} aria-hidden="true" />
-              <h3 className={styles.colTitle}>The Practice</h3>
-            </div>
-            <ul className={styles.linksList}>
-              {practiceLinks.map((item) => (
-                <li key={item.label}>
-                  <Link to={item.href} className={styles.linkItem}>
-                    <span className={styles.linkDash} aria-hidden="true" />
-                    <span>{item.label}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Private Suite & Operating Hours Column */}
-          <div>
-            <div className={styles.colHeader}>
-              <span className={styles.colHeaderDot} aria-hidden="true" />
-              <h3 className={styles.colTitle}>Private Suite & Hours</h3>
-            </div>
-
-            {/* Hours box */}
-            <div className={styles.hoursBox}>
-              <div className={styles.hoursHeader}>
-                <Clock size={12} aria-hidden="true" />
-                <span>Surgery Hours</span>
-              </div>
-              <div className={styles.hoursList}>
-                {hours.map((slot) => (
-                  <div
-                    key={slot._key ?? slot.day}
-                    className={styles.hoursRow}
-                    {...editContact(itemPath('hours', slot, 'time'))}
-                  >
-                    <span>{slot.day}:</span>
-                    {/* Times contain digits; anything else is a note such as "By appointment" */}
-                    <span className={/\d/.test(slot.time) ? styles.hoursValue : styles.hoursVip}>
-                      {slot.time}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Direct contact list */}
-            <div className={styles.contactList}>
+        <div className={styles.columns}>
+          <div className={styles.clinic}>
+            <h3 className={styles.title}>{contact.name}</h3>
+            <address className={styles.address}>
+              <p {...editContact('address')}>{contact.address}</p>
               <a
-                href={formatPhoneLink(siteConfig.phone)}
+                href={contact.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.directions}
+              >
+                Get directions
+                <ArrowRight size={15} aria-hidden="true" />
+              </a>
+              <a
+                href={formatPhoneLink(contact.phone)}
+                className={styles.link}
                 {...editContact('phone')}
-                className={styles.contactLink}
-                aria-label={`Call ${siteConfig.phone}`}
               >
-                <span className={styles.contactIconCircle} aria-hidden="true">
-                  <Phone size={12} />
-                </span>
-                <span>{siteConfig.phone}</span>
+                {contact.phone}
               </a>
-
-              <a
-                href={`mailto:${siteConfig.email}`}
-                {...editContact('email')}
-                className={styles.contactLink}
-                aria-label={`Email ${siteConfig.email}`}
-              >
-                <span className={styles.contactIconCircle} aria-hidden="true">
-                  <Mail size={12} />
-                </span>
-                <span>{siteConfig.email}</span>
+              <a href={`mailto:${contact.email}`} className={styles.link} {...editContact('email')}>
+                {contact.email}
               </a>
+            </address>
+          </div>
 
-              <div className={styles.contactLink}>
-                <span className={styles.contactIconCircle} aria-hidden="true">
-                  <MapPin size={12} />
-                </span>
-                <span {...editContact('address')}>{siteConfig.address}</span>
-              </div>
-            </div>
+          <nav aria-label="Treatments">
+            <h3 className={styles.title}>Treatments</h3>
+            <ul>
+              {treatmentGroups
+                .filter((group) => group.title)
+                .map((group) => (
+                  <li key={groupId(group) ?? group.title}>
+                    <Link to={groupHref(treatmentGroups, groupId(group))} className={styles.link}>
+                      {group.title}
+                    </Link>
+                  </li>
+                ))}
+            </ul>
+          </nav>
+
+          <nav aria-label="Clinic">
+            <h3 className={styles.title}>Clinic</h3>
+            <ul>
+              {clinicLinks.map(({ label, href }) => (
+                <li key={href}>
+                  <Link to={href} className={styles.link}>
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className={styles.hours}>
+            <h3 className={styles.title}>Opening hours</h3>
+            <dl>
+              {clinicHours(contact).map((slot) => (
+                <div
+                  key={slot._key ?? slot.day}
+                  className={styles.hoursRow}
+                  {...editContact(itemPath('hours', slot, 'time'))}
+                >
+                  <dt>{slot.day}</dt>
+                  <dd>{slot.time}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </div>
-      </div>
 
-      {/* ── 3. Bottom Legal & Back to Top ─────────────────────────── */}
-      <div className={styles.bottomBar}>
-        <div className={styles.bottomInner}>
-          <div className={styles.bottomLegal}>
-            <p className={styles.copyright}>{siteConfig.copyright}</p>
-            <p className={styles.medicalNote}>
-              All surgical and aesthetic dental procedures planned under strict international biomimetic protocols.
-            </p>
-          </div>
-
-          <button
-            type="button"
-            onClick={scrollToTop}
-            aria-label="Scroll back to top of page"
-            className={styles.backToTopBtn}
-          >
-            <span>Back to Top</span>
-            <ArrowUp size={12} className={styles.backToTopIcon} aria-hidden="true" />
-          </button>
+        {/* Kept to the left: the WhatsApp button floats over the right corner */}
+        <div className={styles.bottom}>
+          <p>{contact.copyright}</p>
+          <ul className={styles.socials}>
+            {socialLinks.map(({ href, label }) => (
+              <li key={label}>
+                <a href={href} target="_blank" rel="noopener noreferrer" className={styles.link}>
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </footer>

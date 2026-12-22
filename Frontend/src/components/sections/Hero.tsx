@@ -1,10 +1,13 @@
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useInView } from 'motion/react';
-import { CalendarCheck, ChevronRight, Star, BadgeCheck, Phone } from 'lucide-react';
+import { ArrowRight, Phone } from 'lucide-react';
 import { doctorProfile } from '@/content';
 import { editContact, editHome, itemPath } from '@/content/editFields';
+import { clinicHours } from '@/content/clinicHours';
+import { builtInPapers } from '@/content/scholarlyContent';
 import { useContact, useHomeContent } from '@/content/SiteContentProvider';
+import { useResearch } from '@/hooks/useResearch';
 import { urlForImage } from '@/lib/sanity/image';
 import type { EditAttribute } from '@/lib/sanity/dashboard';
 import { formatPhoneLink } from '@/utils';
@@ -12,7 +15,6 @@ import { usePreloaderStore } from '@/store/preloaderStore';
 import styles from './Hero.module.css';
 
 import profileImg from '@/assets/images/real/dr_hassan_clinic_portrait.jpg';
-import heroVideo from '@/assets/images/real/hero_video.mp4';
 
 /* ── Constants ──────────────────────────────────────────────── */
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -88,235 +90,128 @@ function FadeReveal({
 }
 
 /* ── Hero component ─────────────────────────────────────────── */
+/** Top of the homepage: the doctor's photo, one clear invitation, and facts visitors can check. */
 export function Hero() {
   const hasSeenIntro = usePreloaderStore((s) => s.hasSeenIntro);
   const d = hasSeenIntro ? 0 : 0.7;
   const home = useHomeContent();
   const contact = useContact();
+  const research = useResearch();
   const photo = home.heroPhoto;
 
+  // The built-in papers hold the place while the real list loads
+  const paperCount = (research?.papers ?? builtInPapers).length;
+  const addressParts = contact.address.split(',').map((part) => part.trim());
+  const city = addressParts.pop();
+  const [mainHours, nextHours] = clinicHours(contact);
+
   return (
-    <section className={styles.hero} aria-label="Hero">
-      {/* ── Background ─────────────────────────────────── */}
-      <div className={styles.bgLayer} aria-hidden="true">
-        <div className={styles.bgBase} />
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="auto"
-          className={styles.bgVideo}
-          src={heroVideo}
-        />
-        <div className={styles.bgVeil} />
-        <div className={styles.bgPortraitReveal} />
-        <div className={styles.bgGrain} />
-      </div>
-
-      <div className={styles.diagonalLine} aria-hidden="true" />
-
-      {/* Header spacer */}
-      <div className="h-[72px] shrink-0" />
-
-      {/* ── Main split grid ─────────────────────────── */}
-      <div className={styles.splitGrid}>
-        {/* LEFT column */}
-        <div className={styles.leftCol}>
-          {/* Availability tag */}
-          <FadeReveal delay={d + 0.05}>
-            <div className={styles.availTag}>
-              <span
-                data-testid="availability-badge"
-                className={styles.availDot}
-                aria-label="Available"
-              />
-              <span className={styles.availText} {...editHome('heroNote')}>
-                {home.heroNote}
-              </span>
-              <span className={styles.availCity} {...editHome('heroPlace')}>
-                {home.heroPlace}
-              </span>
-            </div>
-          </FadeReveal>
-
-          {/* ── ANIMATED HEADLINE ── */}
-          <div className={styles.headlineWrap}>
-            <motion.div
-              className={styles.headlineRule}
-              initial={{ scaleY: 0 }}
-              animate={{ scaleY: 1 }}
-              transition={{ duration: 0.9, ease: EASE_OUT, delay: d + 0.1 }}
-              style={{ originY: 0 }}
-              aria-hidden="true"
-            />
-            <div>
-              {/* Line 1 — mask-reveal word by word */}
-              <h1 className={styles.headline}>
-                <MaskedWords
-                  text={home.heroHeading}
-                  edit={editHome('heroHeading')}
-                  baseDelay={d + 0.15}
-                  stagger={0.1}
-                />
-              </h1>
-              {/* Line 2 — gold italic, slightly offset stagger */}
-              <div className={styles.headlineAccentWrap}>
-                <MaskedWords
-                  text={home.heroHeadingAccent}
-                  edit={editHome('heroHeadingAccent')}
-                  className={styles.headlineAccent}
-                  baseDelay={d + 0.32}
-                  stagger={0.1}
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* Subtitle with blur-fade */}
-          <FadeReveal delay={d + 0.55} className={styles.subtitleWrap}>
-            <p className={styles.subtitle} {...editHome('heroText')}>
-              {home.heroText}
-            </p>
-          </FadeReveal>
-
-          {/* CTAs */}
-          <FadeReveal delay={d + 0.68} className={styles.ctaRow}>
-            <Link to="/contact" className={styles.ctaPrimary}>
-              <span {...editHome('heroButton')}>{home.heroButton}</span>
-              <ChevronRight size={17} aria-hidden="true" />
-            </Link>
-            <a
-              href={formatPhoneLink(contact.phone)}
-              className={styles.ctaGhost}
-              {...editContact('phone')}
-            >
-              <Phone size={14} aria-hidden="true" />
-              <span {...editHome('heroCallButton')}>{home.heroCallButton}</span>
-            </a>
-          </FadeReveal>
-
-          {/* Accreditation pills */}
-          <FadeReveal delay={d + 0.78} className={styles.accredRow}>
-            {home.heroQualifications.map((a) => (
-              <span key={a} className={styles.accredPill} {...editHome('heroQualifications')}>
-                <BadgeCheck size={11} className={styles.accredIcon} aria-hidden="true" />
-                {a}
-              </span>
-            ))}
-          </FadeReveal>
-
-          {/* Trust row */}
-          <FadeReveal delay={d + 0.85} className={styles.trustRow}>
-            {home.heroHighlights.map((label) => (
-              <span key={label} className={styles.trustItem} {...editHome('heroHighlights')}>
-                <span className={styles.trustDash} aria-hidden="true" />
-                {label}
-              </span>
-            ))}
-          </FadeReveal>
-        </div>
-
-        {/* RIGHT column — portrait showcase */}
-        <motion.div
-          className={styles.rightCol}
-          initial={{ opacity: 0, x: 50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1.1, ease: EASE, delay: d + 0.2 }}
-        >
-          <div className={styles.portraitWrap} {...editHome('heroPhoto')}>
-            <div className={`${styles.corner} ${styles.cornerTL}`} aria-hidden="true" />
-            <div className={`${styles.corner} ${styles.cornerBR}`} aria-hidden="true" />
-
-            <img
-              src={
-                photo ? urlForImage(photo).width(900).height(1125).fit('crop').url() : profileImg
-              }
-              alt={photo ? (photo.alt ?? '') : doctorProfile.imageAlt}
-              className={styles.portraitImg}
-            />
-
-            {home.photoTagRight && (
-              <div className={styles.portraitBadge} data-testid="photo-tag-right">
-                <BadgeCheck size={11} className={styles.portraitBadgeIcon} aria-hidden="true" />
-                <span {...editHome('photoTagRight')}>{home.photoTagRight}</span>
-              </div>
-            )}
-
-            <div className={styles.clinicChip}>
-              <span className={styles.clinicDot} aria-hidden="true" />
-              <span {...editHome('photoTagLeft')}>{home.photoTagLeft}</span>
-            </div>
-
-            <div className={styles.portraitOverlay}>
-              <div>
-                <p className={styles.portraitName} {...editHome('doctorName')}>
-                  {home.doctorName}
-                </p>
-                <p className={styles.portraitTitle} {...editHome('doctorTitle')}>
-                  {home.doctorTitle}
-                </p>
-              </div>
-              <div className={styles.portraitRating} aria-label={doctorProfile.ratingLabel}>
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} size={10} className={styles.portraitStar} fill="currentColor" />
-                ))}
-                <span className={styles.portraitRatingText}>5.0</span>
-              </div>
-            </div>
-          </div>
-        </motion.div>
-      </div>
-
-      {/* ── STATS BAR — BOTTOM ──────────────────────── */}
-      <FadeReveal delay={d + 0.9} className={styles.credBar}>
-        <div className={styles.credBarInner}>
-          {home.heroStats.map((s) => (
-            <div key={s._key ?? s.label} className={styles.credStat}>
-              <span className={styles.credStatSub} {...editHome(itemPath('heroStats', s, 'sub'))}>
-                {s.sub}
-              </span>
-              <div className={styles.credStatRow}>
-                <span
-                  className={styles.credStatValue}
-                  {...editHome(itemPath('heroStats', s, 'value'))}
-                >
-                  {s.value}
-                </span>
-                {/rating/i.test(s.label) && (
-                  <Star size={12} className={styles.credStarIcon} fill="currentColor" />
-                )}
-              </div>
-              <span
-                className={styles.credStatLabel}
-                {...editHome(itemPath('heroStats', s, 'label'))}
-              >
-                {s.label}
-              </span>
-            </div>
-          ))}
-          <Link to="/contact" className={styles.credBook} aria-label="Book consultation">
-            <CalendarCheck size={15} />
-            <span>Book Today</span>
-          </Link>
-        </div>
-      </FadeReveal>
-
-      {/* Scroll cue */}
+    <section className={styles.hero} aria-label="Introduction">
       <motion.div
-        className={styles.scrollCue}
+        className={styles.photo}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: d + 1.4 }}
-        aria-hidden="true"
+        transition={{ duration: 1.1, ease: EASE, delay: d }}
+        {...editHome('heroPhoto')}
       >
-        <motion.span
-          className={styles.scrollLine}
-          animate={{ scaleY: [0, 1, 0] }}
-          transition={{ duration: 1.6, ease: 'easeInOut', repeat: Infinity }}
+        <img
+          src={photo ? urlForImage(photo).width(1100).height(1200).fit('crop').url() : profileImg}
+          alt={photo ? (photo.alt ?? '') : doctorProfile.imageAlt}
+          className={styles.photoImg}
         />
-        <span className={styles.scrollLabel}>Scroll</span>
       </motion.div>
+
+      <div className={`container-main ${styles.content}`}>
+        <h1
+          className={styles.headline}
+          aria-label={`${home.heroHeading} ${home.heroHeadingAccent}`}
+        >
+          <MaskedWords
+            text={home.heroHeading}
+            edit={editHome('heroHeading')}
+            className={styles.headlineLine}
+            baseDelay={d + 0.15}
+            stagger={0.1}
+          />{' '}
+          <MaskedWords
+            text={home.heroHeadingAccent}
+            edit={editHome('heroHeadingAccent')}
+            className={`${styles.headlineLine} ${styles.headlineAccent}`}
+            baseDelay={d + 0.32}
+            stagger={0.1}
+          />
+        </h1>
+
+        <FadeReveal delay={d + 0.5}>
+          <p className={styles.text} {...editHome('heroText')}>
+            {home.heroText}
+          </p>
+        </FadeReveal>
+
+        <FadeReveal delay={d + 0.62} className={styles.buttons}>
+          <Link to="/contact" className={styles.buttonGold}>
+            <span {...editHome('heroButton')}>{home.heroButton}</span>
+          </Link>
+          <a href={formatPhoneLink(contact.phone)} className={styles.buttonOutline}>
+            <Phone size={16} aria-hidden="true" />
+            <span>
+              <span {...editHome('heroCallButton')}>{home.heroCallButton}</span>{' '}
+              <span {...editContact('phone')}>{contact.phone}</span>
+            </span>
+          </a>
+        </FadeReveal>
+      </div>
+
+      <FadeReveal delay={d + 0.75} className={`container-main ${styles.factsWrap}`}>
+        <ul className={styles.facts}>
+          {home.heroStats.map((stat) => (
+            <li key={stat._key ?? stat.label} className={styles.fact}>
+              <span
+                className={styles.factValue}
+                {...editHome(itemPath('heroStats', stat, 'value'))}
+              >
+                {stat.value}
+              </span>
+              <span className={styles.factText} {...editHome(itemPath('heroStats', stat, 'label'))}>
+                {stat.label}
+              </span>
+            </li>
+          ))}
+          {paperCount > 0 && (
+            <li className={styles.fact}>
+              <Link to="/research" className={styles.factLink}>
+                <span className={styles.factValue}>
+                  {paperCount} published {paperCount === 1 ? 'paper' : 'papers'}
+                </span>
+                <span className={styles.factAction}>
+                  Read the research <ArrowRight size={15} aria-hidden="true" />
+                </span>
+              </Link>
+            </li>
+          )}
+          <li className={styles.fact}>
+            <a
+              href={contact.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.factLink}
+              {...editContact('address')}
+            >
+              <span className={styles.factValue}>{city}</span>
+              <span className={styles.factText}>{addressParts.join(', ')}</span>
+            </a>
+          </li>
+          <li className={styles.fact} {...editContact('hours')}>
+            <span className={styles.factValue}>{mainHours.day}</span>
+            <span className={styles.factText}>{mainHours.time}</span>
+            {nextHours && (
+              <span className={styles.factText}>
+                {nextHours.day} {nextHours.time}
+              </span>
+            )}
+          </li>
+        </ul>
+      </FadeReveal>
     </section>
   );
 }

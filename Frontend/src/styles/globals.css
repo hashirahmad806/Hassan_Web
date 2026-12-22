@@ -38,6 +38,11 @@
 }
 
 @layer components {
+  /* Parts of a page that links lead to stay clear of the fixed navigation bar */
+  [id] {
+    scroll-margin-top: 96px;
+  }
+
   .container-main {
     @apply mx-auto w-full max-w-container-max px-gutter;
   }
