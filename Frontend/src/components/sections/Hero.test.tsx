@@ -62,9 +62,9 @@ describe('Hero', () => {
     expect(screen.getByText('Rating')).toBeInTheDocument();
   });
 
-  it('claims no accreditation or membership until the client adds one', () => {
+  it('claims no accreditation, membership or award until the client adds one', () => {
     const { container } = renderHero();
-    expect(container).not.toHaveTextContent(/AACD|FRACDS|accredit|certified/i);
+    expect(container).not.toHaveTextContent(/AACD|FRACDS|accredit|certified|award/i);
     expect(screen.getByText('BDS')).toBeInTheDocument();
     // No empty label is left on the photo: only the one on the left remains
     expect(screen.getByText('In Clinic Today')).toBeInTheDocument();

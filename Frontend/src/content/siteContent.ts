@@ -216,7 +216,6 @@ export const doctorProfile: DoctorProfile = {
 export const trustBadges: TrustBadge[] = [
   { icon: 'verified', label: '3+ Years Clinical Mastery' },
   { icon: 'precision', label: '10k+ Smiles Created' },
-  { icon: 'heart', label: 'Award Winning Aesthetic Excellence' },
 ];
 
 export const auraStandard = [
