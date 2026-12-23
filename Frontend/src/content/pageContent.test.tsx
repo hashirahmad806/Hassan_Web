@@ -57,17 +57,18 @@ describe('page content from the dashboard', () => {
   });
 
   it('makes no claims of its own, and shows a patient review only once there is one', async () => {
-    for (const Page of [ServicesPage, GalleryPage, ContactPage]) {
+    for (const Page of [ServicesPage, GalleryPage, ContactPage, AboutPage]) {
       const { container, unmount } = await show(Page, null);
       expect(container).not.toHaveTextContent(
-        /500\+|50\+|10k\+|5\.0|patient satisfaction|patient rating|verified patient/i,
+        /500\+|50\+|10k\+|5\.0|patient satisfaction|patient rating|verified patient|VIP admission|class-100|leica|valet|(private|executive) lift/i,
       );
       expect(screen.queryByLabelText('5 star rating')).toBeNull();
       unmount();
     }
     await show(ContactPage, {
-      contactPage: { reviewText: 'Kind and careful.', reviewAuthor: 'Sana, Peshawar' },
+      contactPage: { assurances: ['Free parking'], reviewText: 'Kind and careful.', reviewAuthor: 'Sana, Peshawar' },
     });
+    expect(screen.getByText('Free parking')).toBeInTheDocument();
     expect(screen.getByText(/Kind and careful\./)).toBeInTheDocument();
     expect(screen.getByText(/Sana, Peshawar/)).toBeInTheDocument();
   });

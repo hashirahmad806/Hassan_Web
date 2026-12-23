@@ -41,7 +41,7 @@ describe('LocationSection Component', () => {
     });
   });
 
-  it('renders all 3 exclusive sanctuary amenities', () => {
+  it('renders the clinic amenities', () => {
     render(<LocationSection />);
     expect(screen.getByText(locationSectionContent.amenitiesHeading)).toBeInTheDocument();
     locationSectionContent.amenities.forEach((amenity) => {

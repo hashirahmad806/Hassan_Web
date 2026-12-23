@@ -328,32 +328,17 @@ export const locationSectionContent: LocationSectionData = {
     coordinates: '34.0084° N, 71.5368° E',
     specs: [
       { icon: 'apartment', label: '2nd Floor Surgical Wing' },
-      { icon: 'elevator', label: 'Direct Executive Lift' },
       { icon: 'parking', label: 'VIP Subterranean Bay' },
     ],
   },
   amenitiesHeading: 'EXCLUSIVE SANCTUARY AMENITIES',
   amenities: [
     {
-      id: 'valet',
-      title: 'Private Valet & Discreet Entry',
-      description:
-        'Dedicated underground bay with direct private executive lift ensuring complete patient anonymity.',
-      icon: 'car',
-    },
-    {
       id: 'sanctuary',
       title: 'Private VIP Waiting Sanctuary',
       description:
         'Curated espresso bar, tailored acoustic soundscapes, and strictly scheduled zero-crossover waiting protocols.',
       icon: 'coffee',
-    },
-    {
-      id: 'suite',
-      title: 'Class-100 Sterile Surgical Suite',
-      description:
-        'Equipped with Swiss Leica surgical optics, laminar airflow sterilization, and ultra-low dose CBCT tomography.',
-      icon: 'shield',
     },
   ],
   hoursTitle: 'Clinical Consultation Ledger',

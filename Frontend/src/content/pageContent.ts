@@ -337,12 +337,7 @@ const contactPage = {
   locationHeading: 'The Architectural Sanctuary Where Precision Meets Discretion',
   locationText:
     'Situated in the premier medical quarter of Peshawar, our surgical suite offers discerning patients complete privacy, bespoke Swiss-level restorative craftsmanship, and VIP concierge hospitality.',
-  assurances: [
-    'Discreet VIP Admissions',
-    'Class-100 Sterile Surgical Suite',
-    'Swiss Leica Micro-Optics',
-    'Dedicated Valet & Private Lift',
-  ],
+  assurances: [] as string[],
 };
 
 /** Each name is also the type and the id of the page's document in Sanity. */

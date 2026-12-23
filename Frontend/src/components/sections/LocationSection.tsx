@@ -196,7 +196,7 @@ export function LocationSection({
                 <span className="text-[11px] text-muted-silver">Private Patient Protocol</span>
               </div>
 
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div className={`grid grid-cols-1 gap-4 ${content.amenities.length > 1 ? 'sm:grid-cols-3' : ''}`}>
                 {content.amenities.map((amenity) => (
                   <div
                     key={amenity.id}

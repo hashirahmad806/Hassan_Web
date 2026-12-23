@@ -268,21 +268,28 @@ export default function ContactPage() {
           <LocationSection id="location" />
 
           {/* ── 4. CLINICAL ASSURANCE STRIP ─────────────────────────── */}
-          <section className="border-t border-gold-accent/20 bg-[#120f0d] py-6 text-surface-bright">
-            <div className="container-main flex flex-wrap items-center justify-around gap-6 text-center">
-              {content.assurances.map((item) => (
-                <div key={item} className="flex items-center gap-2">
-                  <CheckCircle2 size={15} className="text-gold-accent" />
-                  <span
-                    className="font-label-caps text-[11px] uppercase tracking-wider text-surface-bright/80"
-                    {...edit('assurances')}
-                  >
-                    {item}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </section>
+          {content.assurances.length > 0 ? (
+            <section className="border-t border-gold-accent/20 bg-[#120f0d] py-6 text-surface-bright">
+              <div className="container-main flex flex-wrap items-center justify-around gap-6 text-center">
+                {content.assurances.map((item) => (
+                  <div key={item} className="flex items-center gap-2">
+                    <CheckCircle2 size={15} className="text-gold-accent" />
+                    <span
+                      className="font-label-caps text-[11px] uppercase tracking-wider text-surface-bright/80"
+                      {...edit('assurances')}
+                    >
+                      {item}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </section>
+          ) : (
+            <EditHint edit={edit('assurances')}>
+              Click here to add short promises about the clinic, such as free parking. Visitors do not
+              see this box.
+            </EditHint>
+          )}
         </main>
 
         <Footer hidePreFooter />
