@@ -54,7 +54,7 @@ export const homePage = defineType({
       'videoHeading',
       'Heading',
       'video',
-      'The homepage shows your newest video from the Gallery page.',
+      'The videos come from your Gallery page. The large one changes on every visit.',
       50,
     ),
     line('videoText', 'Text below the heading', 'video', undefined, 120),

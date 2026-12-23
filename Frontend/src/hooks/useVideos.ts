@@ -9,7 +9,8 @@ import type { SanityReel } from '@/lib/sanity/types';
 import { readVideoLink } from '@/lib/videoLinks';
 
 import clinicVideo from '@/assets/images/real/makeover_reel.mp4';
-import clinicPreview from '@/assets/videos/contact_top.mp4';
+import clinicPreview from '@/assets/videos/clinic_loop.mp4';
+import treatmentPreview from '@/assets/videos/treatment_loop.mp4';
 import checkupVideo from '@/assets/images/real/checkup_video.mp4';
 import treatmentVideo from '@/assets/images/real/gallery_video.mp4';
 import clinicCover from '@/assets/images/real/video_cover_clinic.webp';
@@ -37,7 +38,12 @@ export interface VideoView {
 const builtInFiles: Record<string, Pick<VideoView, 'src' | 'preview' | 'cover' | 'isTall'>> = {
   clinic: { src: clinicVideo, preview: clinicPreview, cover: clinicCover, isTall: false },
   checkup: { src: checkupVideo, cover: checkupCover, isTall: true },
-  treatment: { src: treatmentVideo, cover: treatmentCover, isTall: false },
+  treatment: {
+    src: treatmentVideo,
+    preview: treatmentPreview,
+    cover: treatmentCover,
+    isTall: false,
+  },
 };
 
 const builtInVideos: VideoView[] = clinicalExperiencesContent.items.map((item) => ({

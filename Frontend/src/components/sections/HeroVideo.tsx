@@ -20,6 +20,7 @@ export function HeroVideo({
   poster,
   buttonClass = 'right-6 top-24',
   maxSeconds,
+  className = '',
 }: {
   src: string;
   poster?: string;
@@ -27,6 +28,8 @@ export function HeroVideo({
   buttonClass?: string;
   /** Starts again after this time, so a long video is not downloaded in full. */
   maxSeconds?: number;
+  /** Extra classes for the video, such as which part to keep when it is cut. */
+  className?: string;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [isPaused, setIsPaused] = useState(wasPaused);
@@ -62,7 +65,7 @@ export function HeroVideo({
         onTimeUpdate={({ currentTarget }) => {
           if (maxSeconds && currentTarget.currentTime > maxSeconds) currentTarget.currentTime = 0;
         }}
-        className="absolute inset-0 h-full w-full object-cover"
+        className={`absolute inset-0 h-full w-full object-cover ${className}`}
       />
       <button
         type="button"
