@@ -45,6 +45,8 @@ describe('Gallery page content from Sanity', () => {
     expect(await screen.findByRole('heading', { name: 'Upper veneers' })).toBeInTheDocument();
     expect(screen.getByAltText('Worn front teeth')).toBeInTheDocument();
     expect(screen.getByAltText('Even front teeth')).toBeInTheDocument();
+    expect(screen.getByText('Before')).toBeInTheDocument();
+    expect(screen.getByText('After')).toBeInTheDocument();
     expect(screen.getByText('Six thin veneers.')).toBeInTheDocument();
     expect(screen.queryByText('Complete Smile Design')).not.toBeInTheDocument();
   });
@@ -79,7 +81,7 @@ describe('Gallery page content from Sanity', () => {
     mockSanity({});
     renderGrid();
     expect(await screen.findByRole('heading', { name: 'Complete Smile Design' })).toBeInTheDocument();
-    expect(screen.queryByText(/Reference Case/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Reference Case|Verified/)).not.toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: /Voices of Transformation/ })).toBeNull();
   });
 

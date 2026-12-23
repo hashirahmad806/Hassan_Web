@@ -75,9 +75,7 @@ const builtInCases: CaseView[] = caseStudies.map((item) => ({
   reference: item.caseNumber,
   title: item.title,
   category: item.category,
-  photos: [
-    { src: caseImageMap[item.id] || protoCase1, alt: item.afterAlt, label: 'Verified Outcome' },
-  ],
+  photos: [{ src: caseImageMap[item.id] || protoCase1, alt: item.afterAlt }],
   details: [
     { heading: '01 · Challenge', text: item.challenge },
     { heading: '02 · Solution', text: item.solution },
@@ -246,9 +244,11 @@ export function GalleryGrid() {
                               alt={photo.alt}
                               className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
                             />
-                            <div className="absolute bottom-3 right-3 rounded-full bg-charcoal-text/80 px-3 py-1 font-label-caps text-[10px] uppercase tracking-widest text-white backdrop-blur-md border border-white/10">
-                              {photo.label}
-                            </div>
+                            {photo.label && (
+                              <div className="absolute bottom-3 right-3 rounded-full bg-charcoal-text/80 px-3 py-1 font-label-caps text-[10px] uppercase tracking-widest text-white backdrop-blur-md border border-white/10">
+                                {photo.label}
+                              </div>
+                            )}
                           </div>
                         ))}
                       </div>
