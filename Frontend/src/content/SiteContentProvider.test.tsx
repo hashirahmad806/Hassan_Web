@@ -29,7 +29,7 @@ const renderHome = () =>
     </MemoryRouter>,
   );
 
-const builtInHeading = /^3 Years of Precision,/;
+const builtInHeading = /^A healthy smile,/;
 
 afterEach(() => vi.useRealTimers());
 
@@ -143,7 +143,7 @@ describe('homepage fields', () => {
     const form = readFileSync('../studio/schemas/homePage.ts', 'utf8');
     const inForm = [
       ...form.matchAll(
-        /^ {4}(?:photo|line|paragraph|numbers|titledItems|shortTexts|serviceCards|concernList)\(\s*'(\w+)'/gm,
+        /^ {4}(?:photo|line|paragraph|numbers|titledItems|shortTexts|serviceCards|concernList|addedSections|hiddenSections)\(\s*'(\w+)'/gm,
       ),
     ].map((match) => match[1]);
     expect(inForm.sort()).toEqual([...homeFields].sort());

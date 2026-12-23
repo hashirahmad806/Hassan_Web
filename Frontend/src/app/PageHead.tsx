@@ -21,7 +21,7 @@ export function PageHead() {
   const clinic = {
     '@context': 'https://schema.org',
     '@type': 'Dentist',
-    name: 'Dr. Hassan Aesthetic Dental Surgery',
+    name: 'Dr. Hassan, General Dentist',
     url: siteUrl,
     image: previewImage,
     telephone: contact.phone,

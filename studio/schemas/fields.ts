@@ -144,6 +144,14 @@ export const concernList = (name: string, title: string, group: string) =>
             validation: (rule) => rule.max(180).warning('Shorter than 180 letters looks best.'),
           }),
           defineField({
+            name: 'photo',
+            title: 'Photo',
+            type: 'image',
+            description: 'Leave empty to keep the photo shown now.',
+            options: { hotspot: true, accept: 'image/*' },
+            fields: [defineField({ name: 'alt', title: 'Describe the photo', type: 'string' })],
+          }),
+          defineField({
             name: 'opens',
             title: 'What the link opens',
             type: 'string',

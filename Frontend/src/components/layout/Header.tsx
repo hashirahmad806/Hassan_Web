@@ -126,13 +126,13 @@ export function Header() {
         <Link
           to="/"
           className={styles.brand}
-          aria-label="Dr. Hassan Aesthetic Dental Surgery"
+          aria-label="Dr. Hassan, General Dentist"
           onClick={closeAllMenus}
         >
           <div className={styles.brandTop}>
             <span className={styles.brandTitle}>Dr. Hassan</span>
           </div>
-          <span className={styles.brandSubtitle}>Aesthetic Dental Surgery</span>
+          <span className={styles.brandSubtitle}>General Dentist</span>
         </Link>
 
         {/* ── Desktop Navigation Bar ──────────────────────── */}

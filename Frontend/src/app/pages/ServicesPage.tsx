@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { Skeleton } from 'boneyard-js/react';
 import { ArrowRight, Check } from 'lucide-react';
 import { Header, Footer, MobileStickyActions, PageWrapper } from '@/components/layout';
-import { ServicesHero } from '@/components/sections';
+import { AddedSections, ServicesHero } from '@/components/sections';
 import { buttonVariants, EditHint, SectionHeading } from '@/components/ui';
 import { editPage, itemPath } from '@/content/editFields';
 import { photoSource } from '@/content/photoSource';
@@ -32,6 +32,7 @@ export default function ServicesPage() {
         <Header />
         <main className="min-h-screen">
           <ServicesHero />
+          <AddedSections page="servicesPage" place="top" />
           <nav
             aria-label="Kinds of treatment"
             className="sticky top-[71px] z-30 border-b border-outline-variant bg-surface/95 backdrop-blur"
@@ -166,6 +167,8 @@ export default function ServicesPage() {
             })}
           </div>
 
+          <AddedSections page="servicesPage" place="middle" />
+
           <section
             id="clinical-excellence"
             className="border-t border-outline-variant py-16 md:py-24"
@@ -238,6 +241,7 @@ export default function ServicesPage() {
               see this box.
             </EditHint>
           )}
+          <AddedSections page="servicesPage" place="bottom" />
         </main>
         <Footer />
         <MobileStickyActions />

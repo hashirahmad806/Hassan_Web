@@ -1,6 +1,6 @@
 # Dr. Hassan BDS - Sanity Studio (v3)
 
-A bespoke, production-grade Sanity v3 Content Management Studio tailored for **Dr. Hassan Salman (BDS, RDS)** dental surgery and clinic website (`hassanbds.info`).
+A bespoke, production-grade Sanity v3 Content Management Studio tailored for **Dr. Hassan (BDS, RDS)** dental surgery and clinic website (`hassanbds.info`).
 
 ## What the doctor can manage
 
@@ -12,6 +12,12 @@ opens its box beside it. Changes show in the preview at once and reach visitors 
 | Homepage | Photos, headings, text, buttons, services and numbers on `/`, and the invitation above the footer | An empty box shows the website's built-in content. |
 | About, Services, Gallery, Research, Journal, Contact | Headings, text and photos of that page; career years, degrees and treatments can be added, removed and moved | Empty lists are hidden from visitors. |
 | Contact details | Phone, WhatsApp, address, hours and social links on every page | Numbers start with `+` and the country code. |
+
+**Add a section** (Homepage, About, Services, Gallery, Contact): the client can add text with a photo, a row of
+photos, questions and answers, cards, a video or an announcement, choose its place and background, hide it and
+reorder it. The Homepage form can also hide the website's own sections. The kinds are defined in
+`schemas/addedSections.ts` and drawn by `Frontend/src/components/sections/AddedSections.tsx`; tests check that the
+two match.
 
 | Menu | Appears on | Notes |
 | --- | --- | --- |

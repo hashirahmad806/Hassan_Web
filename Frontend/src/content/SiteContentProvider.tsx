@@ -8,6 +8,7 @@ import {
   treatments,
 } from '@/content/siteContent';
 import { builtInPages, pageNames, type PageName, type Pages } from '@/content/pageContent';
+import type { AddedSection, PageWithSections } from '@/content/addedSections';
 import { sanityClient } from '@/lib/sanity/client';
 import { onDashboardEdit } from '@/lib/sanity/dashboard';
 import { siteContentQuery } from '@/lib/sanity/queries';
@@ -45,6 +46,7 @@ export interface ServiceItem extends TextItem {
 /** A problem in the patient's words, and the treatment that may help. */
 export interface ConcernItem extends TextItem {
   treatment?: string;
+  photo?: SanityImage;
   /** Group of the Services page that explains the treatment. */
   opens?: string;
 }
@@ -135,6 +137,9 @@ export const builtInHome = {
   /** Optional gold words after the heading. */
   bannerHeadingAccent: '',
   bannerButton: ctaContent.buttonLabel as string,
+  addedSections: [] as AddedSection[],
+  /** Sections of the homepage that the client switched off. */
+  hiddenSections: [] as string[],
 };
 export type HomeContent = typeof builtInHome;
 export const homeFields = Object.keys(builtInHome);
@@ -246,6 +251,10 @@ export const useHomeContent = () => useContext(SiteContentContext).home;
 /** Text and photos of one page other than the homepage. */
 export const usePage = <Name extends PageName>(name: Name): Pages[Name] =>
   useContext(SiteContentContext).pages[name];
+export const useAddedSections = (page: PageWithSections): AddedSection[] => {
+  const { home, pages } = useContext(SiteContentContext);
+  return page === 'homePage' ? home.addedSections : pages[page].addedSections;
+};
 export const useContact = () => useContext(SiteContentContext).contact;
 /** False only while the first visit is still waiting for saved content. */
 export const useSiteContentReady = () => useContext(SiteContentContext).isReady;

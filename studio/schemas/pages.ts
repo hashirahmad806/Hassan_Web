@@ -1,6 +1,7 @@
 import { BookIcon, CommentIcon, DocumentTextIcon, HeartIcon, ImagesIcon, UserIcon } from '@sanity/icons'
 import type { ComponentType } from 'react'
 import { defineArrayMember, defineField, defineType, type FieldDefinition } from 'sanity'
+import { addedSections } from './addedSections'
 import { line, numbers, paragraph, photo, shortTexts, titledItems } from './fields'
 
 /**
@@ -156,7 +157,8 @@ export const pages = [
     top: 'Top of page',
     career: 'Career',
     credentials: 'Degrees & memberships',
-    philosophy: 'Philosophy',
+    philosophy: 'How you work',
+    added: 'Add a section',
   }, [
     photo('photo', 'Main photo', 'A wide (landscape) photo works best.', 'top'),
     line('label', above, 'top'),
@@ -182,12 +184,19 @@ export const pages = [
     line('philosophyHeading', 'Heading', 'philosophy'),
     paragraph('philosophyParagraph1', 'First paragraph', 'philosophy', 450),
     paragraph('philosophyParagraph2', 'Second paragraph', 'philosophy', 450),
+
+    addedSections('addedSections', 'My sections', 'added', [
+      { title: 'After the top photo', value: 'top' },
+      { title: 'Before your research', value: 'middle' },
+      { title: 'Bottom of the page', value: 'bottom' },
+    ]),
   ]),
 
   definePage('servicesPage', 'Services', '/services', HeartIcon, {
     treatments: 'Treatments',
     top: 'Top of page',
     standards: 'Standards',
+    added: 'Add a section',
   }, [
     treatmentGroups('treatmentGroups', 'Treatments', 'treatments'),
 
@@ -206,6 +215,12 @@ export const pages = [
     line('pillarsHeading', 'Dark section: heading', 'standards'),
     paragraph('pillarsText', 'Dark section: text', 'standards', 200),
     titledItems('pillars', 'Dark section: four points', 'standards'),
+
+    addedSections('addedSections', 'My sections', 'added', [
+      { title: 'Before the treatments', value: 'top' },
+      { title: 'After the treatments', value: 'middle' },
+      { title: 'Bottom of the page', value: 'bottom' },
+    ]),
   ]),
 
   definePage('galleryPage', 'Gallery', '/gallery', ImagesIcon, {
@@ -214,6 +229,7 @@ export const pages = [
     reels: 'Videos',
     reviews: 'Reviews',
     banner: 'Bottom banner',
+    added: 'Add a section',
   }, [
     line('heroLabel', above, 'top'),
     line('heroHeading', 'Heading', 'top', undefined, 30),
@@ -243,6 +259,11 @@ export const pages = [
     line('bannerHeadingAccent', 'Heading, gold part', 'banner'),
     paragraph('bannerText', 'Text', 'banner', 300),
     titledItems('bannerPoints', 'Three points', 'banner', 3),
+
+    addedSections('addedSections', 'My sections', 'added', [
+      { title: 'Before the videos', value: 'top' },
+      { title: 'Bottom of the page', value: 'bottom' },
+    ]),
   ]),
 
   definePage('researchPage', 'Research', '/research', BookIcon, {
@@ -282,6 +303,7 @@ export const pages = [
     top: 'Top of page',
     visit: 'First visit',
     location: 'Clinic',
+    added: 'Add a section',
   }, [
     line('heroNote', above, 'top'),
     line('heroHeading', 'Heading', 'top', undefined, 30),
@@ -299,5 +321,11 @@ export const pages = [
     line('locationHeading', 'Heading', 'location', 'Also shown on the About page.'),
     paragraph('locationText', 'Text', 'location', 300),
     shortTexts('assurances', 'Promises at the bottom of the page', 'location', 4),
+
+    addedSections('addedSections', 'My sections', 'added', [
+      { title: 'Before the booking form', value: 'top' },
+      { title: 'After the booking form', value: 'middle' },
+      { title: 'Bottom of the page', value: 'bottom' },
+    ]),
   ]),
 ]

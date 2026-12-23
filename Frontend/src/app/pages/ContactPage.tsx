@@ -1,7 +1,7 @@
 import { Skeleton } from 'boneyard-js/react';
 import { Check, Mail, MessageCircle, Phone, Star } from 'lucide-react';
 import { Header, Footer, MobileStickyActions, PageWrapper } from '@/components/layout';
-import { ContactHero, ContactForm, LocationSection } from '@/components/sections';
+import { AddedSections, ContactHero, ContactForm, LocationSection } from '@/components/sections';
 import { doctorProfile } from '@/content';
 import { EditHint } from '@/components/ui';
 import { editContact, editPage, itemPath } from '@/content/editFields';
@@ -48,6 +48,7 @@ export default function ContactPage() {
         <Header />
         <main>
           <ContactHero />
+          <AddedSections page="contactPage" place="top" />
 
           <section id="booking-suite" className="bg-surface py-16 md:py-24">
             <div className="container-main grid items-start gap-14 lg:grid-cols-12">
@@ -166,6 +167,7 @@ export default function ContactPage() {
             </div>
           </section>
 
+          <AddedSections page="contactPage" place="middle" />
           <LocationSection id="location" />
 
           {content.assurances.length > 0 ? (
@@ -185,6 +187,7 @@ export default function ContactPage() {
               see this box.
             </EditHint>
           )}
+          <AddedSections page="contactPage" place="bottom" />
         </main>
         <Footer hidePreFooter />
         <MobileStickyActions />

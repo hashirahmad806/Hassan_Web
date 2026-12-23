@@ -26,6 +26,34 @@ describe('ClinicVideo', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 
+  it('plays a silent preview on a large screen while it is in view', async () => {
+    vi.spyOn(window, 'matchMedia').mockImplementation(
+      () =>
+        ({
+          matches: true,
+          addEventListener: vi.fn(),
+          removeEventListener: vi.fn(),
+        }) as unknown as MediaQueryList,
+    );
+    vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue();
+    vi.spyOn(HTMLMediaElement.prototype, 'pause').mockReturnValue();
+    vi.stubGlobal(
+      'IntersectionObserver',
+      class {
+        constructor(private report: IntersectionObserverCallback) {}
+        observe(target: Element) {
+          this.report([{ target, isIntersecting: true }] as never, this as never);
+        }
+        unobserve() {}
+        disconnect() {}
+      },
+    );
+    await show([]);
+    expect(document.querySelector('video')!.muted).toBe(true);
+    expect(screen.getByRole('button', { name: 'Pause background video' })).toBeInTheDocument();
+    vi.unstubAllGlobals();
+  });
+
   it("shows the doctor's own first video that can play here", async () => {
     await show([
       { _id: 'a', title: 'Whitening day', videoUrl: 'https://cdn.sanity.io/files/a.mp4' },

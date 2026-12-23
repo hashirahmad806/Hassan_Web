@@ -1,6 +1,15 @@
 import { HomeIcon } from '@sanity/icons'
 import { defineType } from 'sanity'
+import { addedSections, hiddenSections } from './addedSections'
 import { concernList, line, numbers, paragraph, photo, serviceCards, shortTexts } from './fields'
+
+const builtInSections = [
+  { title: 'Help chooser', value: 'concerns' },
+  { title: 'Services', value: 'services' },
+  { title: 'Video', value: 'video' },
+  { title: 'About', value: 'about' },
+  { title: 'First visit', value: 'journey' },
+]
 
 /** One document only: the editable words and photos of the homepage. Empty fields keep the built-in content. */
 export const homePage = defineType({
@@ -16,6 +25,7 @@ export const homePage = defineType({
     { name: 'about', title: 'About' },
     { name: 'journey', title: 'First visit' },
     { name: 'banner', title: 'Bottom of page' },
+    { name: 'added', title: 'Add a section' },
   ],
   fields: [
     photo(
@@ -63,6 +73,12 @@ export const homePage = defineType({
     line('bannerHeading', 'Heading', 'banner', 'Shown at the bottom of most pages.', 40),
     line('bannerHeadingAccent', 'Heading, gold words (optional)', 'banner', undefined, 30),
     line('bannerButton', 'Button', 'banner', 'Opens the contact page.', 30),
+
+    addedSections('addedSections', 'My sections', 'added', [
+      { title: 'After the top photo', value: 'top' },
+      ...builtInSections.map(({ title, value }) => ({ title: `After "${title}"`, value })),
+    ]),
+    hiddenSections('hiddenSections', 'Hide sections of the homepage', 'added', builtInSections),
   ],
   preview: { prepare: () => ({ title: 'Homepage' }) },
 })

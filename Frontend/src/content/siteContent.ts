@@ -14,7 +14,7 @@ export const siteConfig = {
     'Hello Dr. Hassan, I would like to inquire about booking a consultation at your clinic.',
   email: 'hassandent18@gmail.com',
   address: 'ASH Aesthetics, 2nd Floor, GS Tower, Peshawar',
-  copyright: '© 2026 Dr. Hassan. Excellence in Aesthetic Care.',
+  copyright: '© 2026 Dr. Hassan. General Dentist, Peshawar.',
   socials: {
     linkedin:
       'https://www.linkedin.com/in/muhammad-hassan-bds-13b85a1b7?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app',
@@ -48,7 +48,7 @@ export const mainNavItems: NavigationItem[] = [
       {
         label: 'Meet Dr. Hassan',
         href: '/about#meet-dr-hassan',
-        description: 'Lead Aesthetic Dental Surgeon & Founder',
+        description: 'General Dentist, ASH Aesthetics',
       },
       {
         label: 'Credentials & Training',
@@ -58,7 +58,7 @@ export const mainNavItems: NavigationItem[] = [
       {
         label: 'Ash Aesthetics — The Clinic',
         href: '/about#clinic',
-        description: 'State-of-the-art clinical sanctuary in Peshawar',
+        description: 'Address and opening hours',
       },
     ],
   },
@@ -90,17 +90,17 @@ export const mainNavItems: NavigationItem[] = [
 
 export const heroContent = {
   label: '3 Years of Excellence in Smile Design',
-  heading: '3 Years of Precision,',
-  headingAccent: 'Artistry & Transformation',
+  heading: 'A healthy smile,',
+  headingAccent: 'that still looks like you',
   description:
-    'Every smile is crafted with precision and purpose, thoughtfully shaped around your anatomy, character, and natural expression, creating a result that feels uniquely and unmistakably yours.',
+    'From a check-up to a new smile, Dr. Hassan looks after your teeth in Peshawar and explains every step before you decide.',
   primaryCta: 'Book Consultation',
   secondaryCta: 'Call',
 } as const;
 
 export const doctorProfile: DoctorProfile = {
   name: 'Dr. Hassan',
-  title: 'Dentist',
+  title: 'General Dentist',
   rating: 5,
   experienceLabel: '3+ YEARS EXPERIENCE',
   quote: '"Every smile I craft is a signature — a permanent mark of artistry and care."',
@@ -132,18 +132,18 @@ export const treatments: Treatment[] = [
 ];
 
 export const aboutContent = {
-  label: 'The Clinician · Founder',
-  heading: 'Dr. Hassan Salman',
-  headingAccent: 'BDS, RDS · Aesthetic & Reconstructive Surgeon',
+  label: 'Your dentist',
+  heading: 'Dr. Hassan',
+  headingAccent: 'BDS, RDS · General Dentist, ASH Aesthetics',
   paragraph1:
-    'With dedicated clinical focus and precision craftsmanship, Dr. Hassan Salman has redefined aesthetic dentistry at ASH Aesthetics, Peshawar. His approach blends meticulous surgical precision with an artist’s eye for proportion and balance.',
+    'Dr. Hassan treats everyday problems such as tooth decay and pain, and also improves how a smile looks.',
   paragraph2:
-    'Our sanctuary-like clinic is designed to provide an atmosphere of complete tranquility while delivering world-class dental solutions.',
-  ctaLabel: 'Discover His Journey',
+    'He keeps as much of your healthy tooth as he can, and tells you the steps and the cost before you decide.',
+  ctaLabel: 'Meet Dr. Hassan',
   stats: [
-    { value: '3+', label: 'Years Expertise' },
+    { value: '3+', label: 'Years of experience' },
   ],
-  imageAlt: 'Photograph of Dr. Hassan Salman in clinical attire in his modern operatory suite.',
+  imageAlt: 'Dr. Hassan in his clinic',
 } as const;
 
 export const ctaContent = {

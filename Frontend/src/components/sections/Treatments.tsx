@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, type PointerEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { useGSAP } from '@gsap/react';
 import { ArrowRight } from 'lucide-react';
@@ -15,6 +15,14 @@ import generalImg from '@/assets/images/real/service_general_care.jpg';
 
 /** Photos used until the client uploads his own, in the order of the built-in services. */
 const builtInPhotos = [cosmeticImg, implantsImg, orthodonticsImg, generalImg];
+
+/** Moves the photo a little towards the pointer. */
+const followPointer = (event: PointerEvent<HTMLElement>) => {
+  if (event.pointerType !== 'mouse') return;
+  const { left, top, width, height } = event.currentTarget.getBoundingClientRect();
+  event.currentTarget.style.setProperty('--x', `${((event.clientX - left) / width - 0.5) * 16}px`);
+  event.currentTarget.style.setProperty('--y', `${((event.clientY - top) / height - 0.5) * 16}px`);
+};
 
 /** Homepage services: one large treatment and up to three smaller ones, all edited by the client. */
 export function Treatments() {
@@ -72,6 +80,7 @@ export function Treatments() {
                 key={service._key ?? index}
                 to={groupHref(treatmentGroups, service.opens)}
                 data-reveal-card
+                onPointerMove={followPointer}
                 // Without this, a click beside the text would leave the page being edited
                 {...editHome(itemPath('services', service))}
                 className={`group relative flex overflow-hidden rounded-2xl ${
@@ -99,7 +108,7 @@ export function Treatments() {
                       alt={service.photo?.asset ? (service.photo.alt ?? '') : ''}
                       loading="lazy"
                       decoding="async"
-                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-[1.04]"
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out motion-safe:group-hover:translate-x-[var(--x,0)] motion-safe:group-hover:translate-y-[var(--y,0)] motion-safe:group-hover:scale-[1.06]"
                     />
                     {isLarge && (
                       <div

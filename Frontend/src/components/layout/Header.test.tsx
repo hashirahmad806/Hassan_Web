@@ -14,9 +14,9 @@ describe('Header & Mega-Menu Navigation', () => {
 
   it('renders brand hallmark and doctor title', () => {
     renderHeader();
-    expect(screen.getByLabelText(/Dr\. Hassan Aesthetic Dental Surgery/i)).toBeInTheDocument();
+    expect(screen.getByLabelText('Dr. Hassan, General Dentist')).toBeInTheDocument();
     expect(screen.getAllByText('Dr. Hassan').length).toBeGreaterThan(0);
-    expect(screen.getByText('Aesthetic Dental Surgery')).toBeInTheDocument();
+    expect(screen.getByText('General Dentist')).toBeInTheDocument();
   });
 
   it('renders all 6 top-level navigation items', () => {

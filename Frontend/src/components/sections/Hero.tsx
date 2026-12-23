@@ -70,7 +70,10 @@ export function Hero() {
         transition={{ duration: 1.1, ease: EASE, delay: d }}
         {...editHome('heroPhoto')}
       >
-        <img
+        <motion.img
+          initial={{ scale: 1.08 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 2.4, ease: EASE, delay: d }}
           src={photo ? urlForImage(photo).width(1100).height(1200).fit('crop').url() : profileImg}
           alt={photo ? (photo.alt ?? '') : doctorProfile.imageAlt}
           className={styles.photoImg}

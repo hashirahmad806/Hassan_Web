@@ -28,4 +28,5 @@ export type { BadgeProps } from './Badge';
 export { SectionHeading } from './SectionHeading';
 export type { SectionHeadingProps } from './SectionHeading';
 export { EditHint } from './EditHint';
+export { Reveal } from './Reveal';
 export { MaskedWords } from './MaskedWords';

@@ -56,6 +56,14 @@ const websitePages = [
   ...pages.map(({ title, path }) => ({ title, path })),
 ]
 
+/** Pages where the client can add ready-made sections. */
+const pagesWithSections = [
+  { title: 'Homepage', path: '/', document: 'homePage' },
+  ...pages
+    .filter(({ schema }) => schema.fields.some((field) => field.name === 'addedSections'))
+    .map(({ title, path, name }) => ({ title, path, document: name })),
+]
+
 /** Things the client adds one by one. */
 const additions: {
   type: string
@@ -272,6 +280,36 @@ function Home() {
           <Heading as="h2" size={1}>
             Add something new
           </Heading>
+          <Card border padding={4} radius={3}>
+            <Stack space={4}>
+              <Flex align="center" gap={3}>
+                <Text size={3}>
+                  <AddIcon />
+                </Text>
+                <Heading as="h3" size={1}>
+                  A new section on a page
+                </Heading>
+              </Flex>
+              <Text size={1} muted>
+                Text with a photo, a row of photos, questions and answers, cards, a video or an announcement. Choose
+                the page:
+              </Text>
+              <Flex gap={2} wrap="wrap">
+                {pagesWithSections.map(({ title, path, document }) => (
+                  <Button
+                    key={path}
+                    tone="primary"
+                    mode="ghost"
+                    text={title}
+                    aria-label={`Add a section to: ${title}`}
+                    onClick={() =>
+                      router.navigateUrl({ path: editPath(path, { document, name: 'addedSections' }) })
+                    }
+                  />
+                ))}
+              </Flex>
+            </Stack>
+          </Card>
           <Grid columns={[1, 1, 2]} gap={4}>
             {additions.map(({ type, title, description, action, page, listPath, icon: Icon }) => {
               const count = data?.published.filter((doc) => doc._type === type).length

@@ -15,7 +15,19 @@ const wasPaused = () => {
  * A silent video behind the top of a page. It also plays when the computer has animations turned
  * off, as the owner asked, so the pause button must stay. The choice is kept for the next pages.
  */
-export function HeroVideo({ src, poster }: { src: string; poster: string }) {
+export function HeroVideo({
+  src,
+  poster,
+  buttonClass = 'right-6 top-24',
+  maxSeconds,
+}: {
+  src: string;
+  poster?: string;
+  /** Where the pause button goes. */
+  buttonClass?: string;
+  /** Starts again after this time, so a long video is not downloaded in full. */
+  maxSeconds?: number;
+}) {
   const ref = useRef<HTMLVideoElement>(null);
   const [isPaused, setIsPaused] = useState(wasPaused);
 
@@ -47,13 +59,16 @@ export function HeroVideo({ src, poster }: { src: string; poster: string }) {
         playsInline
         aria-hidden="true"
         tabIndex={-1}
+        onTimeUpdate={({ currentTarget }) => {
+          if (maxSeconds && currentTarget.currentTime > maxSeconds) currentTarget.currentTime = 0;
+        }}
         className="absolute inset-0 h-full w-full object-cover"
       />
       <button
         type="button"
         onClick={toggle}
         aria-label={isPaused ? 'Play background video' : 'Pause background video'}
-        className="absolute right-6 top-24 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-cream/40 bg-night/60 text-cream transition-colors hover:border-gold-accent hover:text-gold-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-accent"
+        className={`absolute z-20 flex h-11 w-11 items-center justify-center rounded-full border border-cream/40 bg-night/60 text-cream transition-colors hover:border-gold-accent hover:text-gold-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-accent ${buttonClass}`}
       >
         <Icon size={16} aria-hidden="true" />
       </button>

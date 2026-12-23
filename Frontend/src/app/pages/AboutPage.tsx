@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { Skeleton } from 'boneyard-js/react';
 import { ArrowRight, ArrowUpRight, BookOpen, GraduationCap } from 'lucide-react';
 import { Header, Footer, MobileStickyActions, PageWrapper } from '@/components/layout';
-import { LocationSection } from '@/components/sections';
+import { AddedSections, LocationSection } from '@/components/sections';
 import { PageHero } from '@/components/sections/PageHero';
 import { buttonVariants, EditHint, SectionHeading } from '@/components/ui';
 import { editPage, itemPath } from '@/content/editFields';
@@ -76,6 +76,7 @@ export default function AboutPage() {
               </div>
             </PageHero>
           </div>
+          <AddedSections page="aboutPage" place="top" />
 
           <section className="bg-surface py-16 md:py-24">
             <div className="container-main grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
@@ -256,6 +257,8 @@ export default function AboutPage() {
             )}
           </div>
 
+          <AddedSections page="aboutPage" place="middle" />
+
           <section id="research" className="bg-sand py-16 md:py-24">
             <div className="container-main grid gap-10 lg:grid-cols-3 lg:gap-16">
               <div>
@@ -307,6 +310,7 @@ export default function AboutPage() {
 
           {/* Address, opening hours and phone */}
           <LocationSection id="clinic" />
+          <AddedSections page="aboutPage" place="bottom" />
         </main>
         <Footer />
         <MobileStickyActions />

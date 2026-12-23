@@ -11,14 +11,14 @@ export const previewImage = `${siteUrl}/link-preview.jpg`;
 export const pageMeta: PageMeta[] = [
   {
     path: '/',
-    title: 'Dr. Hassan | Aesthetic Dental Surgery in Peshawar',
+    title: 'Dr. Hassan | General Dentist in Peshawar',
     description:
       'Dentist in Peshawar. Find the right treatment for your teeth, meet Dr. Hassan and book a consultation on WhatsApp.',
   },
   {
     path: '/about',
     title: 'About Dr. Hassan | Dentist in Peshawar',
-    description: 'Meet Dr. Hassan Salman, his approach to dental care and his clinic in GS Tower, Peshawar.',
+    description: 'Meet Dr. Hassan, his approach to dental care and his clinic in GS Tower, Peshawar.',
   },
   {
     path: '/services',

@@ -57,6 +57,7 @@
 
 .headlineLine {
   display: block;
+  text-wrap: balance;
 }
 
 .headlineAccent {

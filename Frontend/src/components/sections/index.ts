@@ -3,6 +3,7 @@ export { Treatments } from './Treatments';
 export { About } from './About';
 export { ConcernChooser } from './ConcernChooser';
 export { ClinicVideo } from './ClinicVideo';
+export { AddedSections } from './AddedSections';
 export { Journey } from './Journey';
 export { ContactForm } from './ContactForm';
 export { GalleryGrid } from './GalleryGrid';

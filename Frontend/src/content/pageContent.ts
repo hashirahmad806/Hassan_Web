@@ -1,3 +1,4 @@
+import type { AddedSection } from './addedSections';
 import type { SanityImage } from '@/lib/sanity/types';
 import type { StatItem, TextItem } from './SiteContentProvider';
 
@@ -53,10 +54,11 @@ const aboutPage = {
     'Every treatment starts with a close look at your teeth. Dr. Hassan removes as little healthy tooth as possible, and aims for a result that looks like your own teeth.',
   philosophyParagraph2:
     'You hear the steps and the cost before you decide, and you can ask questions at any point.',
+  addedSections: [] as AddedSection[],
 };
 
 const servicesPage = {
-  heroLabel: 'Dental treatments · Dr. Hassan Salman',
+  heroLabel: 'Dental treatments · Dr. Hassan',
   heroHeading: 'The Craft',
   heroHeadingAccent: 'of Dentistry',
   heroText:
@@ -202,6 +204,7 @@ const servicesPage = {
       ],
     },
   ] as TreatmentGroup[],
+  addedSections: [] as AddedSection[],
 };
 
 const researchPage = {
@@ -251,7 +254,7 @@ const galleryPage = {
   bannerHeading: 'Thinking about',
   bannerHeadingAccent: 'your own smile?',
   bannerText:
-    'Book a consultation with Dr. Hassan Salman. He will look at your teeth, explain your options and answer your questions.',
+    'Book a consultation with Dr. Hassan. He will look at your teeth, explain your options and answer your questions.',
   bannerPoints: [
     {
       title: 'Time with Dr. Hassan',
@@ -264,6 +267,7 @@ const galleryPage = {
         'We remove as little healthy tooth as possible.',
     },
   ] as TextItem[],
+  addedSections: [] as AddedSection[],
 };
 
 const journalPage = {
@@ -278,7 +282,7 @@ const contactPage = {
   heroHeading: 'Book your visit',
   heroHeadingAccent: 'with Dr. Hassan',
   heroText:
-    'Fill in a short form and send it on WhatsApp, or call the clinic. You will see Dr. Hassan Salman at GS Tower in Peshawar.',
+    'Fill in a short form and send it on WhatsApp, or call the clinic. You will see Dr. Hassan at GS Tower in Peshawar.',
   heroButton: 'Book Consultation',
   heroStats: [
     { value: '100%', label: 'Private', sub: 'Your visit and your details stay confidential' },
@@ -307,6 +311,7 @@ const contactPage = {
   locationText:
     'We are on the second floor of GS Tower in Peshawar. Please call or message to book a time before you visit.',
   assurances: [] as string[],
+  addedSections: [] as AddedSection[],
 };
 
 /** Each name is also the type and the id of the page's document in Sanity. */

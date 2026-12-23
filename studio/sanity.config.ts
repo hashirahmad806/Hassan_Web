@@ -1,5 +1,5 @@
 import { visionTool } from '@sanity/vision'
-import { defineConfig } from 'sanity'
+import { defineConfig, defineLocaleResourceBundle } from 'sanity'
 import { structureTool } from 'sanity/structure'
 import { homeTool } from './components/HomeTool'
 import { StudioIcon, StudioLogo } from './components/StudioLogo'
@@ -13,13 +13,24 @@ const dataset = process.env.SANITY_STUDIO_DATASET || 'production'
 
 export default defineConfig({
   name: 'dr-hassan-dental-clinic',
-  title: 'Dr. Hassan Dental Surgeon',
+  title: 'Dr. Hassan',
   subtitle: 'Website Content',
 
   projectId,
   dataset,
 
   icon: StudioIcon,
+
+  i18n: {
+    bundles: [
+      // Only lists with several kinds of item use this button, which here means the added sections
+      defineLocaleResourceBundle({
+        locale: 'en-US',
+        namespace: 'studio',
+        resources: { 'inputs.array.action.add-item-select-type': 'Add a section' },
+      }),
+    ],
+  },
 
   studio: {
     components: {
