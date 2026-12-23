@@ -59,8 +59,11 @@ describe('Gallery page content from Sanity', () => {
 
     fireEvent.click(await screen.findByRole('button', { name: 'Dental Implants' }));
 
-    expect(await screen.findByRole('heading', { name: 'Single implant' })).toBeInTheDocument();
-    await vi.waitFor(() => expect(screen.queryByRole('heading', { name: 'Upper veneers' })).not.toBeInTheDocument());
+    // The old list fades out before the filtered one appears
+    await vi.waitFor(() => {
+      expect(screen.queryByRole('heading', { name: 'Upper veneers' })).toBeNull();
+      expect(screen.getByRole('heading', { name: 'Single implant' })).toBeInTheDocument();
+    });
   });
 
   it('shows a review with its real rating and only marks verified patients as verified', async () => {
@@ -77,12 +80,14 @@ describe('Gallery page content from Sanity', () => {
     expect(within(review).queryByText(/verified/i)).not.toBeInTheDocument();
   });
 
-  it('keeps the built-in cases until one is added, and shows no reviews until there is a real one', async () => {
+  it('shows no cases, sample photos or reviews until there is a real one', async () => {
     mockSanity({});
-    renderGrid();
-    expect(await screen.findByRole('heading', { name: 'Complete Smile Design' })).toBeInTheDocument();
-    expect(screen.queryByText(/Reference Case|Verified/)).not.toBeInTheDocument();
+    const { container } = renderGrid();
+    await vi.waitFor(() => expect(sanityClient.fetch).toHaveBeenCalled());
+    expect(container.querySelector('#cases')).toBeNull();
+    expect(screen.queryByRole('navigation', { name: 'More from the gallery' })).toBeNull();
     expect(screen.queryByRole('heading', { name: /What patients say/ })).toBeNull();
+    expect(screen.getByRole('heading', { name: /Inside the clinic/ })).toBeInTheDocument();
   });
 
   it('leaves out a case or review that is still being filled in', async () => {

@@ -17,7 +17,7 @@ interface QuickDestination {
 const destinations: QuickDestination[] = [
   {
     title: 'Smile Gallery',
-    description: 'See treatment cases and short videos from the clinic.',
+    description: 'Watch short videos from the clinic.',
     href: '/gallery',
     icon: Sparkles,
   },

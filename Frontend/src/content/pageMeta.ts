@@ -29,7 +29,7 @@ export const pageMeta: PageMeta[] = [
   {
     path: '/gallery',
     title: 'Smile Gallery and Clinic Videos | Dr. Hassan',
-    description: 'Dental treatment cases and short videos from the clinic of Dr. Hassan in Peshawar.',
+    description: 'Short videos of dental care and advice from the clinic of Dr. Hassan in Peshawar.',
   },
   {
     path: '/research',

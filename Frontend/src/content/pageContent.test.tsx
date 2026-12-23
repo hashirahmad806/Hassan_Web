@@ -108,7 +108,7 @@ describe('page content from the dashboard', () => {
   });
 
   it.each([
-    ['Gallery', GalleryPage, 'galleryPage', 'casesHeading'],
+    ['Gallery', GalleryPage, 'galleryPage', 'heroText'],
     ['Journal', JournalPage, 'journalPage', 'text'],
     ['Contact', ContactPage, 'contactPage', 'visitHeading'],
     ['Services', ServicesPage, 'servicesPage', 'heroText'],

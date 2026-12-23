@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { MessageCircle, Phone, Star } from 'lucide-react';
-import { caseStudies, galleryCategories } from '@/content';
 import { buttonVariants, EditHint, SectionHeading } from '@/components/ui';
 import { editPage, itemPath } from '@/content/editFields';
 import { useContact, usePage } from '@/content/SiteContentProvider';
@@ -16,21 +15,7 @@ import { formatPhoneLink, formatWhatsAppLink } from '@/utils';
 import { ClinicalExperiences } from './ClinicalExperiences';
 import { PhotoStrip } from './PhotoStrip';
 
-import protoCase1 from '@/assets/images/real/proto_case1.jpg';
-import protoCase2 from '@/assets/images/real/proto_case2.jpg';
-import protoCase3 from '@/assets/images/real/proto_case3.jpg';
-import protoCase4 from '@/assets/images/real/proto_case4.jpg';
-
 const edit = editPage('galleryPage');
-const builtInPhotos = [protoCase1, protoCase2, protoCase3, protoCase4];
-
-const caseImageMap: Record<string, string> = {
-  'case-021': protoCase1,
-  'case-042': protoCase2,
-  'case-089': protoCase3,
-  'case-112': protoCase4,
-  'case-135': protoCase2,
-};
 
 /** Treatment names. Keys match the options in the Sanity Studio. */
 const treatmentLabels: Record<string, string> = {
@@ -60,19 +45,6 @@ interface ReviewView {
   badge?: string;
   procedure?: string;
 }
-
-const builtInCases: CaseView[] = caseStudies.map((item) => ({
-  id: item.id,
-  reference: item.caseNumber,
-  title: item.title,
-  category: item.category,
-  photos: [{ src: caseImageMap[item.id] || protoCase1, alt: item.afterAlt }],
-  details: [
-    { heading: 'The problem', text: item.challenge },
-    { heading: 'The treatment', text: item.solution },
-    { heading: 'The result', text: item.result },
-  ],
-}));
 
 /** While someone is still filling in a form in the dashboard, the preview receives unfinished items. */
 const isCompleteCase = (item: GalleryCase) =>
@@ -123,13 +95,10 @@ export function GalleryGrid() {
     testimonialsQuery,
   ).filter(isCompleteReview);
 
-  // The built-in cases stay until the doctor adds the first one. Reviews are only ever real ones.
-  const hasSanityCases = sanityCases.length > 0;
-  const cases = hasSanityCases ? sanityCases.map(toCaseView) : builtInCases;
+  // Cases and reviews are only ever real ones, so both parts stay hidden until the first is added
+  const cases = sanityCases.map(toCaseView);
   const reviews = sanityReviews.map(toReviewView);
-  const categories = hasSanityCases
-    ? ['All Cases', ...new Set(cases.map((item) => item.category))]
-    : galleryCategories;
+  const categories = ['All Cases', ...new Set(cases.map((item) => item.category))];
 
   const selectedCategory = categories.includes(activeCategory) ? activeCategory : 'All Cases';
   const filtered =
@@ -140,143 +109,152 @@ export function GalleryGrid() {
   return (
     <>
       <PhotoStrip
-        label="Kinds of cases"
+        label="More from the gallery"
         photos={content.heroPhotos}
-        builtIn={builtInPhotos}
-        target={() => '#cases'}
+        builtIn={[]}
+        target={() => (cases.length > 0 ? '#cases' : '#clinical-experiences')}
         edit={(item) => edit(itemPath('heroPhotos', item, 'photo'))}
       />
 
-      <section id="cases" className="bg-surface py-16 md:py-24">
-        <div className="container-main">
-          <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
-            <SectionHeading
-              label={content.casesLabel}
-              heading={content.casesHeading}
-              description={content.casesText}
-              labelEdit={edit('casesLabel')}
-              headingEdit={edit('casesHeading')}
-              descriptionEdit={edit('casesText')}
-            />
-            <div className="self-end border-t-2 border-gold-accent pt-5">
-              <h3
-                className="font-headline-md text-2xl text-charcoal-text"
-                {...edit('approachHeading')}
-              >
-                {content.approachHeading}
-              </h3>
-              <p
-                className="mt-3 font-body-md text-base leading-relaxed text-on-surface-variant"
-                {...edit('approachText')}
-              >
-                {content.approachText}
-              </p>
-            </div>
-          </div>
-
-          <div
-            role="group"
-            aria-label="Choose a kind of treatment"
-            className="mt-12 flex flex-wrap gap-2"
-          >
-            {categories.map((category) => (
-              <button
-                key={category}
-                type="button"
-                aria-pressed={selectedCategory === category}
-                onClick={() => setActiveCategory(category)}
-                className={`min-h-11 rounded border px-4 font-body-md text-base transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-deep ${
-                  selectedCategory === category
-                    ? 'border-gold-deep bg-gold-deep text-white'
-                    : 'border-outline-variant text-on-surface hover:border-gold-deep'
-                }`}
-              >
-                {category}
-              </button>
-            ))}
-          </div>
-
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={selectedCategory}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.25 }}
-              className="mt-12 space-y-16 md:space-y-24"
-            >
-              {filtered.map((item, index) => (
-                <article
-                  key={item.id}
-                  {...(hasSanityCases && editable(item.id, 'galleryCase', 'caseTitle'))}
-                  className="grid items-center gap-8 lg:grid-cols-12 lg:gap-14"
+      {cases.length > 0 ? (
+        <section id="cases" className="bg-surface py-16 md:py-24">
+          <div className="container-main">
+            <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
+              <SectionHeading
+                label={content.casesLabel}
+                heading={content.casesHeading}
+                description={content.casesText}
+                labelEdit={edit('casesLabel')}
+                headingEdit={edit('casesHeading')}
+                descriptionEdit={edit('casesText')}
+              />
+              <div className="self-end border-t-2 border-gold-accent pt-5">
+                <h3
+                  className="font-headline-md text-2xl text-charcoal-text"
+                  {...edit('approachHeading')}
                 >
-                  <div
-                    className={`grid gap-2 lg:col-span-7 ${index % 2 ? 'lg:order-2' : ''} ${
-                      item.photos.length > 1 ? 'grid-cols-2' : ''
+                  {content.approachHeading}
+                </h3>
+                <p
+                  className="mt-3 font-body-md text-base leading-relaxed text-on-surface-variant"
+                  {...edit('approachText')}
+                >
+                  {content.approachText}
+                </p>
+              </div>
+            </div>
+
+            {categories.length > 2 && (
+              <div
+                role="group"
+                aria-label="Choose a kind of treatment"
+                className="mt-12 flex flex-wrap gap-2"
+              >
+                {categories.map((category) => (
+                  <button
+                    key={category}
+                    type="button"
+                    aria-pressed={selectedCategory === category}
+                    onClick={() => setActiveCategory(category)}
+                    className={`min-h-11 rounded border px-4 font-body-md text-base transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-deep ${
+                      selectedCategory === category
+                        ? 'border-gold-deep bg-gold-deep text-white'
+                        : 'border-outline-variant text-on-surface hover:border-gold-deep'
                     }`}
                   >
-                    {item.photos.map((photo) => (
-                      <figure key={photo.src}>
-                        <img
-                          src={photo.src}
-                          alt={photo.alt}
-                          loading="lazy"
-                          className={`w-full rounded object-cover ${
-                            item.photos.length > 1 ? 'aspect-[4/5]' : 'aspect-[16/10]'
-                          }`}
-                        />
-                        {photo.label && (
-                          <figcaption className="mt-2 font-body-md text-base text-on-surface-variant">
-                            {photo.label}
-                          </figcaption>
-                        )}
-                      </figure>
-                    ))}
-                  </div>
+                    {category}
+                  </button>
+                ))}
+              </div>
+            )}
 
-                  <div className="lg:col-span-5">
-                    <p className="font-body-md text-base text-gold-deep">{item.category}</p>
-                    <h3 className="mt-2 font-headline-lg text-[28px] leading-tight text-charcoal-text md:text-[34px]">
-                      {item.title}
-                    </h3>
-                    <dl className="mt-6 space-y-4 font-body-md text-base leading-relaxed">
-                      {item.details.map((detail) => (
-                        <div key={detail.heading}>
-                          <dt className="font-semibold text-charcoal-text">{detail.heading}</dt>
-                          <dd className="mt-1 text-on-surface-variant">{detail.text}</dd>
-                        </div>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={selectedCategory}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.25 }}
+                className="mt-12 space-y-16 md:space-y-24"
+              >
+                {filtered.map((item, index) => (
+                  <article
+                    key={item.id}
+                    {...editable(item.id, 'galleryCase', 'caseTitle')}
+                    className="grid items-center gap-8 lg:grid-cols-12 lg:gap-14"
+                  >
+                    <div
+                      className={`grid gap-2 lg:col-span-7 ${index % 2 ? 'lg:order-2' : ''} ${
+                        item.photos.length > 1 ? 'grid-cols-2' : ''
+                      }`}
+                    >
+                      {item.photos.map((photo) => (
+                        <figure key={photo.src}>
+                          <img
+                            src={photo.src}
+                            alt={photo.alt}
+                            loading="lazy"
+                            className={`w-full rounded object-cover ${
+                              item.photos.length > 1 ? 'aspect-[4/5]' : 'aspect-[16/10]'
+                            }`}
+                          />
+                          {photo.label && (
+                            <figcaption className="mt-2 font-body-md text-base text-on-surface-variant">
+                              {photo.label}
+                            </figcaption>
+                          )}
+                        </figure>
                       ))}
-                    </dl>
-                    <div className="mt-7 flex flex-col gap-3 md:flex-row md:flex-wrap">
-                      <Link
-                        to={`/contact?case=${encodeURIComponent(item.reference)}&title=${encodeURIComponent(item.title)}&category=${encodeURIComponent(item.category)}`}
-                        aria-label={`Book Consultation about ${item.title}`}
-                        className={buttonVariants()}
-                      >
-                        Book Consultation
-                      </Link>
-                      <a
-                        href={formatWhatsAppLink(
-                          siteConfig.whatsapp,
-                          `Hello Dr. Hassan, I saw "${item.title}" (${item.category}) in your gallery and would like to ask about a similar treatment.`,
-                        )}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`Ask on WhatsApp about ${item.title}`}
-                        className={buttonVariants({ variant: 'secondary' })}
-                      >
-                        <MessageCircle size={18} aria-hidden="true" />
-                        Ask on WhatsApp
-                      </a>
                     </div>
-                  </div>
-                </article>
-              ))}
-            </motion.div>
-          </AnimatePresence>
-        </div>
-      </section>
+
+                    <div className="lg:col-span-5">
+                      <p className="font-body-md text-base text-gold-deep">{item.category}</p>
+                      <h3 className="mt-2 font-headline-lg text-[28px] leading-tight text-charcoal-text md:text-[34px]">
+                        {item.title}
+                      </h3>
+                      <dl className="mt-6 space-y-4 font-body-md text-base leading-relaxed">
+                        {item.details.map((detail) => (
+                          <div key={detail.heading}>
+                            <dt className="font-semibold text-charcoal-text">{detail.heading}</dt>
+                            <dd className="mt-1 text-on-surface-variant">{detail.text}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                      <div className="mt-7 flex flex-col gap-3 md:flex-row md:flex-wrap">
+                        <Link
+                          to={`/contact?case=${encodeURIComponent(item.reference)}&title=${encodeURIComponent(item.title)}&category=${encodeURIComponent(item.category)}`}
+                          aria-label={`Book Consultation about ${item.title}`}
+                          className={buttonVariants()}
+                        >
+                          Book Consultation
+                        </Link>
+                        <a
+                          href={formatWhatsAppLink(
+                            siteConfig.whatsapp,
+                            `Hello Dr. Hassan, I saw "${item.title}" (${item.category}) in your gallery and would like to ask about a similar treatment.`,
+                          )}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Ask on WhatsApp about ${item.title}`}
+                          className={buttonVariants({ variant: 'secondary' })}
+                        >
+                          <MessageCircle size={18} aria-hidden="true" />
+                          Ask on WhatsApp
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </section>
+      ) : (
+        <EditHint>
+          Before and after cases appear here. To add one, go to Home and press “Add a case”. Visitors do not
+          see this box.
+        </EditHint>
+      )}
 
       <ClinicalExperiences />
 

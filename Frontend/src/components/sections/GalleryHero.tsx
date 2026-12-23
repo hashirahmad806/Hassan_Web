@@ -24,8 +24,8 @@ export function GalleryHero() {
         <Link to="/contact" className={buttonVariants({ variant: 'gold' })}>
           Book Consultation
         </Link>
-        <a href="#cases" className={buttonVariants({ variant: 'outlineDark' })}>
-          See the cases
+        <a href="#clinical-experiences" className={buttonVariants({ variant: 'outlineDark' })}>
+          Watch the videos
         </a>
       </div>
       <HeroStats stats={content.heroStats} edit={(path) => edit(path as 'heroStats')} />

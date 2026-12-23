@@ -6,7 +6,7 @@ import {
   fetchSanityTestimonials,
   fetchSanitySiteSettings,
 } from './services';
-import { treatments, caseStudies, siteConfig } from '@/content';
+import { treatments, siteConfig } from '@/content';
 
 describe('fetchSanityServices (Seam 1: Sanity Services Data Access)', () => {
   it('returns formatted services when Sanity client successfully returns data', async () => {
@@ -72,7 +72,7 @@ describe('fetchSanityGalleryCases (Seam 1: Sanity Gallery Data Access)', () => {
     expect(result.isFallback).toBe(false);
   });
 
-  it('falls back gracefully to static caseStudies when Sanity client fails', async () => {
+  it('shows no cases when Sanity client fails', async () => {
     const mockClient = {
       fetch: vi.fn().mockRejectedValue(new Error('Sanity API rate limit or offline')),
     };
@@ -80,7 +80,7 @@ describe('fetchSanityGalleryCases (Seam 1: Sanity Gallery Data Access)', () => {
     const result = await fetchSanityGalleryCases(mockClient as unknown as SanityClient);
 
     expect(result.success).toBe(true);
-    expect(result.data).toEqual(caseStudies);
+    expect(result.data).toEqual([]);
     expect(result.isFallback).toBe(true);
   });
 });

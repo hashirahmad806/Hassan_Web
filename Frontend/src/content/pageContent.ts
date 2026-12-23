@@ -222,10 +222,8 @@ const galleryPage = {
   heroHeading: 'Where Art',
   heroHeadingAccent: 'Meets Dentistry',
   heroText:
-    'See treatment cases and short videos from the clinic, with the problem, the treatment and the result explained in plain words.',
-  heroStats: [
-    { value: '4', label: 'Treatment areas' },
-  ] as StatItem[],
+    'Step inside the clinic with Dr. Hassan and see how he works, in short videos of care and advice.',
+  heroStats: [] as StatItem[],
   heroPhotos: [
     { title: 'Veneers' },
     { title: 'Orthodontics' },

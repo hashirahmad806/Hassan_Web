@@ -8,7 +8,7 @@ import {
   postBySlugQuery,
   reelsQuery,
 } from './queries';
-import { treatments, caseStudies, siteConfig } from '@/content';
+import { treatments, siteConfig } from '@/content';
 import type {
   Service,
   GalleryCase,
@@ -60,11 +60,11 @@ export async function fetchSanityServices(
 }
 
 /**
- * Fetches clinical smile transformation cases from Sanity CMS with fallback to static cases.
+ * Fetches clinical smile transformation cases from Sanity CMS Empty when there are none.
  */
 export async function fetchSanityGalleryCases(
   client = sanityClient,
-): Promise<FetchResult<SanityGalleryCase[] | typeof caseStudies>> {
+): Promise<FetchResult<SanityGalleryCase[]>> {
   try {
     const data = await client.fetch<SanityGalleryCase[]>(galleryCasesQuery);
     if (Array.isArray(data) && data.length > 0) {
@@ -76,13 +76,13 @@ export async function fetchSanityGalleryCases(
     }
     return {
       success: true,
-      data: caseStudies,
+      data: [],
       isFallback: true,
     };
   } catch {
     return {
       success: true,
-      data: caseStudies,
+      data: [],
       isFallback: true,
     };
   }

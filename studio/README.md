@@ -21,8 +21,8 @@ opens its box beside it. Changes show in the preview at once and reach visitors 
 | Patient Reviews | `/gallery` | Hidden until the first review is published. |
 | Research | `/research` | Publications, posts/talks/news, and degrees and awards. **Fill in details** reads a paper's DOI from Crossref. |
 
-The website's built-in videos and cases each stay until the first item of that kind is published, then
-they are replaced. Published changes can take up to two minutes to appear.
+The website's built-in videos stay until the first one is published, then they are replaced. Cases and
+reviews have no built-in examples: each section stays hidden until the first real one is published. Published changes can take up to two minutes to appear.
 
 ### How click-to-edit works
 
