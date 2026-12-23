@@ -11,8 +11,9 @@ import { formatPhoneLink, formatWhatsAppLink } from '@/utils';
 export function MobileStickyActions() {
   const siteConfig = useContact();
   const isScrolled = useUIStore((state) => state.navScrolled);
-  // At the top of the homepage it would cover the opening hours
-  const isHidden = useLocation().pathname === '/' && !isScrolled;
+  const { pathname } = useLocation();
+  // At the top of the homepage it would cover the opening hours. Contact already offers WhatsApp.
+  const isHidden = pathname === '/contact' || (pathname === '/' && !isScrolled);
 
   return (
     <aside aria-label="Quick contact">
@@ -42,7 +43,7 @@ export function MobileStickyActions() {
         {...editContact('whatsapp')}
         target="_blank"
         rel="noopener noreferrer"
-        className={`${isHidden ? 'lg:invisible lg:opacity-0' : ''} group fixed bottom-6 right-6 z-50 hidden md:inline-flex items-center gap-2.5 rounded-full bg-emerald-700 px-5 py-3.5 text-white shadow-[0_8px_24px_rgba(5,150,105,0.35)] transition-all duration-300 hover:bg-emerald-800 hover:shadow-[0_12px_32px_rgba(5,150,105,0.45)] hover:-translate-y-1`}
+        className={`${isHidden ? 'md:invisible md:opacity-0' : ''} group fixed bottom-6 right-6 z-50 hidden md:inline-flex items-center gap-2.5 rounded-full bg-emerald-700 px-5 py-3.5 text-white shadow-[0_8px_24px_rgba(5,150,105,0.35)] transition-all duration-300 hover:bg-emerald-800 hover:shadow-[0_12px_32px_rgba(5,150,105,0.45)] hover:-translate-y-1`}
         aria-label="Chat with Dr. Hassan on WhatsApp"
       >
         <span className="relative flex h-2.5 w-2.5">

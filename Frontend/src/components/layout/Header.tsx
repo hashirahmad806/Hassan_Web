@@ -100,6 +100,10 @@ export function Header() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
+  // The Contact page has the booking form itself, and the top of the homepage its own button
+  const isContact = location.pathname === '/contact';
+  const isBookingHidden = location.pathname === '/' && !navScrolled && !mobileMenuOpen;
+
   const isServicesOpen = activeDropdown === 'services';
 
   // Over the homepage photo the bar has no background until the visitor scrolls or opens a menu
@@ -222,9 +226,15 @@ export function Header() {
 
         {/* ── Action Buttons (Right) ──────────────────────── */}
         <div className={styles.actions}>
-          <Link to="/contact" className={styles.ctaBtn} onClick={closeAllMenus}>
-            Book Consultation
-          </Link>
+          {!isContact && (
+            <Link
+              to="/contact"
+              className={`${styles.ctaBtn} ${isBookingHidden ? styles.ctaHidden : ''}`}
+              onClick={closeAllMenus}
+            >
+              Book Consultation
+            </Link>
+          )}
 
           <button
             type="button"
@@ -436,10 +446,12 @@ export function Header() {
                 </a>
               </div>
 
-              <Link to="/contact" className={styles.mobileCtaBtn} onClick={closeAllMenus}>
-                <span>Book Consultation</span>
-                <ArrowRight size={14} aria-hidden="true" />
-              </Link>
+              {!isContact && (
+                <Link to="/contact" className={styles.mobileCtaBtn} onClick={closeAllMenus}>
+                  <span>Book Consultation</span>
+                  <ArrowRight size={14} aria-hidden="true" />
+                </Link>
+              )}
             </div>
           </motion.nav>
         )}

@@ -189,7 +189,7 @@ export default function JournalPage() {
           </div>
         </section>
       </main>
-      <Footer hidePreFooter />
+      <Footer />
       <MobileStickyActions />
     </PageWrapper>
   );

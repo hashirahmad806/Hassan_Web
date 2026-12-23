@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import { buttonVariants } from '@/components/ui';
 import { editPage } from '@/content/editFields';
 import { usePage } from '@/content/SiteContentProvider';
@@ -21,10 +20,7 @@ export function GalleryHero() {
       media={{ video, photo }}
     >
       <div className="mt-8 flex flex-col gap-3 md:flex-row md:flex-wrap">
-        <Link to="/contact" className={buttonVariants({ variant: 'gold' })}>
-          Book Consultation
-        </Link>
-        <a href="#clinical-experiences" className={buttonVariants({ variant: 'outlineDark' })}>
+        <a href="#clinical-experiences" className={buttonVariants({ variant: 'gold' })}>
           Watch the videos
         </a>
       </div>

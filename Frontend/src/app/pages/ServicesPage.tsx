@@ -90,9 +90,19 @@ export default function ServicesPage() {
                           </ul>
                         </div>
                       )}
-                      <Link to="/contact" className={buttonVariants({ className: 'mt-8' })}>
-                        Book Consultation
-                      </Link>
+                      {group.title && (
+                        <Link
+                          to={`/contact?category=${encodeURIComponent(group.title)}`}
+                          className={buttonVariants({
+                            variant: 'link',
+                            size: 'text',
+                            className: 'mt-6',
+                          })}
+                        >
+                          Ask about {group.title}
+                          <ArrowRight size={18} aria-hidden="true" />
+                        </Link>
+                      )}
                     </div>
 
                     <div className="lg:col-span-2">
@@ -143,18 +153,6 @@ export default function ServicesPage() {
                                     {treatment.benefit}
                                   </p>
                                 )}
-                                <Link
-                                  to={`/contact?category=${encodeURIComponent(treatment.title)}`}
-                                  aria-label={`Ask about ${treatment.title}`}
-                                  className={buttonVariants({
-                                    variant: 'link',
-                                    size: 'text',
-                                    className: 'mt-2',
-                                  })}
-                                >
-                                  Ask about this treatment
-                                  <ArrowRight size={18} aria-hidden="true" />
-                                </Link>
                               </div>
                             </li>
                           );

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
-import { MessageCircle, Phone, Star } from 'lucide-react';
+import { MessageCircle, Star } from 'lucide-react';
 import { buttonVariants, EditHint, SectionHeading } from '@/components/ui';
 import { editPage, itemPath } from '@/content/editFields';
 import { useContact, useHomeContent, usePage } from '@/content/SiteContentProvider';
@@ -11,7 +11,7 @@ import { galleryCasesQuery, testimonialsQuery } from '@/lib/sanity/queries';
 import { fetchSanityGalleryCases, fetchSanityTestimonials } from '@/lib/sanity/services';
 import type { GalleryCase, SanityTestimonial } from '@/lib/sanity/types';
 import { useGalleryStore } from '@/store';
-import { formatPhoneLink, formatWhatsAppLink } from '@/utils';
+import { formatWhatsAppLink } from '@/utils';
 import { ClinicalExperiences } from './ClinicalExperiences';
 import { PhotoStrip } from './PhotoStrip';
 import doctorPhoto from '@/assets/images/real/dr_hassan_founder_real.jpg';
@@ -223,13 +223,6 @@ export function GalleryGrid() {
                         ))}
                       </dl>
                       <div className="mt-7 flex flex-col gap-3 md:flex-row md:flex-wrap">
-                        <Link
-                          to={`/contact?case=${encodeURIComponent(item.reference)}&title=${encodeURIComponent(item.title)}&category=${encodeURIComponent(item.category)}`}
-                          aria-label={`Book Consultation about ${item.title}`}
-                          className={buttonVariants()}
-                        >
-                          Book Consultation
-                        </Link>
                         <a
                           href={formatWhatsAppLink(
                             siteConfig.whatsapp,
@@ -238,7 +231,7 @@ export function GalleryGrid() {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`Ask on WhatsApp about ${item.title}`}
-                          className={buttonVariants({ variant: 'secondary' })}
+                          className={buttonVariants()}
                         >
                           <MessageCircle size={18} aria-hidden="true" />
                           Ask on WhatsApp
@@ -328,27 +321,9 @@ export function GalleryGrid() {
               accentEdit={edit('bannerHeadingAccent')}
               descriptionEdit={edit('bannerText')}
             />
-            <div className="mt-8 flex flex-col gap-3 md:flex-row md:flex-wrap">
-              <Link to="/contact" className={buttonVariants()}>
-                Book Consultation
-              </Link>
-              <a
-                href={formatWhatsAppLink(siteConfig.whatsapp, siteConfig.whatsappMessage)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={buttonVariants({ variant: 'secondary' })}
-              >
-                <MessageCircle size={18} aria-hidden="true" />
-                Message on WhatsApp
-              </a>
-              <a
-                href={formatPhoneLink(siteConfig.phone)}
-                className={buttonVariants({ variant: 'link', className: 'md:px-2' })}
-              >
-                <Phone size={18} aria-hidden="true" />
-                Call {siteConfig.phone}
-              </a>
-            </div>
+            <Link to="/contact" className={buttonVariants({ className: 'mt-8' })}>
+              Plan your visit
+            </Link>
             <ul className="mt-14 grid gap-10 md:grid-cols-2">
               {content.bannerPoints.map((point, index) => (
                 <li key={point._key ?? index} className="border-t border-gold-deep/40 pt-5">

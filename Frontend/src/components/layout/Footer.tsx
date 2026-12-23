@@ -4,7 +4,7 @@ import { clinicHours } from '@/content/clinicHours';
 import { editContact, editHome, itemPath } from '@/content/editFields';
 import { useContact, useHomeContent, usePage } from '@/content/SiteContentProvider';
 import { groupHref, groupId } from '@/content/treatmentGroups';
-import { formatPhoneLink, formatWhatsAppLink } from '@/utils';
+import { formatPhoneLink } from '@/utils';
 import styles from './Footer.module.css';
 
 const clinicLinks = [
@@ -16,12 +16,12 @@ const clinicLinks = [
 ];
 
 export interface FooterProps {
-  /** For pages that already end with their own invitation to book. */
-  hidePreFooter?: boolean;
+  /** Ends the page with an invitation to book. Only for the homepage, so it is not repeated. */
+  hasInvitation?: boolean;
 }
 
-/** Bottom of every page: an invitation to book, how to reach the clinic, and where to go next. */
-export function Footer({ hidePreFooter = false }: FooterProps = {}) {
+/** Bottom of every page: how to reach the clinic, and where to go next. */
+export function Footer({ hasInvitation = false }: FooterProps = {}) {
   const contact = useContact();
   const home = useHomeContent();
   const { treatmentGroups } = usePage('servicesPage');
@@ -34,7 +34,7 @@ export function Footer({ hidePreFooter = false }: FooterProps = {}) {
   return (
     <footer className={styles.footer}>
       <div className="container-main">
-        {!hidePreFooter && (
+        {hasInvitation && (
           <div className={styles.invitation}>
             <h2 className={styles.invitationHeading}>
               <span {...editHome('bannerHeading')}>{home.bannerHeading}</span>
@@ -49,14 +49,6 @@ export function Footer({ hidePreFooter = false }: FooterProps = {}) {
               <Link to="/contact" className={styles.buttonGold} {...editHome('bannerButton')}>
                 {home.bannerButton}
               </Link>
-              <a
-                href={formatWhatsAppLink(contact.whatsapp, contact.whatsappMessage)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.buttonOutline}
-              >
-                WhatsApp
-              </a>
             </div>
           </div>
         )}

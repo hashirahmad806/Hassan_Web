@@ -34,8 +34,8 @@ const destinations: QuickDestination[] = [
     icon: Sparkles,
   },
   {
-    title: 'Book Consultation',
-    description: 'Send your request on WhatsApp.',
+    title: 'Contact the clinic',
+    description: 'Ask a question or choose a time to visit.',
     href: '/contact',
     icon: Calendar,
   },
@@ -189,7 +189,7 @@ export default function NotFoundPage() {
                     <PhoneCall className="w-4 h-4" />
                   </div>
                   <span>
-                    Need help booking? Call the clinic.
+                    Need help? Call the clinic.
                   </span>
                 </div>
                 <a

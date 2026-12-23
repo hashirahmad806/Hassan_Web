@@ -48,7 +48,7 @@ describe('NotFoundPage', () => {
     expect(getByText('Smile Gallery')).toBeInTheDocument();
     expect(getByText('Treatments')).toBeInTheDocument();
     expect(getByText('About Dr. Hassan')).toBeInTheDocument();
-    expect(getByText('Book Consultation')).toBeInTheDocument();
+    expect(getByText('Contact the clinic')).toBeInTheDocument();
   });
 
   it('updates document title on render', () => {

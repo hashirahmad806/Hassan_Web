@@ -10,7 +10,7 @@ const show = async (saved: object | null) => {
   render(
     <MemoryRouter>
       <SiteContentProvider>
-        <Footer />
+        <Footer hasInvitation />
       </SiteContentProvider>
     </MemoryRouter>,
   );

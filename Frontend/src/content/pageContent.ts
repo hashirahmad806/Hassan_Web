@@ -254,7 +254,7 @@ const galleryPage = {
   bannerHeading: 'Thinking about',
   bannerHeadingAccent: 'your own smile?',
   bannerText:
-    'Book a consultation with Dr. Hassan. He will look at your teeth, explain your options and answer your questions.',
+    'Dr. Hassan will look at your teeth, explain your options and answer your questions.',
   bannerPoints: [
     {
       title: 'Time with Dr. Hassan',
@@ -285,7 +285,7 @@ const contactPage = {
   heroHeadingAccent: 'with Dr. Hassan',
   heroText:
     'Fill in a short form and send it on WhatsApp, or call the clinic. You will see Dr. Hassan at GS Tower in Peshawar.',
-  heroButton: 'Book Consultation',
+  heroButton: 'Fill in the form',
   heroStats: [
     { value: '100%', label: 'Private', sub: 'Your visit and your details stay confidential' },
   ] as StatItem[],

@@ -189,7 +189,7 @@ export default function ContactPage() {
           )}
           <AddedSections page="contactPage" place="bottom" />
         </main>
-        <Footer hidePreFooter />
+        <Footer />
         <MobileStickyActions />
       </PageWrapper>
     </Skeleton>

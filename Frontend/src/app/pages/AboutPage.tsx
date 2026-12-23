@@ -67,10 +67,7 @@ export default function AboutPage() {
                 {content.paragraph2}
               </p>
               <div className="mt-8 flex flex-col gap-3 md:flex-row">
-                <Link to="/contact" className={buttonVariants({ variant: 'gold' })}>
-                  Book Consultation
-                </Link>
-                <a href="#research" className={buttonVariants({ variant: 'outlineDark' })}>
+                <a href="#research" className={buttonVariants({ variant: 'gold' })}>
                   See his research
                 </a>
               </div>

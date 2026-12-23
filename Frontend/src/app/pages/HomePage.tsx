@@ -55,7 +55,7 @@ export default function HomePage() {
           </>
         )}
       </main>
-      <Footer />
+      <Footer hasInvitation />
       <MobileStickyActions />
     </PageWrapper>
   );

@@ -21,10 +21,6 @@ describe('LocationSection', () => {
       'href',
       expect.stringMatching(/^https:\/\/maps\.google\.com/),
     );
-    expect(screen.getByRole('link', { name: 'Message on WhatsApp' })).toHaveAttribute(
-      'href',
-      expect.stringMatching(/^https:\/\/wa\.me\/923349295638/),
-    );
     expect(screen.getByRole('link', { name: '+92 334 9295638' })).toHaveAttribute(
       'href',
       'tel:+923349295638',

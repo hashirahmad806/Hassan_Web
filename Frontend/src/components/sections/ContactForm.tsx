@@ -107,7 +107,7 @@ export function ContactForm() {
     if (/orthodontic|aligner|brace/.test(cat)) return 'Orthodontics';
     if (cat.includes('whitening')) return 'Professional Whitening';
     if (/extraction|surg/.test(cat)) return 'Oral Surgery';
-    if (/smile|veneer|bonding|aesthetic/.test(cat)) return 'Cosmetic Dentistry';
+    if (/cosmetic|smile|veneer|bonding|aesthetic/.test(cat)) return 'Cosmetic Dentistry';
     return 'General Consultation';
   }, [caseCategory]);
 

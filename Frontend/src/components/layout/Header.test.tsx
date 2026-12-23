@@ -30,9 +30,15 @@ describe('Header & Mega-Menu Navigation', () => {
     });
   });
 
-  it('keeps the Book Consultation button', () => {
-    renderHeader();
-    expect(screen.getAllByText('Book Consultation').length).toBeGreaterThan(0);
+  it('has the one booking button of the website, except on the page with the form', () => {
+    const { unmount } = renderHeader('/services');
+    expect(screen.getByRole('link', { name: 'Book Consultation' })).toHaveAttribute(
+      'href',
+      '/contact',
+    );
+    unmount();
+    renderHeader('/contact');
+    expect(screen.queryByText('Book Consultation')).toBeNull();
   });
 
   it('displays dropdown items when hovering over About', async () => {

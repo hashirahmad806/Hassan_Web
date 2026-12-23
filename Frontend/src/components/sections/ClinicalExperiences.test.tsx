@@ -30,7 +30,7 @@ describe('Gallery videos', () => {
     expect(document.body.textContent).not.toMatch(/4K|60 ?FPS|ultra-high/i);
   });
 
-  it('plays a video with ways to book, and returns to its cover when closed', () => {
+  it('plays a video with a way to ask, and returns to its cover when closed', () => {
     renderSection();
     const cover = screen.getByRole('button', { name: 'Play video: Inside the Treatment Room' });
     cover.focus();
@@ -40,7 +40,6 @@ describe('Gallery videos', () => {
     expect(player.closest('article')).not.toBeNull();
     expect(screen.queryByRole('dialog')).toBeNull();
     expect(player.querySelector('video')).toHaveAttribute('controls');
-    expect(screen.getByRole('link', { name: 'Book Consultation' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Ask on WhatsApp' })).toHaveAttribute(
       'href',
       expect.stringContaining('https://wa.me/923349295638'),

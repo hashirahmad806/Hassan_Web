@@ -152,7 +152,7 @@ export default function ArticlePage() {
                     to="/contact"
                     className={buttonVariants({ variant: 'gold' })}
                   >
-                    Book Consultation
+                    Ask Dr. Hassan
                   </Link>
                 </div>
               </article>
@@ -160,7 +160,7 @@ export default function ArticlePage() {
           </div>
         </div>
       </main>
-      <Footer hidePreFooter />
+      <Footer />
       <MobileStickyActions />
     </PageWrapper>
   );

@@ -348,7 +348,15 @@
   font-size: 15px;
   font-weight: 600;
   white-space: nowrap;
-  transition: background-color 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    opacity 0.25s ease;
+}
+
+/* Keeps its place, so the menu does not move when it appears */
+.ctaHidden {
+  visibility: hidden;
+  opacity: 0;
 }
 
 @media (min-width: 640px) {

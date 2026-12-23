@@ -1,10 +1,10 @@
-import { ArrowUpRight, MessageCircle } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { buttonVariants } from '@/components/ui';
 import clinicPhoto from '@/assets/images/real/clinic_room.webp';
 import { clinicHours } from '@/content/clinicHours';
 import { editContact, editPage, itemPath } from '@/content/editFields';
 import { useContact, usePage } from '@/content/SiteContentProvider';
-import { formatPhoneLink, formatWhatsAppLink } from '@/utils';
+import { formatPhoneLink } from '@/utils';
 
 const edit = editPage('contactPage');
 
@@ -108,16 +108,6 @@ export function LocationSection({ id = 'location', className = '' }: LocationSec
             >
               Open in Google Maps
               <ArrowUpRight size={18} aria-hidden="true" />
-            </a>
-            <a
-              href={formatWhatsAppLink(contact.whatsapp)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={buttonVariants({ variant: 'outlineDark' })}
-              {...editContact('whatsapp')}
-            >
-              <MessageCircle size={18} aria-hidden="true" />
-              Message on WhatsApp
             </a>
           </div>
         </div>

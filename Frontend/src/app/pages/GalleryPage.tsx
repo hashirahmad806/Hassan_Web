@@ -14,7 +14,7 @@ export default function GalleryPage() {
           <GalleryGrid />
           <AddedSections page="galleryPage" place="bottom" />
         </main>
-        <Footer hidePreFooter />
+        <Footer />
         <MobileStickyActions />
       </PageWrapper>
     </Skeleton>

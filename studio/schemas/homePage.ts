@@ -70,7 +70,7 @@ export const homePage = defineType({
 
     line('journeyHeading', 'Heading', 'journey', 'The steps below it are the ones from your Contact page.', 50),
 
-    line('bannerHeading', 'Heading', 'banner', 'Shown at the bottom of most pages.', 40),
+    line('bannerHeading', 'Heading', 'banner', 'Shown at the bottom of the homepage.', 40),
     line('bannerHeadingAccent', 'Heading, gold words (optional)', 'banner', undefined, 30),
     line('bannerButton', 'Button', 'banner', 'Opens the contact page.', 30),
 

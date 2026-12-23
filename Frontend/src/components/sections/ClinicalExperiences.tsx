@@ -1,5 +1,4 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { ArrowUpRight, ExternalLink, MessageCircle, Play } from 'lucide-react';
 import { buttonVariants } from '@/components/ui';
 import { editPage } from '@/content/editFields';
@@ -32,16 +31,10 @@ function Details({ video, whatsapp }: { video: VideoView; whatsapp: string }) {
         {video.description && <p className={styles.detailsText}>{video.description}</p>}
       </div>
       <div className={styles.actions}>
-        <Link
-          to={`/contact?case=${encodeURIComponent(video.title)}&category=Clinical%20Experience`}
-          className={buttonVariants({ variant: 'gold' })}
-        >
-          Book Consultation
-        </Link>
         <a
           href={formatWhatsAppLink(
             whatsapp,
-            `Hello Dr. Hassan, I watched your video "${video.title}" on your website and would like to book a consultation.`,
+            `Hello Dr. Hassan, I watched your video "${video.title}" on your website and have a question.`,
           )}
           target="_blank"
           rel="noopener noreferrer"
