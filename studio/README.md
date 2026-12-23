@@ -16,7 +16,7 @@ opens its box beside it. Changes show in the preview at once and reach visitors 
 | Menu | Appears on | Notes |
 | --- | --- | --- |
 | Blog Articles | `/journal` and `/journal/<web address>` | Author is optional. A future publication date hides the article until then. |
-| Instagram Reels | `/gallery` | Paste a reel link; uploading the MP4 is optional. The newest six are shown. |
+| Videos | `/gallery` | Paste an Instagram, YouTube, TikTok or Facebook link, or upload an MP4. Links from other websites open there. The newest six are shown. |
 | Before & After Cases | `/gallery` | Both photos are required. |
 | Patient Reviews | `/gallery` | Hidden until the first review is published. |
 | Research | `/research` | Publications, posts/talks/news, and degrees and awards. **Fill in details** reads a paper's DOI from Crossref. |

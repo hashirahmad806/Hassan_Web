@@ -264,7 +264,7 @@ const galleryPage = {
   reelsHeading: 'Surgical Artistry &',
   reelsHeadingAccent: 'In-Practice Care',
   reelsText:
-    'Experience Dr. Hassan’s real-world practice, clinical artistry, and smile transformations documented live in ultra-high definition.',
+    'Step inside the clinic: short videos of care, advice and everyday work at the dental chair.',
   reviewsLabel: 'Patient Perspectives · Verified Results',
   reviewsHeading: 'Voices of Transformation &',
   reviewsHeadingAccent: 'Lasting Confidence',

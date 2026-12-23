@@ -45,7 +45,7 @@ router.post('/', validate(appointmentSchema), async (req: Request, res: Response
       `,
     });
 
-    // Send confirmation email to patient
+    // The clinic has the request by now, so a failed confirmation must not look like a failed booking
     await sendEmail({
       to: data.email,
       replyTo: env.CLINIC_EMAIL,
@@ -61,7 +61,7 @@ router.post('/', validate(appointmentSchema), async (req: Request, res: Response
           <p style="font-size: 13px; color: #888;">Dr. Hassan Salman | Excellence in Aesthetic Care</p>
         </div>
       `,
-    });
+    }).catch((err: unknown) => console.error('[appointments] Confirmation email failed:', err));
 
     res.status(201).json({
       success: true,

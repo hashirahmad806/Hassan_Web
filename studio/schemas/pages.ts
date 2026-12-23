@@ -211,7 +211,7 @@ export const pages = [
   definePage('galleryPage', 'Gallery', '/gallery', ImagesIcon, {
     top: 'Top of page',
     cases: 'Cases',
-    reels: 'Reels',
+    reels: 'Videos',
     reviews: 'Reviews',
     banner: 'Bottom banner',
   }, [

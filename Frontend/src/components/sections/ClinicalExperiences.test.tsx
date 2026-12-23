@@ -1,20 +1,9 @@
-import { describe, it, expect, vi, beforeAll } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { sanityClient } from '@/lib/sanity/client';
 import { ClinicalExperiences } from './ClinicalExperiences';
 import { clinicalExperiencesContent } from '@/content';
-
-beforeAll(() => {
-  Object.defineProperty(HTMLVideoElement.prototype, 'play', {
-    configurable: true,
-    value: vi.fn().mockResolvedValue(undefined),
-  });
-  Object.defineProperty(HTMLVideoElement.prototype, 'pause', {
-    configurable: true,
-    value: vi.fn(),
-  });
-});
 
 function renderSection() {
   return render(
@@ -24,122 +13,90 @@ function renderSection() {
   );
 }
 
-describe('ClinicalExperiences Section', () => {
-  it('renders section label and main heading', () => {
-    renderSection();
-    expect(screen.getByText(clinicalExperiencesContent.label)).toBeInTheDocument();
-    expect(screen.getByText(/Surgical Artistry/i)).toBeInTheDocument();
-    expect(screen.getByText(/In-Practice Care/i)).toBeInTheDocument();
-  });
+const play = (title: string) =>
+  fireEvent.click(screen.getByRole('button', { name: `Play video: ${title}` }));
 
-  it('renders all 3 clinical showcase cards with accurate case titles and badges', () => {
-    renderSection();
-    const items = clinicalExperiencesContent.items;
-    expect(items.length).toBe(3);
-
-    items.forEach((item) => {
-      expect(screen.getByText(item.title)).toBeInTheDocument();
-      expect(screen.getByText(item.badge)).toBeInTheDocument();
-      expect(screen.getByText(item.caseNumber)).toBeInTheDocument();
-    });
-
-    const locationElements = screen.getAllByText('ASH Aesthetics, 2nd Floor, GS Tower, Peshawar');
-    expect(locationElements.length).toBe(3);
-  });
-
-  it('renders procedure tags for each clinical item', () => {
-    renderSection();
-    clinicalExperiencesContent.items.forEach((item) => {
-      item.tags.forEach((tag) => {
-        expect(screen.getAllByText(tag).length).toBeGreaterThanOrEqual(1);
-      });
-    });
-  });
-
-  it('renders consultation and WhatsApp action buttons for all 3 cards', () => {
-    renderSection();
-    const consultationButtons = screen.getAllByRole('link', { name: /book consultation/i });
-    expect(consultationButtons.length).toBe(3);
-
-    const whatsappLinks = screen.getAllByRole('link', { name: /whatsapp/i });
-    expect(whatsappLinks.length).toBe(3);
-    whatsappLinks.forEach((link) => {
-      expect(link.getAttribute('href')).toContain('https://wa.me/923349295638');
-    });
-  });
-
-  it('renders 3 video elements with autoplay and loop attributes', () => {
+describe('Gallery videos', () => {
+  it('shows a cover for each built-in video and loads no video until one is played', () => {
     const { container } = renderSection();
-    const videos = container.querySelectorAll('video');
-    expect(videos.length).toBe(3);
-
-    videos.forEach((video) => {
-      expect(video).toHaveAttribute('autoplay');
-      expect(video).toHaveAttribute('loop');
-      expect(video).toHaveAttribute('playsinline');
-    });
+    expect(
+      screen.getByRole('heading', { name: /Surgical Artistry & In-Practice Care/ }),
+    ).toBeInTheDocument();
+    clinicalExperiencesContent.items.forEach(({ title }) =>
+      expect(screen.getByRole('button', { name: `Play video: ${title}` })).toBeInTheDocument(),
+    );
+    expect(container.querySelectorAll('article img')).toHaveLength(3);
+    expect(document.querySelector('video, iframe')).toBeNull();
+    expect(document.body.textContent).not.toMatch(/4K|60 ?FPS|ultra-high/i);
   });
 
-  it('toggles audio on/off when audio button is clicked', () => {
+  it('plays a video with ways to book, and returns to its cover when closed', () => {
     renderSection();
-    const audioButtons = screen.getAllByLabelText(/unmute audio/i);
-    expect(audioButtons.length).toBe(3);
+    const cover = screen.getByRole('button', { name: 'Play video: Inside the Treatment Room' });
+    cover.focus();
+    fireEvent.click(cover);
 
-    // Click to unmute first card
-    fireEvent.click(audioButtons[0]);
-    expect(screen.getByLabelText(/mute audio for.*smile design/i)).toBeInTheDocument();
+    expect(screen.getByRole('dialog', { name: 'Inside the Treatment Room' })).toBeInTheDocument();
+    expect(document.querySelector('video')).toHaveAttribute('controls');
+    expect(screen.getByRole('link', { name: 'Book a consultation' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Ask on WhatsApp' })).toHaveAttribute(
+      'href',
+      expect.stringContaining('https://wa.me/923349295638'),
+    );
 
-    // Click again to mute
-    const muteBtn = screen.getByLabelText(/mute audio for.*smile design/i);
-    fireEvent.click(muteBtn);
-    expect(screen.getAllByLabelText(/unmute audio/i).length).toBe(3);
-  });
-
-  it('opens cinematic lightbox when expand button is clicked and closes on close button', () => {
-    renderSection();
-    const expandButtons = screen.getAllByLabelText(/expand.*to full screen/i);
-    expect(expandButtons.length).toBe(3);
-
-    // Click expand on card 1
-    fireEvent.click(expandButtons[0]);
-    expect(screen.getByRole('dialog')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /close cinematic lightbox/i })).toBeInTheDocument();
-
-    // Close modal
-    fireEvent.click(screen.getByRole('button', { name: /close cinematic lightbox/i }));
+    fireEvent.keyDown(window, { key: 'Escape' });
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(cover).toHaveFocus();
   });
 });
 
-describe('Reels added in Sanity', () => {
+describe('Videos added in Sanity', () => {
   const reel = {
     _id: 'r1',
     _type: 'reel',
     title: 'Veneers in two visits',
-    instagramUrl: 'https://www.instagram.com/reel/Abc_12-x/?igsh=xyz',
+    link: 'https://www.instagram.com/reel/Abc_12-x/?igsh=xyz',
   };
+  const save = (...reels: object[]) =>
+    vi.mocked(sanityClient.fetch).mockResolvedValue(reels as never);
 
-  it('replaces the built-in videos and plays the Instagram reel from its link', async () => {
-    vi.mocked(sanityClient.fetch).mockResolvedValue([reel] as never);
-    const { container } = renderSection();
+  it('replaces the built-in videos and plays from the pasted link', async () => {
+    save(reel);
+    renderSection();
+    await screen.findByRole('heading', { name: /Veneers in two visits/ });
+    expect(screen.queryByText(clinicalExperiencesContent.items[0].title)).not.toBeInTheDocument();
 
-    expect(await screen.findByRole('heading', { name: 'Veneers in two visits' })).toBeInTheDocument();
-    expect(screen.getByTitle('Instagram reel: Veneers in two visits')).toHaveAttribute(
+    play('Veneers in two visits');
+    expect(screen.getByTitle('Instagram video: Veneers in two visits')).toHaveAttribute(
       'src',
       'https://www.instagram.com/reel/Abc_12-x/embed/',
     );
-    expect(container.querySelectorAll('video').length).toBe(0);
-    expect(screen.queryByText(clinicalExperiencesContent.items[0].title)).not.toBeInTheDocument();
   });
 
-  it('plays the uploaded video when there is one', async () => {
-    vi.mocked(sanityClient.fetch).mockResolvedValue([
-      { ...reel, videoUrl: 'https://cdn.sanity.io/files/p/d/clip.mp4' },
-    ] as never);
-    const { container } = renderSection();
+  it('plays an uploaded file, with or without a link', async () => {
+    save({ ...reel, link: undefined, videoUrl: 'https://cdn.sanity.io/files/p/d/clip.mp4' });
+    renderSection();
+    await screen.findByRole('heading', { name: /Veneers in two visits/ });
+    play('Veneers in two visits');
+    expect(document.querySelector('[role=dialog] video')).toHaveAttribute(
+      'src',
+      'https://cdn.sanity.io/files/p/d/clip.mp4',
+    );
+    expect(document.querySelector('iframe')).toBeNull();
+  });
 
-    await screen.findByRole('heading', { name: 'Veneers in two visits' });
-    expect(container.querySelector('video')).toHaveAttribute('src', 'https://cdn.sanity.io/files/p/d/clip.mp4');
-    expect(container.querySelector('iframe')).toBeNull();
+  it('opens a video that cannot play here on its own platform', async () => {
+    save({ ...reel, link: 'https://vm.tiktok.com/ZMabc/' });
+    renderSection();
+    expect(
+      await screen.findByRole('link', { name: /Veneers in two visits.*opens on TikTok/ }),
+    ).toHaveAttribute('href', 'https://vm.tiktok.com/ZMabc/');
+  });
+
+  it('leaves out a video that is still being filled in', async () => {
+    save(reel, { _id: 'r2', title: 'No link yet' });
+    renderSection();
+    await screen.findByRole('heading', { name: /Veneers in two visits/ });
+    expect(screen.queryByText('No link yet')).not.toBeInTheDocument();
   });
 });

@@ -207,11 +207,11 @@ export const postBySlugQuery = `
 
 /** Instagram reels chosen by the doctor, newest first */
 export const reelsQuery = `
-  *[_type == "reel" && defined(instagramUrl)] | order(publishedAt desc)[0...6] {
+  *[_type == "reel" && (defined(link) || defined(video.asset))] | order(publishedAt desc)[0...6] {
     _id,
     _type,
     title,
-    instagramUrl,
+    link,
     description,
     "videoUrl": video.asset->url,
     coverImage { asset, crop, hotspot, alt }

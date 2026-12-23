@@ -4,6 +4,7 @@ import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
 import { env } from './config/env.js';
 import { errorHandler } from './middleware/errorHandler.js';
+import { isResendConfigured } from './config/mailer.js';
 import appointmentsRouter from './routes/appointments.js';
 import contactRouter from './routes/contact.js';
 import servicesRouter from './routes/services.js';
@@ -84,6 +85,7 @@ app.get('/api/health', (_req, res) => {
   res.json({
     success: true,
     status: 'ok',
+    emailReady: isResendConfigured(),
     environment: env.NODE_ENV,
     timestamp: new Date().toISOString(),
   });

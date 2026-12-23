@@ -11,7 +11,7 @@ export interface EmailOptions {
 /**
  * Check if Resend is properly configured.
  */
-function isResendConfigured(): boolean {
+export function isResendConfigured(): boolean {
   return !!env.RESEND_API_KEY;
 }
 
@@ -24,6 +24,8 @@ const resend = env.RESEND_API_KEY ? new Resend(env.RESEND_API_KEY) : null;
 export async function sendEmail(options: EmailOptions): Promise<void> {
   // ── Dev stub mode ──────────────────────────────────────────────────────────
   if (!isResendConfigured() || !resend) {
+    // Online, a request that is not emailed is lost, so it must not look successful
+    if (process.env['VERCEL']) throw new Error('Email is not set up: RESEND_API_KEY is missing');
     console.log('\n[mailer stub] 📧 Email would be sent (Resend Stub):');
     console.log(`  To:       ${options.to}`);
     if (options.replyTo) {

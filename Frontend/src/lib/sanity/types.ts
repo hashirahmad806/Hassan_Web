@@ -138,7 +138,7 @@ export interface SanityReel {
   _id: string
   _type: 'reel'
   title: string
-  instagramUrl: string
+  link?: string
   description?: string
   videoUrl?: string | null
   coverImage?: SanityImage

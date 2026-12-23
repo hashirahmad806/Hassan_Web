@@ -33,25 +33,12 @@ export const endpoints = {
   gallery: '/gallery',
 } as const;
 
-/** Submit appointment booking — stubbed for frontend-only phase. */
+/** Sends a booking request to the clinic. Fails when it could not be sent, so the patient is told. */
 export async function submitAppointment(
   data: AppointmentFormData,
 ): Promise<ApiResponse<{ id: string }>> {
-  try {
-    const response = await apiClient.post<ApiResponse<{ id: string }>>(
-      endpoints.appointments,
-      data,
-    );
-    return response.data;
-  } catch {
-    // Stub response when backend is unavailable
-    await new Promise((resolve) => setTimeout(resolve, 800));
-    return {
-      success: true,
-      data: { id: `stub-${Date.now()}` },
-      message: 'Appointment request received (stub mode)',
-    };
-  }
+  const response = await apiClient.post<ApiResponse<{ id: string }>>(endpoints.appointments, data);
+  return response.data;
 }
 
 /** Fetch services list — stubbed. */

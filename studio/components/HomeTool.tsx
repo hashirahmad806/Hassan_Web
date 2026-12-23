@@ -78,9 +78,9 @@ const additions: {
   },
   {
     type: 'reel',
-    title: 'Instagram reels',
-    description: 'Shown on the Gallery page.',
-    action: 'Add a reel',
+    title: 'Videos',
+    description: 'Shown on the Gallery page. Paste a link from Instagram, YouTube, TikTok or Facebook.',
+    action: 'Add a video',
     page: '/gallery',
     listPath: '/structure/reels',
     icon: PlayIcon,

@@ -86,11 +86,11 @@ export const deskStructure: StructureResolver = (S) =>
         ),
       S.listItem()
         .id('reels')
-        .title('Instagram Reels')
+        .title('Videos')
         .icon(PlayIcon)
         .child(
           S.documentTypeList('reel')
-            .title('Instagram Reels')
+            .title('Videos')
             .defaultOrdering([{ field: 'publishedAt', direction: 'desc' }]),
         ),
       S.listItem()
