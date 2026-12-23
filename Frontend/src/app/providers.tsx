@@ -1,4 +1,5 @@
 import { lazy, Suspense, type ReactNode } from 'react';
+import { MotionConfig } from 'motion/react';
 import { LenisProvider } from '@/animations/lenis';
 import { SiteContentProvider } from '@/content/SiteContentProvider';
 import { isInDashboard } from '@/lib/sanity/dashboard';
@@ -16,7 +17,10 @@ export interface AppProvidersProps {
 export function AppProviders({ children }: AppProvidersProps) {
   return (
     <LenisProvider>
-      <SiteContentProvider>{children}</SiteContentProvider>
+      {/* Movement is switched off for visitors whose device asks for less of it */}
+      <MotionConfig reducedMotion="user">
+        <SiteContentProvider>{children}</SiteContentProvider>
+      </MotionConfig>
       {isInDashboard && (
         <Suspense fallback={null}>
           <DashboardBridge />

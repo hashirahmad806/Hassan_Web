@@ -1,7 +1,8 @@
 export { Hero } from './Hero';
 export { Treatments } from './Treatments';
 export { About } from './About';
-export { AuraStandard } from './AuraStandard';
+export { ConcernChooser } from './ConcernChooser';
+export { ClinicVideo } from './ClinicVideo';
 export { Journey } from './Journey';
 export { ContactForm } from './ContactForm';
 export { GalleryGrid } from './GalleryGrid';

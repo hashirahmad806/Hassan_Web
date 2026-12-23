@@ -4,10 +4,13 @@ import { animationConfig } from './animationConfig';
 
 gsap.registerPlugin(ScrollTrigger);
 
+const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 /**
  * Creates scroll-triggered reveal timeline for a section container.
  */
 export function createSectionRevealTimeline(container: HTMLElement): gsap.core.Timeline {
+  if (prefersReducedMotion()) return gsap.timeline();
   const items = container.querySelectorAll('[data-reveal]');
 
   return gsap.timeline({
@@ -30,6 +33,7 @@ export function createSectionRevealTimeline(container: HTMLElement): gsap.core.T
  * Creates fast, smooth stagger reveal for card grids like Services/Treatments.
  */
 export function createCardsRevealTimeline(container: HTMLElement): gsap.core.Timeline {
+  if (prefersReducedMotion()) return gsap.timeline();
   const cards = container.querySelectorAll('[data-reveal-card]');
 
   return gsap.timeline({

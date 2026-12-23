@@ -24,12 +24,6 @@ export interface Treatment {
   description: string;
 }
 
-export interface JourneyStep {
-  step: number;
-  title: string;
-  description: string;
-}
-
 export interface DoctorProfile {
   name: string;
   title: string;

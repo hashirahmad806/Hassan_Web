@@ -1,5 +1,12 @@
 import { Header, Footer, MobileStickyActions, PageWrapper } from '@/components/layout';
-import { Hero, Treatments, AuraStandard, About, Journey } from '@/components/sections';
+import {
+  About,
+  ClinicVideo,
+  ConcernChooser,
+  Hero,
+  Journey,
+  Treatments,
+} from '@/components/sections';
 import { PagePreloader } from '@/components/animations/PagePreloader';
 import { useSiteContentReady } from '@/content/SiteContentProvider';
 
@@ -18,8 +25,9 @@ export default function HomePage() {
         {isReady && (
           <>
             <Hero />
+            <ConcernChooser />
             <Treatments />
-            <AuraStandard />
+            <ClinicVideo />
             <About />
             <Journey />
           </>

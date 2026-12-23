@@ -291,7 +291,7 @@ export const pages = [
     numbers('heroStats', 'Numbers bar', 'top', 4, true),
 
     line('visitHeading', 'Heading', 'visit'),
-    titledItems('visitSteps', 'Steps', 'visit', 3),
+    titledItems('visitSteps', 'Steps', 'visit', 3, 'Also shown on the homepage.'),
     paragraph('reviewText', 'Patient quote', 'visit', 300),
     line('reviewAuthor', 'Who said it', 'visit', 'Only use the words of a real patient who agreed to it.'),
 

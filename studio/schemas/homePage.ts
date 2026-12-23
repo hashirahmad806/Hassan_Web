@@ -1,6 +1,6 @@
 import { HomeIcon } from '@sanity/icons'
 import { defineType } from 'sanity'
-import { line, numbers, paragraph, photo, serviceCards, shortTexts, titledItems } from './fields'
+import { concernList, line, numbers, paragraph, photo, serviceCards, shortTexts } from './fields'
 
 /** One document only: the editable words and photos of the homepage. Empty fields keep the built-in content. */
 export const homePage = defineType({
@@ -10,10 +10,11 @@ export const homePage = defineType({
   icon: HomeIcon,
   groups: [
     { name: 'top', title: 'Top of page', default: true },
+    { name: 'concerns', title: 'Help chooser' },
     { name: 'services', title: 'Services' },
-    { name: 'philosophy', title: 'Philosophy' },
+    { name: 'video', title: 'Video' },
     { name: 'about', title: 'About' },
-    { name: 'journey', title: 'Patient journey' },
+    { name: 'journey', title: 'First visit' },
     { name: 'banner', title: 'Bottom of page' },
   ],
   fields: [
@@ -30,15 +31,23 @@ export const homePage = defineType({
     line('heroCallButton', 'Call button', 'top', 'Your phone number is added after this word.', 25),
     numbers('heroStats', 'Numbers below the photo', 'top', 2),
 
+    line('concernsHeading', 'Heading', 'concerns', undefined, 50),
+    line('concernsText', 'Text below the heading', 'concerns', undefined, 120),
+    concernList('concerns', 'Problems patients can choose', 'concerns'),
+
     line('servicesHeading', 'Heading', 'services', undefined, 50),
     line('servicesText', 'Text beside the heading', 'services', undefined, 120),
     serviceCards('services', 'Services', 'services'),
     line('servicesNote', 'Line below the services', 'services', undefined, 120),
 
-    line('philosophyLabel', 'Small line above the heading', 'philosophy'),
-    line('philosophyHeading', 'Heading', 'philosophy'),
-    titledItems('philosophyItems', 'Four points', 'philosophy'),
-    shortTexts('accreditations', 'Professional accreditations', 'philosophy', 6),
+    line(
+      'videoHeading',
+      'Heading',
+      'video',
+      'The homepage shows your newest video from the Gallery page.',
+      50,
+    ),
+    line('videoText', 'Text below the heading', 'video', undefined, 120),
 
     photo('aboutPhoto', 'About photo', 'An upright (portrait) photo works best.', 'about'),
     line('aboutLabel', 'Small line above the heading', 'about'),
@@ -47,10 +56,9 @@ export const homePage = defineType({
     paragraph('aboutParagraph1', 'First paragraph', 'about', 400),
     paragraph('aboutParagraph2', 'Second paragraph', 'about', 400),
     numbers('aboutStats', 'Numbers on the photo', 'about', 3),
+    shortTexts('accreditations', 'Professional accreditations', 'about', 6),
 
-    line('journeyLabel', 'Small line above the heading', 'journey'),
-    line('journeyHeading', 'Heading', 'journey'),
-    titledItems('journeySteps', 'Four steps', 'journey'),
+    line('journeyHeading', 'Heading', 'journey', 'The steps below it are the ones from your Contact page.', 50),
 
     line('bannerHeading', 'Heading', 'banner', 'Shown at the bottom of most pages.', 40),
     line('bannerHeadingAccent', 'Heading, gold words (optional)', 'banner', undefined, 30),

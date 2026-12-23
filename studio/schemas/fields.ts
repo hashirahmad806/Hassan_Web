@@ -97,6 +97,65 @@ export const shortTexts = (name: string, title: string, group: string, count: nu
     validation: (rule) => rule.max(count).error(`There is room for ${count}.`).unique(),
   })
 
+const serviceGroups = [
+  { title: 'Restorative', value: 'restorative' },
+  { title: 'Cosmetic', value: 'cosmetic' },
+  { title: 'Preventative', value: 'preventative' },
+  { title: 'Orthodontics', value: 'orthodontics' },
+  { title: 'Oral surgery', value: 'surgical' },
+]
+
+/** Problems in the patient's words. Choosing one shows the treatment that may help. */
+export const concernList = (name: string, title: string, group: string) =>
+  defineField({
+    name,
+    title,
+    type: 'array',
+    group,
+    description: 'Use the words your patients use. An even number looks best. Drag to change the order.',
+    validation: (rule) => rule.max(8).error('There is room for 8.'),
+    of: [
+      defineArrayMember({
+        type: 'object',
+        name: 'concern',
+        title: 'Problem',
+        fields: [
+          defineField({
+            name: 'title',
+            title: 'Problem',
+            type: 'string',
+            description: 'For example: Crooked teeth. It is also written in the WhatsApp message.',
+            validation: (rule) => [
+              rule.required(),
+              rule.max(28).warning('Shorter than 28 letters looks best.'),
+            ],
+          }),
+          defineField({
+            name: 'treatment',
+            title: 'Treatment that may help',
+            type: 'string',
+            description: 'For example: Clear aligners',
+          }),
+          defineField({
+            name: 'description',
+            title: 'Short explanation',
+            type: 'text',
+            rows: 3,
+            validation: (rule) => rule.max(180).warning('Shorter than 180 letters looks best.'),
+          }),
+          defineField({
+            name: 'opens',
+            title: 'What the link opens',
+            type: 'string',
+            description: 'The part of your Services page that explains it. Leave empty for the whole page.',
+            options: { list: serviceGroups },
+          }),
+        ],
+        preview: { select: { title: 'title', subtitle: 'treatment' } },
+      }),
+    ],
+  })
+
 /** The treatments on the homepage. Each one opens a group on the Services page. */
 export const serviceCards = (name: string, title: string, group: string) =>
   defineField({
@@ -139,15 +198,7 @@ export const serviceCards = (name: string, title: string, group: string) =>
             title: 'What it opens',
             type: 'string',
             description: 'The part of your Services page visitors see when they click. Leave empty for the whole page.',
-            options: {
-              list: [
-                { title: 'Restorative', value: 'restorative' },
-                { title: 'Cosmetic', value: 'cosmetic' },
-                { title: 'Preventative', value: 'preventative' },
-                { title: 'Orthodontics', value: 'orthodontics' },
-                { title: 'Oral surgery', value: 'surgical' },
-              ],
-            },
+            options: { list: serviceGroups },
           }),
         ],
         preview: { select: { title: 'title', subtitle: 'description', media: 'photo' } },

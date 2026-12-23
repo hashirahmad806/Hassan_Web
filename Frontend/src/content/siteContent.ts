@@ -1,6 +1,5 @@
 import type {
   DoctorProfile,
-  JourneyStep,
   NavigationItem,
   NavLink,
   Treatment,
@@ -108,29 +107,6 @@ export const doctorProfile: DoctorProfile = {
   imageAlt: 'Editorial portrait of Dr. Hassan in a luxury clinical setting.',
 };
 
-export const auraStandard = [
-  {
-    icon: 'brush',
-    title: 'Precision Artistry',
-    description: 'Meticulous attention to every micro-detail, ensuring a masterpiece of design.',
-  },
-  {
-    icon: 'verified',
-    title: 'Surgical Excellence',
-    description: 'Mastery in technique yielding seamless, minimally invasive procedures.',
-  },
-  {
-    icon: 'spa',
-    title: 'Patient Sanctuary',
-    description: 'An atmosphere of tranquility crafted to elevate your clinical experience.',
-  },
-  {
-    icon: 'nature',
-    title: 'Innate Naturalism',
-    description: 'Restorations that harmoniously blend with your inherent facial aesthetics.',
-  },
-];
-
 export const treatments: Treatment[] = [
   {
     id: 'cosmetic',
@@ -168,35 +144,6 @@ export const aboutContent = {
     { value: '3+', label: 'Years Expertise' },
   ],
   imageAlt: 'Photograph of Dr. Hassan Salman in clinical attire in his modern operatory suite.',
-} as const;
-
-export const journeyContent = {
-  label: 'Patient Experience',
-  heading: 'The Patient Journey',
-  subheading:
-    'A seamless progression from vision to reality, curated for your absolute peace of mind.',
-  steps: [
-    {
-      step: 1,
-      title: 'Consultation',
-      description: 'In-depth analysis and understanding of your aesthetic aspirations.',
-    },
-    {
-      step: 2,
-      title: 'Design',
-      description: 'Digital smile mapping and bespoke treatment plan formulation.',
-    },
-    {
-      step: 3,
-      title: 'Transformation',
-      description: 'Precision execution of your personalized aesthetic protocol.',
-    },
-    {
-      step: 4,
-      title: 'Aftercare',
-      description: 'Dedicated follow-up to ensure lasting brilliance and health.',
-    },
-  ] satisfies JourneyStep[],
 } as const;
 
 export const ctaContent = {

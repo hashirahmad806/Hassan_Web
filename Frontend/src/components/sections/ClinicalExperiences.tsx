@@ -1,68 +1,13 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { ArrowUpRight, Play } from 'lucide-react';
 import { editPage } from '@/content/editFields';
 import { useContact, usePage } from '@/content/SiteContentProvider';
-import { clinicalExperiencesContent } from '@/content';
-import { useSanityList } from '@/hooks/useSanityList';
-import { urlForImage } from '@/lib/sanity/image';
+import { useVideos, type VideoView } from '@/hooks/useVideos';
 import { editable } from '@/lib/sanity/dashboard';
-import { reelsQuery } from '@/lib/sanity/queries';
-import { fetchSanityReels } from '@/lib/sanity/services';
-import type { SanityReel } from '@/lib/sanity/types';
-import { readVideoLink } from '@/lib/videoLinks';
 import { VideoPlayer } from './VideoPlayer';
 import styles from './ClinicalExperiences.module.css';
 
-import clinicVideo from '@/assets/images/real/makeover_reel.mp4';
-import checkupVideo from '@/assets/images/real/checkup_video.mp4';
-import treatmentVideo from '@/assets/images/real/gallery_video.mp4';
-import clinicCover from '@/assets/images/real/video_cover_clinic.webp';
-import checkupCover from '@/assets/images/real/video_cover_checkup.webp';
-import treatmentCover from '@/assets/images/real/video_cover_treatment.webp';
-
 const edit = editPage('galleryPage');
-
-export interface VideoView {
-  id: string;
-  title: string;
-  description?: string;
-  /** Where it was posted, such as "Instagram". */
-  platform?: string;
-  url?: string;
-  /** Video file that plays on the website itself. */
-  src?: string;
-  playerUrl?: string;
-  cover?: string;
-  isTall: boolean;
-}
-
-const builtInFiles: Record<string, { src: string; cover: string; isTall: boolean }> = {
-  clinic: { src: clinicVideo, cover: clinicCover, isTall: false },
-  checkup: { src: checkupVideo, cover: checkupCover, isTall: true },
-  treatment: { src: treatmentVideo, cover: treatmentCover, isTall: false },
-};
-
-const builtInVideos: VideoView[] = clinicalExperiencesContent.items.map((item) => ({
-  ...item,
-  ...builtInFiles[item.id],
-}));
-
-function toVideoView(reel: SanityReel): VideoView {
-  const link = readVideoLink(reel.link);
-  return {
-    id: reel._id,
-    title: reel.title,
-    description: reel.description,
-    platform: link?.platform,
-    url: link?.url,
-    src: reel.videoUrl ?? undefined,
-    playerUrl: link?.playerUrl,
-    cover: reel.coverImage?.asset
-      ? urlForImage(reel.coverImage).width(1000).height(1000).fit('max').url()
-      : link?.cover,
-    isTall: link?.isTall ?? false,
-  };
-}
 
 /** Three covers fit side by side. Four are shown as two and two, so none is left alone. */
 function toRows(videos: VideoView[]): VideoView[][] {
@@ -160,16 +105,7 @@ function VideoRow({
 export function ClinicalExperiences() {
   const content = usePage('galleryPage');
   const { instagram } = useContact();
-  const savedReels = useSanityList<SanityReel>(fetchSanityReels, reelsQuery);
-  // The dashboard preview also receives videos that are not filled in yet
-  const ownVideos = useMemo(
-    () =>
-      savedReels
-        .filter((reel) => reel.title && (reel.videoUrl || readVideoLink(reel.link)))
-        .map(toVideoView),
-    [savedReels],
-  );
-  const hasOwnVideos = ownVideos.length > 0;
+  const { videos: allVideos, isOwn } = useVideos();
   const [playing, setPlaying] = useState<VideoView | null>(null);
   const closePlayer = useCallback(() => setPlaying(null), []);
 
@@ -208,13 +144,8 @@ export function ClinicalExperiences() {
           </div>
         </header>
 
-        {toRows(hasOwnVideos ? ownVideos : builtInVideos).map((videos) => (
-          <VideoRow
-            key={videos[0].id}
-            videos={videos}
-            isEditable={hasOwnVideos}
-            onPlay={setPlaying}
-          />
+        {toRows(allVideos).map((videos) => (
+          <VideoRow key={videos[0].id} videos={videos} isEditable={isOwn} onPlay={setPlaying} />
         ))}
       </div>
 

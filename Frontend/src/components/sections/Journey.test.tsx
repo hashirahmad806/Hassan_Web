@@ -1,20 +1,16 @@
-import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import { Journey } from '@/components/sections/Journey';
-import { journeyContent } from '@/content';
+import { describe, expect, it } from 'vitest';
+import { builtInPages } from '@/content/pageContent';
+import { Journey } from './Journey';
 
 describe('Journey', () => {
-  it('renders all journey steps', () => {
+  it('shows the same visit steps as the Contact page', () => {
     render(<Journey />);
-
-    journeyContent.steps.forEach((step) => {
-      expect(screen.getByText(step.title)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('Your first visit');
+    expect(screen.getAllByRole('listitem')).toHaveLength(3);
+    for (const step of builtInPages.contactPage.visitSteps) {
+      expect(screen.getByRole('heading', { name: step.title })).toBeInTheDocument();
       expect(screen.getByText(step.description)).toBeInTheDocument();
-    });
-  });
-
-  it('renders section heading', () => {
-    render(<Journey />);
-    expect(screen.getByText(journeyContent.heading)).toBeInTheDocument();
+    }
   });
 });

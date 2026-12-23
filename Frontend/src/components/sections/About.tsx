@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { useGSAP } from '@gsap/react';
 import { aboutContent } from '@/content';
+import { EditHint } from '@/components/ui';
 import { editHome, itemPath } from '@/content/editFields';
 import { useHomeContent } from '@/content/SiteContentProvider';
 import { urlForImage } from '@/lib/sanity/image';
@@ -121,8 +122,29 @@ export function About() {
               className="transition-transform duration-300 group-hover:translate-x-1"
             />
           </Link>
+
+          {home.accreditations.length > 0 && (
+            <div className="mt-10 border-t border-outline-variant/60 pt-6">
+              <p className="font-body-md text-sm text-on-surface-variant">
+                Professional accreditations
+              </p>
+              <ul className="mt-3 flex flex-wrap gap-x-8 gap-y-2 font-headline-md text-lg text-charcoal-text">
+                {home.accreditations.map((name) => (
+                  <li key={name} {...editHome('accreditations')}>
+                    {name}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       </div>
+
+      {home.accreditations.length === 0 && (
+        <EditHint edit={editHome('accreditations')}>
+          Your professional accreditations appear here. Click to add the first one.
+        </EditHint>
+      )}
     </section>
   );
 }

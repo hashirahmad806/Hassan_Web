@@ -1,10 +1,8 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import {
   aboutContent,
-  auraStandard,
   ctaContent,
   heroContent,
-  journeyContent,
   clinicLocation,
   siteConfig,
   treatments,
@@ -44,6 +42,56 @@ export interface ServiceItem extends TextItem {
   opens?: string;
 }
 
+/** A problem in the patient's words, and the treatment that may help. */
+export interface ConcernItem extends TextItem {
+  treatment?: string;
+  /** Group of the Services page that explains the treatment. */
+  opens?: string;
+}
+
+const builtInConcerns: ConcernItem[] = [
+  {
+    title: 'A missing tooth',
+    treatment: 'Dental implant',
+    description:
+      'An implant holds a new, fixed tooth in the gap. Dr. Hassan first checks whether it suits you.',
+    opens: 'restorative',
+  },
+  {
+    title: 'Crooked teeth',
+    treatment: 'Clear aligners',
+    description: 'Removable clear trays move the teeth little by little into a straighter position.',
+    opens: 'orthodontics',
+  },
+  {
+    title: 'Stained teeth',
+    treatment: 'Professional whitening',
+    description:
+      'Whitening can lighten many stains. When it is not enough, thin veneers may be another choice.',
+    opens: 'cosmetic',
+  },
+  {
+    title: 'Tooth pain',
+    treatment: 'An examination first',
+    description:
+      'Pain can have several causes, so the tooth needs to be looked at. If your face is swollen or you have a fever, please call instead of sending a message.',
+    opens: 'restorative',
+  },
+  {
+    title: 'Bleeding gums',
+    treatment: 'Gum treatment',
+    description:
+      'Bleeding is often an early sign of gum disease. A deep cleaning removes the build-up that irritates the gums.',
+    opens: 'preventative',
+  },
+  {
+    title: 'Just a check-up',
+    treatment: 'Dental examination',
+    description: 'A check-up can find small problems early, when they are easier to treat.',
+    opens: 'preventative',
+  },
+];
+
 /** Where each built-in homepage service leads on the Services page. */
 const builtInOpens: Record<string, string> = {
   cosmetic: 'cosmetic',
@@ -60,6 +108,9 @@ export const builtInHome = {
   heroButton: heroContent.primaryCta as string,
   heroCallButton: heroContent.secondaryCta as string,
   heroStats: [{ value: '3+ years', label: 'Clinical experience' }] as StatItem[],
+  concernsHeading: 'What would you like help with?',
+  concernsText: 'Choose the closest one. Dr. Hassan confirms what you need after an examination.',
+  concerns: builtInConcerns,
   servicesHeading: 'Treatments planned around your smile',
   servicesText: 'Choose a treatment to see what it involves, who it helps and what to expect.',
   services: treatments.map(({ id, title, description }) => ({
@@ -68,12 +119,8 @@ export const builtInHome = {
     opens: builtInOpens[id],
   })) as ServiceItem[],
   servicesNote: 'Not sure which treatment you need? Dr. Hassan can advise you at a consultation.',
-  philosophyLabel: 'Our Philosophy',
-  philosophyHeading: 'The Aura Standard',
-  philosophyItems: auraStandard.map(({ title, description }) => ({
-    title,
-    description,
-  })) as TextItem[],
+  videoHeading: 'See the clinic before you visit',
+  videoText: 'Meet Dr. Hassan in a short video.',
   /** Empty until the client adds accreditations he can prove. */
   accreditations: [] as string[],
   aboutPhoto: null as SanityImage | null,
@@ -83,12 +130,7 @@ export const builtInHome = {
   aboutParagraph1: aboutContent.paragraph1 as string,
   aboutParagraph2: aboutContent.paragraph2 as string,
   aboutStats: [...aboutContent.stats] as StatItem[],
-  journeyLabel: journeyContent.label as string,
-  journeyHeading: journeyContent.heading as string,
-  journeySteps: journeyContent.steps.map(({ title, description }) => ({
-    title,
-    description,
-  })) as TextItem[],
+  journeyHeading: 'Your first visit',
   bannerHeading: ctaContent.heading as string,
   /** Optional gold words after the heading. */
   bannerHeadingAccent: '',

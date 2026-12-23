@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ExternalLink, MessageCircle, X } from 'lucide-react';
 import { useContact } from '@/content/SiteContentProvider';
 import { formatWhatsAppLink } from '@/utils';
-import type { VideoView } from './ClinicalExperiences';
+import type { VideoView } from '@/hooks/useVideos';
 import styles from './ClinicalExperiences.module.css';
 
 /** Plays one video over the page. Nothing from the platform is loaded before this opens. */

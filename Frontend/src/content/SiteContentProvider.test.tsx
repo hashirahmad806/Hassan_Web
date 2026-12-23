@@ -11,7 +11,11 @@ vi.mock('@/store/preloaderStore', () => ({
     select ? select({ hasSeenIntro: true }) : { hasSeenIntro: true },
 }));
 
-const publish = (content: { home?: object | null; contact?: object | null }) =>
+const publish = (content: {
+  home?: object | null;
+  contact?: object | null;
+  contactPage?: object;
+}) =>
   vi
     .spyOn(sanityClient, 'fetch')
     .mockResolvedValue({ home: null, contact: null, ...content } as never);
@@ -37,7 +41,9 @@ describe('homepage content from the dashboard', () => {
         aboutParagraph1: 'I have looked after families since 2023.',
         bannerButton: 'Visit us',
         heroStats: [{ _key: 'a', value: '250', label: 'Patients', sub: 'Treated' }],
-        journeySteps: [{ _key: 'b', title: 'Say hello', description: 'We listen first.' }],
+      },
+      contactPage: {
+        visitSteps: [{ _key: 'b', title: 'Say hello', description: 'We listen first.' }],
       },
     });
     renderHome();
@@ -137,7 +143,7 @@ describe('homepage fields', () => {
     const form = readFileSync('../studio/schemas/homePage.ts', 'utf8');
     const inForm = [
       ...form.matchAll(
-        /^ {4}(?:photo|line|paragraph|numbers|titledItems|shortTexts|serviceCards)\(\s*'(\w+)'/gm,
+        /^ {4}(?:photo|line|paragraph|numbers|titledItems|shortTexts|serviceCards|concernList)\(\s*'(\w+)'/gm,
       ),
     ].map((match) => match[1]);
     expect(inForm.sort()).toEqual([...homeFields].sort());
