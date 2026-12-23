@@ -8,7 +8,7 @@ export function apiPlugin(): Plugin {
     configureServer(server) {
       server.middlewares.use('/api/video-cover', async (request, response) => {
         const { GET } = await server.ssrLoadModule(
-          path.resolve(server.config.root, '../api/video-cover.ts'),
+          path.resolve(server.config.root, 'api/video-cover.ts'),
         );
         const reply: Response = await GET(
           new Request(new URL(request.url ?? '', 'http://localhost')),

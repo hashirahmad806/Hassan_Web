@@ -22,7 +22,7 @@ two match.
 | Menu | Appears on | Notes |
 | --- | --- | --- |
 | Blog Articles | `/journal` and `/journal/<web address>` | Author is optional. A future publication date hides the article until then. |
-| Videos | `/gallery` | Paste an Instagram, YouTube, TikTok or Facebook link, or upload an MP4. Links from other websites open there. The newest is first, and visitors can open the rest with "Show more". A cover photo is optional: the best frame of an MP4 is picked in the dashboard (`components/AutoCoverInput.tsx`), and covers of links come from the platform (`api/video-cover.ts`). |
+| Videos | `/gallery` | Paste an Instagram, YouTube, TikTok or Facebook link, or upload an MP4. Links from other websites open there. The newest is first, and visitors can open the rest with "Show more". A cover photo is optional: the best frame of an MP4 is picked in the dashboard (`components/AutoCoverInput.tsx`), and covers of links come from the platform (`Frontend/api/video-cover.ts`). |
 | Before & After Cases | `/gallery` | Both photos are required. |
 | Patient Reviews | `/gallery` | Hidden until the first review is published. |
 | Research | `/research` | Publications, posts/talks/news, and degrees and awards. **Fill in details** reads a paper's DOI from Crossref. |

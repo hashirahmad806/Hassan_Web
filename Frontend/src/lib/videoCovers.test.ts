@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { GET } from '../../../api/video-cover';
+import { GET } from '../../api/video-cover';
 import { scoreFrame } from '../../../studio/lib/bestFrame';
 
 const ask = (link: string) =>
