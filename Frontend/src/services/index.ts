@@ -1,1 +1,1 @@
-export { apiClient, endpoints, submitAppointment, fetchServices } from './api';
+export { apiClient, endpoints, fetchServices } from './api';

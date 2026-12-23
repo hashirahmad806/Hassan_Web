@@ -1,12 +1,10 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import {
   CheckCircle,
-  AlertCircle,
-  Loader2,
   Lock,
   Sparkles,
   ShieldCheck,
@@ -14,21 +12,23 @@ import {
   Smile,
   Calendar,
   Clock,
-  ArrowRight,
+  Phone,
   MessageCircle,
   X,
 } from 'lucide-react';
 import { serviceOptions } from '@/content';
 import { useContact } from '@/content/SiteContentProvider';
-import { submitAppointment } from '@/services';
-import { formatWhatsAppLink } from '@/utils';
+import { formatPhoneLink, formatWhatsAppLink } from '@/utils';
 import type { AppointmentFormData } from '@/types';
 import styles from './ContactForm.module.css';
 
 const appointmentSchema = z.object({
   firstName: z.string().min(2, 'First name is required'),
   lastName: z.string().min(2, 'Last name is required'),
-  email: z.string().email('Valid email is required'),
+  email: z
+    .string()
+    .email('Check this email address, or leave it empty')
+    .or(z.literal('')),
   phone: z.string().min(10, 'Valid phone number is required'),
   service: z.string().min(1, 'Please select an aesthetic service'),
   preferredDate: z.string().min(1, 'Preferred date is required'),
@@ -50,13 +50,43 @@ const FEATURED_PROCEDURES: ProcedureOption[] = [
   { id: 'General Consultation', label: 'Comprehensive Evaluation', category: 'Diagnostic' },
 ];
 
+/** The booking request as the patient sends it to the clinic. */
+function toMessage(data: AppointmentFormData): string {
+  const date = new Date(`${data.preferredDate}T00:00:00`).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  });
+  return [
+    'Hello Dr. Hassan, I would like to book a consultation.',
+    '',
+    `Name: ${data.firstName} ${data.lastName}`,
+    `Phone: ${data.phone}`,
+    data.email ? `Email: ${data.email}` : false,
+    `Treatment: ${data.service}`,
+    `Preferred date: ${date}`,
+    data.message ? `Message: ${data.message}` : false,
+  ]
+    .filter((line) => line !== false)
+    .join('\n');
+}
+
 /**
  * Ultra-Luxury Architectural Consultation Form
  * Conforms to the Aura Medical Aesthetic design system (champagne gold, Playfair Display, Inter).
  */
 export function ContactForm() {
   const siteConfig = useContact();
-  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
+  /** WhatsApp link holding the finished request. Only the patient can send it. */
+  const [requestLink, setRequestLink] = useState('');
+  const lastStepRef = useRef<HTMLDivElement>(null);
+
+  // The form is much taller than the last step, which would otherwise end up off the screen
+  useEffect(() => {
+    if (!requestLink) return;
+    lastStepRef.current?.focus({ preventScroll: true });
+    lastStepRef.current?.scrollIntoView?.({ block: 'center' });
+  }, [requestLink]);
   const [searchParams, setSearchParams] = useSearchParams();
 
   const caseId = searchParams.get('case') || '';
@@ -93,13 +123,13 @@ export function ContactForm() {
   const {
     register,
     handleSubmit,
-    reset,
     setValue,
     watch,
-    formState: { errors, isSubmitting },
+    formState: { errors },
   } = useForm<AppointmentFormData>({
     resolver: zodResolver(appointmentSchema),
     defaultValues: {
+      email: '',
       service: matchedService || FEATURED_PROCEDURES[0].id,
       message: defaultMsg,
     },
@@ -118,15 +148,11 @@ export function ContactForm() {
     return today.toISOString().split('T')[0];
   }, []);
 
-  const onSubmit = async (data: AppointmentFormData) => {
-    try {
-      setSubmitStatus('idle');
-      await submitAppointment(data);
-      setSubmitStatus('success');
-      reset();
-    } catch {
-      setSubmitStatus('error');
-    }
+  const onSubmit = (data: AppointmentFormData) => {
+    const link = formatWhatsAppLink(siteConfig.whatsapp, toMessage(data));
+    const whatsAppWindow = window.open(link, '_blank');
+    if (whatsAppWindow) whatsAppWindow.opener = null;
+    setRequestLink(link);
   };
 
   const renderProcedureIcon = (category: string) => {
@@ -144,40 +170,49 @@ export function ContactForm() {
     }
   };
 
-  if (submitStatus === 'success') {
+  if (requestLink) {
     return (
-      <div className={styles.successCard}>
+      <div
+        ref={lastStepRef}
+        tabIndex={-1}
+        role="status"
+        className={`${styles.successCard} outline-none`}
+      >
         <div className={styles.successMedal}>
-          <CheckCircle size={36} strokeWidth={1.75} />
+          <MessageCircle size={36} strokeWidth={1.75} aria-hidden="true" />
         </div>
-        <span className="mb-2 font-label-caps text-[11px] uppercase tracking-[0.2em] text-gold-accent">
-          Admission Request Received
-        </span>
         <h3 className="mb-3 font-display-lg text-2xl text-charcoal-text md:text-3xl">
-          Thank You for Your Trust
+          Last step: press send in WhatsApp
         </h3>
-        <p className="mb-8 max-w-md font-body-md text-sm leading-relaxed text-on-surface-variant">
-          Your private consultation request has been lodged directly with Dr. Hassan Salman&apos;s surgical
-          coordinator. We will contact you within 24 hours to finalize your appointment time.
+        <p className="mb-8 max-w-md font-body-md text-base leading-relaxed text-on-surface-variant">
+          Your request is written and ready. The clinic gets it only after you press send. If
+          WhatsApp did not open, use the button below.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-4">
           <a
-            href={formatWhatsAppLink(siteConfig.whatsapp, 'Hello Dr. Hassan, I recently submitted a consultation request.')}
+            href={requestLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-emerald-300 bg-emerald-50 px-6 py-3 font-label-button text-xs uppercase tracking-wider text-emerald-800 transition-colors hover:bg-emerald-100"
+            className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-emerald-700 px-7 text-base font-medium text-white transition-colors hover:bg-emerald-800"
           >
-            <MessageCircle size={16} className="text-emerald-600" />
-            <span>Instant WhatsApp Confirmation</span>
+            <MessageCircle size={18} aria-hidden="true" />
+            <span>Open WhatsApp</span>
           </a>
           <button
             type="button"
-            onClick={() => setSubmitStatus('idle')}
-            className="rounded-full border border-outline-variant/60 px-6 py-3 font-label-caps text-[11px] uppercase tracking-widest text-on-surface-variant transition-colors hover:border-primary hover:text-primary"
+            onClick={() => setRequestLink('')}
+            className="min-h-[48px] rounded-full border border-outline-variant px-6 text-base text-on-surface-variant transition-colors hover:border-primary hover:text-primary"
           >
-            Book Another Slot
+            Change my details
           </button>
         </div>
+        <a
+          href={formatPhoneLink(siteConfig.phone)}
+          className="mt-6 inline-flex min-h-[44px] items-center gap-2 text-sm text-primary underline underline-offset-4"
+        >
+          <Phone size={15} aria-hidden="true" />
+          <span>No WhatsApp? Call {siteConfig.phone}</span>
+        </a>
       </div>
     );
   }
@@ -211,7 +246,7 @@ export function ContactForm() {
           Reserve Your <span className="italic text-primary font-normal">Private Consultation</span>
         </h2>
         <p className="mt-1.5 font-body-md text-sm text-on-surface-variant">
-          Complete the intake blueprint below. Dr. Hassan&apos;s team will confirm your confidential session within 24 hours.
+          Fill in your details and WhatsApp opens with your request already written. You just press send.
         </p>
       </div>
 
@@ -295,7 +330,7 @@ export function ContactForm() {
 
               <div>
                 <label htmlFor="email" className="mb-1.5 block font-body-sm text-xs font-medium text-on-surface-variant">
-                  Email Address <span className="text-error">*</span>
+                  Email Address <span className="text-muted-silver">(optional)</span>
                 </label>
                 <input
                   id="email"
@@ -425,6 +460,7 @@ export function ContactForm() {
             </div>
             <textarea
               id="message"
+              aria-label="Aesthetic Aspirations and Clinical Goals (optional)"
               rows={4}
               placeholder="Describe your ideal smile aspirations, previous dental restorations, or any questions for Dr. Hassan Salman..."
               className={styles.inputField}
@@ -434,35 +470,13 @@ export function ContactForm() {
 
           {/* ── SUBMISSION ACTIONS & PRIVACY ─────────────────────── */}
           <div className="space-y-4 pt-2">
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className={styles.submitBtn}
-            >
-              {isSubmitting ? (
-                <>
-                  <Loader2 size={18} className="animate-spin" aria-hidden="true" />
-                  <span>Submitting Confidential Request...</span>
-                </>
-              ) : (
-                <>
-                  <span>Request Private Consultation</span>
-                  <ArrowRight size={16} />
-                </>
-              )}
+            <button type="submit" className={styles.submitBtn}>
+              <MessageCircle size={18} aria-hidden="true" />
+              <span>Continue on WhatsApp</span>
             </button>
-
-            {submitStatus === 'error' && (
-              <div
-                className="flex items-center gap-2.5 rounded-xl border border-red-200 bg-red-50 p-4 text-red-900"
-                role="alert"
-              >
-                <AlertCircle size={18} className="shrink-0 text-red-600" />
-                <p className="text-xs">
-                  We were unable to submit your request at this moment. Please reach out via WhatsApp or call us directly.
-                </p>
-              </div>
-            )}
+            <p className="text-center text-sm text-on-surface-variant">
+              Nothing is sent until you press send in WhatsApp.
+            </p>
 
             {/* Strict Doctor-Patient Privilege Seal */}
             <div className="flex flex-wrap items-center justify-center gap-4 text-center text-xs text-on-surface-variant/75 pt-2">
