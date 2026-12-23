@@ -315,19 +315,17 @@ const contactPage = {
   visitHeading: 'What to Expect at Your Visit',
   visitSteps: [
     {
-      title: 'Facial & Smile Digital Mapping',
-      description:
-        'Ultra-high-definition photographic protocol & facial symmetry scan to analyze your unique anatomical proportions.',
+      title: 'A check-up',
+      description: 'Dr. Hassan looks at your teeth and gums and asks what is bothering you.',
     },
     {
-      title: '3D Biomimetic Smile Simulation',
+      title: 'A talk about your options',
       description:
-        'Preview and fine-tune your potential veneer or restorative smile design before any clinical procedure commences.',
+        'He explains what he found and which treatments could help. You can ask anything.',
     },
     {
-      title: 'Bespoke Surgical Blueprint',
-      description:
-        'Comprehensive treatment plan, transparent investment breakdown, and unhurried consultation directly with Dr. Hassan.',
+      title: 'A clear plan',
+      description: 'You hear the steps and the cost before you decide on any treatment.',
     },
   ] as TextItem[],
   // Empty until the doctor adds the words of a real patient

@@ -58,12 +58,12 @@ describe('ContactPage', () => {
     expect(screen.getByText(/Surgery Reception Call/i)).toBeInTheDocument();
   });
 
-  it('renders the 3-step consultation process expectation cards', () => {
+  it('explains the first visit in three plain steps', () => {
     renderContactPage();
     expect(screen.getByText(/What to Expect at Your Visit/i)).toBeInTheDocument();
-    expect(screen.getByText(/Facial & Smile Digital Mapping/i)).toBeInTheDocument();
-    expect(screen.getByText(/3D Biomimetic Smile Simulation/i)).toBeInTheDocument();
-    expect(screen.getByText(/Bespoke Surgical Blueprint/i)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'A check-up' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'A talk about your options' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'A clear plan' })).toBeInTheDocument();
   });
 
   it('shows where the clinic is', () => {
