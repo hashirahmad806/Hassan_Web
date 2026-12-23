@@ -33,7 +33,7 @@ describe('every page can be used by everyone', () => {
 
     // Claims about the clinic that the doctor has not confirmed
     expect(container).not.toHaveTextContent(
-      /\b3D\b|microscope|layered by hand|hand-layered|autoclave|hospital-grade/i,
+      /\b3D\b|microscope|layered by hand|hand-layered|autoclave|hospital-grade|mentoring|legacy of|clinical excellence/i,
     );
 
     const page = pageMeta.find((item) => item.path === path);

@@ -115,7 +115,7 @@ export function ClinicalExperiences() {
       className={styles.section}
       aria-labelledby="clinical-experiences-heading"
     >
-      <div className={styles.container}>
+      <div className="container-main">
         <header className={styles.header}>
           <div>
             <p className={styles.label} {...edit('reelsLabel')}>

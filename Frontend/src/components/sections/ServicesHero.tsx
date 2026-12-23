@@ -18,9 +18,9 @@ export function ServicesHero() {
       heading={{ text: content.heroHeading, edit: edit('heroHeading') }}
       accent={{ text: content.heroHeadingAccent, edit: edit('heroHeadingAccent') }}
       text={{ text: content.heroText, edit: edit('heroText') }}
-      media={{ video, photo }}
+      media={{ video, photo, narrow: true }}
     >
-      <div className="mt-8 flex flex-col gap-3 md:flex-row">
+      <div className="mt-8 flex flex-col gap-3 md:flex-row md:flex-wrap">
         <Link to="/contact" className={buttonVariants({ variant: 'gold' })}>
           Book Consultation
         </Link>

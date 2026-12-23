@@ -32,7 +32,7 @@ const show = async (Page: ComponentType, saved: object | null) => {
 describe('page content from the dashboard', () => {
   it('shows the About sections only once the doctor has filled them in', async () => {
     const { unmount } = await show(AboutPage, null);
-    expect(screen.getByText(builtInPages.aboutPage.heading)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: builtInPages.aboutPage.heading })).toBeInTheDocument();
     expect(screen.queryByText('Education & training')).toBeNull();
     expect(screen.queryByText('My journey')).toBeNull();
     unmount();
@@ -45,7 +45,7 @@ describe('page content from the dashboard', () => {
         journey: [{ _key: 'j', year: '2023', title: 'First clinic', description: 'We opened.' }],
       },
     });
-    expect(screen.getByText('Hello, I am Hassan')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Hello, I am Hassan' })).toBeInTheDocument();
     expect(screen.getByAltText('In the clinic')).toHaveAttribute(
       'src',
       expect.stringContaining('abc123'),
@@ -102,7 +102,7 @@ describe('page content from the dashboard', () => {
         ],
       },
     });
-    const photo = screen.getByText('Implants by Hassan').closest('a')?.querySelector('img');
+    const photo = screen.getByText('Implants by Hassan').closest('figure')?.querySelector('img');
     expect(photo).toHaveAttribute('src', expect.stringContaining('proto_case4'));
     expect(screen.queryByText('Added without a photo')).toBeNull();
   });

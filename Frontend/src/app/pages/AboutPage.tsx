@@ -1,27 +1,24 @@
-import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Skeleton } from 'boneyard-js/react';
-import { Award, BookOpen, GraduationCap, ArrowRight } from 'lucide-react';
-
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useGSAP } from '@gsap/react';
+import { ArrowRight, ArrowUpRight, BookOpen, GraduationCap } from 'lucide-react';
 import { Header, Footer, MobileStickyActions, PageWrapper } from '@/components/layout';
 import { LocationSection } from '@/components/sections';
-import { buttonVariants, EditHint } from '@/components/ui';
+import { PageHero } from '@/components/sections/PageHero';
+import { buttonVariants, EditHint, SectionHeading } from '@/components/ui';
 import { editPage, itemPath } from '@/content/editFields';
+import { builtInPapers } from '@/content/scholarlyContent';
 import { usePage } from '@/content/SiteContentProvider';
+import { useResearch } from '@/hooks/useResearch';
+import { isWebAddress } from '@/lib/research';
 import { urlForImage } from '@/lib/sanity/image';
 
-import drHassanFounderImg from '@/assets/images/real/dr_hassan_founder_real.jpg';
-import philosophyOrchidImg from '@/assets/images/real/philosophy_orchid.jpg';
-
-gsap.registerPlugin(ScrollTrigger);
+import doctorPhoto from '@/assets/images/real/dr_hassan_founder_real.jpg';
+import talkingPhoto from '@/assets/images/real/dr_hassan_talking.webp';
 
 const edit = editPage('aboutPage');
 
 /**
- * Full About Page — Dr. Hassan Expert Profile & Achievements.
+ * Who Dr. Hassan is, how he works, his career and his research.
  */
 export default function AboutPage() {
   const content = usePage('aboutPage');
@@ -42,135 +39,96 @@ export default function AboutPage() {
       hint: 'Your memberships appear here. Click to add the first one.',
     },
   ] as const;
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useGSAP(
-    () => {
-      const sections = gsap.utils.toArray('.animate-section') as HTMLElement[];
-
-      sections.forEach((section) => {
-        gsap.fromTo(
-          section,
-          { opacity: 0, y: 40 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 1,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: section,
-              start: 'top 85%',
-              toggleActions: 'play none none reverse',
-            },
-          },
-        );
-      });
-
-      const staggers = gsap.utils.toArray('.animate-stagger-container') as HTMLElement[];
-      staggers.forEach((container) => {
-        const items = container.querySelectorAll('.animate-stagger-item');
-        gsap.fromTo(
-          items,
-          { opacity: 0, y: 30 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.8,
-            stagger: 0.15,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: container,
-              start: 'top 85%',
-              toggleActions: 'play none none reverse',
-            },
-          },
-        );
-      });
-    },
-    { scope: containerRef },
-  );
+  const research = useResearch();
+  const papers = (research?.papers ?? builtInPapers).slice(0, 3);
 
   return (
     <Skeleton name="about" loading={false}>
       <PageWrapper>
         <Header />
-        <main className="w-full pt-24" ref={containerRef}>
-          {/* Hero Section */}
-          <section id="meet-dr-hassan" className="container-main py-16 md:py-24 animate-section">
-            <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-12">
-              <div className="z-10 md:col-span-5">
-                <span
-                  className="mb-4 inline-block font-body-md text-base text-gold-deep"
-                  {...edit('label')}
-                >
-                  {content.label}
-                </span>
-                <h1
-                  className="mb-6 font-display-lg text-headline-lg-mobile text-primary md:text-display-lg"
-                  {...edit('heading')}
-                >
-                  {content.heading}
-                </h1>
-                <p
-                  className="mb-6 font-body-lg text-body-lg text-on-surface-variant"
-                  {...edit('paragraph1')}
-                >
-                  {content.paragraph1}
-                </p>
-                <p
-                  className="font-body-md text-body-md text-on-surface-variant"
-                  {...edit('paragraph2')}
-                >
-                  {content.paragraph2}
-                </p>
-              </div>
-              <div
-                className="relative h-[450px] overflow-hidden rounded-2xl border border-outline-variant/30 shadow-xl md:col-span-7 md:h-[600px]"
-                {...edit('photo')}
+        <main>
+          <div id="meet-dr-hassan">
+            <PageHero
+              label={{ text: content.label, edit: edit('label') }}
+              heading={{ text: content.heading, edit: edit('heading') }}
+              text={{ text: content.paragraph1, edit: edit('paragraph1') }}
+              portrait={{
+                src: photo
+                  ? urlForImage(photo).width(1100).height(1100).fit('crop').url()
+                  : doctorPhoto,
+                alt: photo?.alt || 'Dr. Hassan in his clinic',
+                edit: edit('photo'),
+              }}
+            >
+              <p
+                className="mt-4 max-w-xl font-body-md text-[17px] leading-relaxed text-cream/90 md:text-lg"
+                {...edit('paragraph2')}
               >
-                <img
-                  src={
-                    photo
-                      ? urlForImage(photo).width(1100).height(900).fit('crop').url()
-                      : drHassanFounderImg
-                  }
-                  alt={photo?.alt || 'Dr. Hassan in his clinic'}
-                  className="h-full w-full object-cover object-center transition-transform duration-1000 hover:scale-105"
+                {content.paragraph2}
+              </p>
+              <div className="mt-8 flex flex-col gap-3 md:flex-row">
+                <Link to="/contact" className={buttonVariants({ variant: 'gold' })}>
+                  Book Consultation
+                </Link>
+                <a href="#research" className={buttonVariants({ variant: 'outlineDark' })}>
+                  See his research
+                </a>
+              </div>
+            </PageHero>
+          </div>
+
+          <section className="bg-surface py-16 md:py-24">
+            <div className="container-main grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+              <img
+                src={
+                  philosophyPhoto
+                    ? urlForImage(philosophyPhoto).width(1000).height(840).fit('crop').url()
+                    : talkingPhoto
+                }
+                alt={
+                  philosophyPhoto ? (philosophyPhoto.alt ?? '') : 'Dr. Hassan talking in the clinic'
+                }
+                loading="lazy"
+                className="aspect-[6/5] w-full rounded-2xl object-cover lg:col-span-6"
+                {...edit('philosophyPhoto')}
+              />
+              <div className="lg:col-span-6">
+                <SectionHeading
+                  label={content.philosophyLabel}
+                  heading={content.philosophyHeading}
+                  description={content.philosophyParagraph1}
+                  labelEdit={edit('philosophyLabel')}
+                  headingEdit={edit('philosophyHeading')}
+                  descriptionEdit={edit('philosophyParagraph1')}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+                <p
+                  className="mt-4 max-w-2xl font-body-md text-[17px] leading-relaxed text-on-surface-variant"
+                  {...edit('philosophyParagraph2')}
+                >
+                  {content.philosophyParagraph2}
+                </p>
               </div>
             </div>
           </section>
 
           {/* Distinctions Section */}
           {distinctions.length > 0 && (
-            <section className="container-main py-16 md:py-24 animate-section">
-              <div className="mb-16 text-center">
-                <h2
-                  className="mb-4 font-headline-lg text-headline-lg-mobile tracking-tight text-primary md:text-headline-lg"
-                  {...edit('distinctionsHeading')}
-                >
-                  {content.distinctionsHeading}
-                </h2>
-                <div className="mx-auto h-[2px] w-16 bg-gold-accent" />
-              </div>
-              <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4 animate-stagger-container">
+            <section className="container-main py-16 md:py-24">
+              <SectionHeading
+                heading={content.distinctionsHeading}
+                headingEdit={edit('distinctionsHeading')}
+              />
+              <div className="mt-12 grid gap-10 md:grid-cols-2 lg:grid-cols-4">
                 {distinctions.map((item, index) => (
-                  <div
-                    key={item._key ?? index}
-                    className="animate-stagger-item rounded-xl border border-outline-variant/30 bg-surface-container-low p-8 text-center shadow-sm"
-                  >
-                    <div className="mb-4 flex justify-center text-gold-deep">
-                      <Award size={36} aria-hidden="true" />
-                    </div>
+                  <div key={item._key ?? index} className="border-t-2 border-gold-accent pt-5">
                     <h3
-                      className="mb-2 font-headline-md text-lg font-semibold text-on-surface"
+                      className="font-headline-md text-2xl text-charcoal-text"
                       {...edit(itemPath('distinctions', item, 'title'))}
                     >
                       {item.title}
                     </h3>
                     <p
-                      className="font-body-md text-base text-on-surface-variant"
+                      className="mt-3 font-body-md text-base leading-relaxed text-on-surface-variant"
                       {...edit(itemPath('distinctions', item, 'description'))}
                     >
                       {item.description}
@@ -189,31 +147,25 @@ export default function AboutPage() {
 
           {/* Journey Section */}
           {journey.length > 0 && (
-            <section className="bg-surface-container-low py-16 md:py-24 animate-section">
+            <section className="bg-surface-container-low py-16 md:py-24">
               <div className="container-main">
-                <div className="mb-16 text-center">
-                  <h2
-                    className="mb-4 font-headline-lg text-headline-lg-mobile tracking-tight text-primary md:text-headline-lg"
-                    {...edit('journeyHeading')}
-                  >
-                    {content.journeyHeading}
-                  </h2>
-                  <p
-                    className="mx-auto max-w-2xl font-body-md text-on-surface-variant"
-                    {...edit('journeyText')}
-                  >
-                    {content.journeyText}
-                  </p>
-                </div>
+                <SectionHeading
+                  align="center"
+                  className="mb-16"
+                  heading={content.journeyHeading}
+                  description={content.journeyText}
+                  headingEdit={edit('journeyHeading')}
+                  descriptionEdit={edit('journeyText')}
+                />
                 <div className="relative mx-auto max-w-4xl">
                   <div className="absolute left-1/2 hidden h-full w-[2px] -translate-x-1/2 bg-gradient-to-b from-gold-accent/20 via-gold-accent to-gold-accent/20 md:block" />
-                  <div className="space-y-12 animate-stagger-container">
+                  <div className="space-y-12">
                     {journey.map((event, index) => {
                       const isLeft = index % 2 === 0;
                       return (
                         <div
                           key={event._key ?? index}
-                          className={`animate-stagger-item relative w-full text-center md:w-1/2 ${
+                          className={`relative w-full text-center md:w-1/2 ${
                             isLeft ? 'md:pr-12 md:text-right' : 'md:ml-auto md:pl-12 md:text-left'
                           }`}
                         >
@@ -257,17 +209,14 @@ export default function AboutPage() {
           )}
 
           {/* Credentials Section */}
-          <section id="credentials" className="container-main py-16 md:py-24 animate-section">
+          <div id="credentials" className="container-main">
             {education.length + memberships.length > 0 && (
-              <div className="grid grid-cols-1 gap-12 md:grid-cols-2 animate-stagger-container">
+              <div className="grid gap-12 py-16 md:grid-cols-2 md:py-24">
                 {credentials.map(
                   ({ list, items, headingField, Icon }) =>
                     items.length > 0 && (
-                      <div
-                        key={list}
-                        className="animate-stagger-item rounded-2xl border border-outline-variant/30 bg-surface-container-highest p-8 md:p-12"
-                      >
-                        <h2 className="mb-6 flex items-center gap-3 font-display-lg text-2xl text-primary">
+                      <div key={list} className="border-t-2 border-gold-accent pt-6">
+                        <h2 className="mb-6 flex items-center gap-3 font-headline-lg text-[28px] text-charcoal-text">
                           <Icon className="text-gold-deep" size={28} aria-hidden="true" />
                           <span {...edit(headingField)}>{content[headingField]}</span>
                         </h2>
@@ -305,87 +254,58 @@ export default function AboutPage() {
                   </EditHint>
                 ),
             )}
+          </div>
 
-            {/* Academic & Research Spotlight Callout */}
-            <div className="mt-8 rounded-2xl border border-gold-accent/40 bg-gradient-to-r from-surface-container to-surface-container-highest p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
-              <div className="space-y-1 text-center md:text-left">
-                <span className="inline-flex items-center gap-2 font-body-md text-base text-gold-deep">
-                  <Award size={18} aria-hidden="true" /> Research
-                </span>
-                <h2
-                  className="font-display-lg text-xl md:text-2xl text-primary"
-                  {...edit('researchHeading')}
-                >
-                  {content.researchHeading}
-                </h2>
-                <p
-                  className="font-body-md text-base text-on-surface-variant max-w-xl"
-                  {...edit('researchText')}
-                >
-                  {content.researchText}
-                </p>
-              </div>
-              <Link
-                to="/research"
-                className={buttonVariants({ className: 'whitespace-nowrap' })}
-              >
-                See the research
-                <ArrowRight size={18} aria-hidden="true" />
-              </Link>
-            </div>
-          </section>
-
-          {/* Philosophy Section */}
-          <section className="bg-night py-16 text-inverse-on-surface md:py-24 animate-section">
-            <div className="container-main grid grid-cols-1 items-center gap-16 md:grid-cols-2">
-              <div className="space-y-6">
-                <span
-                  className="inline-block font-body-md text-base text-gold-accent"
-                  {...edit('philosophyLabel')}
-                >
-                  {content.philosophyLabel}
-                </span>
-                <h2
-                  className="font-display-lg text-headline-lg-mobile tracking-tight text-on-primary md:text-headline-lg"
-                  {...edit('philosophyHeading')}
-                >
-                  {content.philosophyHeading}
-                </h2>
-                <p
-                  className="font-body-lg text-body-lg font-light leading-relaxed text-inverse-on-surface/80"
-                  {...edit('philosophyParagraph1')}
-                >
-                  {content.philosophyParagraph1}
-                </p>
-                <p
-                  className="font-body-md text-body-md font-light leading-relaxed text-inverse-on-surface/80"
-                  {...edit('philosophyParagraph2')}
-                >
-                  {content.philosophyParagraph2}
-                </p>
-                <div className="pt-4 font-display-lg text-3xl text-gold-accent/80 italic">
-                  Dr. Hassan
-                </div>
-              </div>
-              <div
-                className="relative h-[350px] overflow-hidden rounded-xl md:h-[450px]"
-                {...edit('philosophyPhoto')}
-              >
-                <img
-                  src={
-                    philosophyPhoto
-                      ? urlForImage(philosophyPhoto).width(1000).height(750).fit('crop').url()
-                      : philosophyOrchidImg
-                  }
-                  alt={philosophyPhoto?.alt ?? ''}
-                  className="h-full w-full object-cover opacity-90 transition-transform duration-700 hover:scale-105"
+          <section id="research" className="bg-sand py-16 md:py-24">
+            <div className="container-main grid gap-10 lg:grid-cols-3 lg:gap-16">
+              <div>
+                <SectionHeading
+                  heading={content.researchHeading}
+                  description={content.researchText}
+                  headingEdit={edit('researchHeading')}
+                  descriptionEdit={edit('researchText')}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-night to-transparent" />
+                <Link to="/research" className={buttonVariants({ className: 'mt-8' })}>
+                  See all research
+                  <ArrowRight size={18} aria-hidden="true" />
+                </Link>
               </div>
+              <ul className="divide-y divide-gold-deep/25 border-y border-gold-deep/25 lg:col-span-2">
+                {papers.map((paper) => (
+                  <li
+                    key={paper._id ?? paper.title}
+                    className="grid gap-2 py-7 md:grid-cols-[6rem_1fr] md:gap-6"
+                  >
+                    <p className="font-headline-md text-2xl text-gold-deep">{paper.year}</p>
+                    <div className="font-body-md text-base text-on-surface-variant">
+                      <h3 className="font-headline-md text-xl leading-snug text-charcoal-text md:text-2xl">
+                        {paper.title}
+                      </h3>
+                      {paper.journal && <p className="mt-2 italic">{paper.journal}</p>}
+                      {isWebAddress(paper.link) && (
+                        <a
+                          href={paper.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Read the paper: ${paper.title}`}
+                          className={buttonVariants({
+                            variant: 'link',
+                            size: 'text',
+                            className: 'mt-2',
+                          })}
+                        >
+                          Read the paper
+                          <ArrowUpRight size={18} aria-hidden="true" />
+                        </a>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ul>
             </div>
           </section>
 
-          {/* Clinic Sanctuary & Location Section */}
+          {/* Address, opening hours and phone */}
           <LocationSection id="clinic" />
         </main>
         <Footer />

@@ -1,7 +1,9 @@
 import type { ReactNode } from 'react';
 import { motion } from 'motion/react';
+import { MaskedWords } from '@/components/ui';
 import { useMediaQuery } from '@/hooks';
 import type { EditAttribute } from '@/lib/sanity/dashboard';
+import { HeroVideo } from './HeroVideo';
 
 interface Words {
   text: string;
@@ -15,80 +17,112 @@ interface PageHeroProps {
   /** Second part of the heading, in gold. */
   accent?: Words;
   text: Words;
-  /** A silent background video, and the photo shown before it plays and on phones. */
-  media?: { video: string; photo: string };
+  /**
+   * A silent video behind the section, and the photo shown before it plays and on phones.
+   * `narrow` is for tall videos: they fill the right side and fade out, so they are not cut too close.
+   */
+  media?: { video: string; photo: string; narrow?: boolean };
+  /** A photo on the right half, as on the homepage. */
+  portrait?: { src: string; alt: string; edit?: EditAttribute };
   children?: ReactNode;
 }
 
-/** The dark top of every page except the homepage and About. */
-export function PageHero({ label, heading, accent, text, media, children }: PageHeroProps) {
-  // Phones, and visitors who asked for less movement, get the photo and never download the video
-  const canPlay = useMediaQuery('(min-width: 1024px) and (prefers-reduced-motion: no-preference)');
-  const mediaClass = 'absolute inset-0 h-full w-full object-cover';
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+/** The dark top of every page except the homepage, which has its own. */
+export function PageHero({
+  label,
+  heading,
+  accent,
+  text,
+  media,
+  portrait,
+  children,
+}: PageHeroProps) {
+  // Phones get the photo and never download the video
+  const isLarge = useMediaQuery('(min-width: 1024px)');
+  const hasPicture = Boolean(media || portrait);
+  const pictureClass = 'absolute inset-0 h-full w-full object-cover';
 
   return (
     <section
-      className={`relative flex flex-col overflow-hidden bg-night pt-24 text-cream ${
-        media ? 'lg:min-h-[620px]' : ''
+      className={`relative isolate flex flex-col overflow-hidden bg-night pt-24 text-cream ${
+        hasPicture ? 'lg:min-h-[min(86vh,760px)]' : ''
       }`}
     >
       <div
-        className={`container-main relative z-10 my-auto w-full ${
-          media ? 'py-10 lg:py-20' : 'pb-14 pt-10 lg:pb-20 lg:pt-16'
+        className={`container-main pointer-events-none relative z-10 w-full ${
+          hasPicture ? 'py-10 lg:my-auto lg:py-20' : 'my-auto pb-14 pt-10 lg:pb-20 lg:pt-16'
         }`}
       >
-        <motion.div
-          className={media ? 'lg:w-[46%]' : 'max-w-4xl'}
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        >
+        <div className={`pointer-events-auto ${
+            media ? 'lg:w-1/2' : portrait ? 'lg:w-[46%]' : 'max-w-4xl'
+          }`}>
           {label?.text && (
             <p className="mb-4 font-body-md text-base text-gold-accent" {...label.edit}>
               {label.text}
             </p>
           )}
-          <h1 className="text-balance font-headline-lg text-[clamp(38px,4.7vw,68px)] font-medium leading-[1.1] tracking-[-0.015em]">
-            <span {...heading.edit}>{heading.text}</span>
+          <h1 className="font-headline-lg text-[clamp(38px,5vw,74px)] font-medium leading-[1.1] tracking-[-0.015em]">
+            <MaskedWords text={heading.text} edit={heading.edit} baseDelay={0.1} />
             {accent?.text && (
               <>
                 {' '}
-                <em className="text-gold-accent" {...accent.edit}>
-                  {accent.text}
-                </em>
+                <MaskedWords
+                  text={accent.text}
+                  edit={accent.edit}
+                  baseDelay={0.25}
+                  className="block italic text-gold-accent"
+                />
               </>
             )}
           </h1>
-          <p
-            className="mt-6 max-w-xl font-body-md text-[17px] leading-relaxed text-outline-variant md:text-lg"
-            {...text.edit}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: EASE, delay: 0.35 }}
           >
-            {text.text}
-          </p>
-          {children}
-        </motion.div>
+            <p
+              className="mt-6 max-w-xl font-body-md text-[17px] leading-relaxed text-cream/90 md:text-lg"
+              {...text.edit}
+            >
+              {text.text}
+            </p>
+            {children}
+          </motion.div>
+        </div>
       </div>
 
       {media && (
-        <div className="relative aspect-[4/3] w-full lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-1/2">
-          <img src={media.photo} alt="" className={mediaClass} />
-          {canPlay && (
-            <video
-              src={media.video}
-              poster={media.photo}
-              autoPlay
-              loop
-              muted
-              playsInline
-              aria-hidden="true"
-              tabIndex={-1}
-              className={mediaClass}
-            />
-          )}
-          {/* Blends the picture into the dark page, as on the homepage */}
+        <div
+          className={`relative aspect-[4/3] w-full lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto ${
+            media.narrow ? 'hero-fade-left lg:w-[72%]' : ''
+          }`}
+        >
+          <img src={media.photo} alt="" className={`${pictureClass} object-[70%_50%]`} />
+          {isLarge && <HeroVideo src={media.video} poster={media.photo} />}
+        </div>
+      )}
+      {media && (
+        <div
+          aria-hidden="true"
+          className="hero-veil pointer-events-none absolute -inset-px hidden lg:block"
+        />
+      )}
+
+      {portrait && (
+        <div
+          className="relative aspect-square w-full lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-1/2"
+          {...portrait.edit}
+        >
+          <img
+            src={portrait.src}
+            alt={portrait.alt}
+            className={`${pictureClass} object-[50%_20%]`}
+          />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-b from-night lg:-left-px via-transparent via-25% to-transparent lg:bg-gradient-to-r lg:from-night lg:via-night/40 lg:to-transparent"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-night via-transparent via-25% to-transparent lg:-left-px lg:bg-gradient-to-r lg:via-night/20 lg:via-40%"
           />
         </div>
       )}

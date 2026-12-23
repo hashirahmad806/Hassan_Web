@@ -101,3 +101,24 @@
   0%   { background-position: 200% 0; }
   100% { background-position: -200% 0; }
 }
+
+/* Lets a video on the right side melt into the dark page */
+@media (min-width: 1024px) {
+  .hero-fade-left {
+    mask-image: linear-gradient(to right, transparent, black 45%);
+  }
+}
+
+/* Keeps the words readable over a page's background video, and leaves the right side clear */
+.hero-veil {
+  background:
+    linear-gradient(to top, rgb(20 17 14 / 0.75) 0%, transparent 28%),
+    linear-gradient(
+      to right,
+      rgb(20 17 14 / 0.95) 0%,
+      rgb(20 17 14 / 0.9) 36%,
+      rgb(20 17 14 / 0.76) 52%,
+      rgb(20 17 14 / 0.25) 78%,
+      rgb(20 17 14 / 0.1) 100%
+    );
+}

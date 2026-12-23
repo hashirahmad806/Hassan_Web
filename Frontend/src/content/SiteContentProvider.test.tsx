@@ -29,7 +29,7 @@ const renderHome = () =>
     </MemoryRouter>,
   );
 
-const builtInHeading = '3 Years of Precision,';
+const builtInHeading = /^3 Years of Precision,/;
 
 afterEach(() => vi.useRealTimers());
 
@@ -47,7 +47,7 @@ describe('homepage content from the dashboard', () => {
       },
     });
     renderHome();
-    expect(await screen.findByLabelText('Gentle dentistry in Peshawar')).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: /^Gentle dentistry in Peshawar/ })).toBeInTheDocument();
     expect(screen.getByText('I have looked after families since 2023.')).toBeInTheDocument();
     expect(screen.getByText('Visit us')).toBeInTheDocument();
     expect(screen.getByText('250')).toBeInTheDocument();
@@ -71,13 +71,13 @@ describe('homepage content from the dashboard', () => {
     publish({ home: { heroHeading: '   ', heroStats: [], bannerHeading: 'New banner' } });
     renderHome();
     expect(await screen.findByText('New banner')).toBeInTheDocument();
-    expect(screen.getByLabelText(builtInHeading)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: builtInHeading })).toBeInTheDocument();
     expect(screen.getByText('3+ years')).toBeInTheDocument();
   });
 
   it('shows the built-in homepage when Sanity cannot be reached', async () => {
     renderHome();
-    expect(await screen.findByLabelText(builtInHeading)).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: builtInHeading })).toBeInTheDocument();
   });
 
   it('does not wait more than 1.5 seconds for Sanity', () => {
@@ -86,7 +86,7 @@ describe('homepage content from the dashboard', () => {
     renderHome();
     expect(screen.queryByLabelText(builtInHeading)).not.toBeInTheDocument();
     act(() => vi.advanceTimersByTime(1500));
-    expect(screen.getByLabelText(builtInHeading)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: builtInHeading })).toBeInTheDocument();
   });
 });
 

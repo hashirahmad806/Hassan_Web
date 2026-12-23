@@ -28,12 +28,12 @@ const noPhoto = null as SanityImage | null;
 
 const aboutPage = {
   photo: noPhoto,
-  label: 'Meet the Founder',
-  heading: 'A Legacy of Clinical Excellence.',
+  label: 'Your dentist in Peshawar',
+  heading: 'Meet Dr. Hassan',
   paragraph1:
-    'With dedicated clinical focus, Dr. Hassan has redefined aesthetic care, merging surgical precision with an artist’s touch to create transformative, natural results in a sanctuary of calm.',
+    'Dr. Hassan sees patients at ASH Aesthetics in GS Tower, Peshawar. He looks after everyday dental care, as well as treatments that change how a smile looks.',
   paragraph2:
-    'His unwavering commitment to continuous education keeps him at the forefront of medical advancements, while his passion for mentoring junior surgeons ensures a legacy of excellence for generations to come.',
+    'He also takes part in dental research, and his published papers are open for anyone to read.',
   // These lists stay empty, and hidden from visitors, until the doctor adds what he can prove
   distinctionsHeading: 'Professional distinctions',
   distinctions: [] as TextItem[],
@@ -44,15 +44,15 @@ const aboutPage = {
   education: [] as TextItem[],
   membershipsHeading: 'Memberships',
   memberships: [] as TextItem[],
-  researchHeading: 'Published Research',
+  researchHeading: 'Published research',
   researchText: 'Read the dental research papers Dr. Hassan has contributed to.',
   philosophyPhoto: noPhoto,
-  philosophyLabel: 'Philosophy',
-  philosophyHeading: 'Artistry Meets Medicine.',
+  philosophyLabel: 'How he works',
+  philosophyHeading: 'Healthy teeth first, then a natural smile',
   philosophyParagraph1:
-    "True aesthetic excellence is not found in dramatic alteration, but in the subtle refinement of one's natural architecture. Our philosophy is rooted in the belief that every treatment must be approached with the precision of a surgeon and the vision of an artist.",
+    'Every treatment starts with a close look at your teeth. Dr. Hassan removes as little healthy tooth as possible, and aims for a result that looks like your own teeth.',
   philosophyParagraph2:
-    'We eschew the sterile, clinical environments of the past, offering instead a restorative sanctuary. Here, advanced medical protocols are delivered within a space designed to calm the mind and elevate the spirit, ensuring that your journey is as refined as your results.',
+    'You hear the steps and the cost before you decide, and you can ask questions at any point.',
 };
 
 const servicesPage = {

@@ -9,7 +9,7 @@ import { builtInPapers } from '@/content/scholarlyContent';
 import { useContact, useHomeContent } from '@/content/SiteContentProvider';
 import { useResearch } from '@/hooks/useResearch';
 import { urlForImage } from '@/lib/sanity/image';
-import type { EditAttribute } from '@/lib/sanity/dashboard';
+import { MaskedWords } from '@/components/ui';
 import { formatPhoneLink } from '@/utils';
 import { usePreloaderStore } from '@/store/preloaderStore';
 import styles from './Hero.module.css';
@@ -18,50 +18,6 @@ import profileImg from '@/assets/images/real/dr_hassan_clinic_portrait.jpg';
 
 /* ── Constants ──────────────────────────────────────────────── */
 const EASE = [0.22, 1, 0.36, 1] as const;
-const EASE_OUT = [0.16, 1, 0.3, 1] as const;
-
-/* ── Word-mask animated text component ─────────────────────── */
-/**
- * Splits text into words and reveals each word by clipping it upward.
- * Classic luxury-brand "curtain reveal" effect.
- */
-function MaskedWords({
-  text,
-  className,
-  baseDelay = 0,
-  stagger = 0.09,
-  edit,
-}: {
-  text: string;
-  className?: string;
-  baseDelay?: number;
-  stagger?: number;
-  edit?: EditAttribute;
-}) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: '-10px' });
-
-  return (
-    <span ref={ref} className={className} aria-label={text} {...edit}>
-      {text.split(' ').map((word, i) => (
-        <span key={i} className={styles.wordClip}>
-          <motion.span
-            className={styles.wordInner}
-            initial={{ y: '110%', opacity: 0 }}
-            animate={inView ? { y: '0%', opacity: 1 } : undefined}
-            transition={{
-              duration: 0.75,
-              ease: EASE_OUT,
-              delay: baseDelay + i * stagger,
-            }}
-          >
-            {word}
-          </motion.span>
-        </span>
-      ))}
-    </span>
-  );
-}
 
 /** Simple character blur-in for subtitles */
 function FadeReveal({

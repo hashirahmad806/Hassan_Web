@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { MessageCircle, Phone, Star } from 'lucide-react';
 import { buttonVariants, EditHint, SectionHeading } from '@/components/ui';
 import { editPage, itemPath } from '@/content/editFields';
-import { useContact, usePage } from '@/content/SiteContentProvider';
+import { useContact, useHomeContent, usePage } from '@/content/SiteContentProvider';
 import { useSanityList } from '@/hooks/useSanityList';
 import { urlForImage } from '@/lib/sanity/image';
 import { editable } from '@/lib/sanity/dashboard';
@@ -14,6 +14,7 @@ import { useGalleryStore } from '@/store';
 import { formatPhoneLink, formatWhatsAppLink } from '@/utils';
 import { ClinicalExperiences } from './ClinicalExperiences';
 import { PhotoStrip } from './PhotoStrip';
+import doctorPhoto from '@/assets/images/real/dr_hassan_founder_real.jpg';
 
 const edit = editPage('galleryPage');
 
@@ -85,6 +86,7 @@ function toReviewView(review: SanityTestimonial): ReviewView {
 export function GalleryGrid() {
   const siteConfig = useContact();
   const content = usePage('galleryPage');
+  const home = useHomeContent();
   const { activeCategory, setActiveCategory } = useGalleryStore();
 
   const sanityCases = useSanityList<GalleryCase>(fetchSanityGalleryCases, galleryCasesQuery).filter(
@@ -313,57 +315,69 @@ export function GalleryGrid() {
       )}
 
       <section id="contact" className="bg-sand py-16 md:py-24" aria-labelledby="consultation-heading">
-        <div className="container-main">
-          <SectionHeading
-            id="consultation-heading"
-            label={content.bannerLabel}
-            heading={content.bannerHeading}
-            accent={content.bannerHeadingAccent}
-            description={content.bannerText}
-            labelEdit={edit('bannerLabel')}
-            headingEdit={edit('bannerHeading')}
-            accentEdit={edit('bannerHeadingAccent')}
-            descriptionEdit={edit('bannerText')}
-          />
-          <div className="mt-8 flex flex-col gap-3 md:flex-row md:flex-wrap">
-            <Link to="/contact" className={buttonVariants()}>
-              Book Consultation
-            </Link>
-            <a
-              href={formatWhatsAppLink(siteConfig.whatsapp, siteConfig.whatsappMessage)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={buttonVariants({ variant: 'secondary' })}
-            >
-              <MessageCircle size={18} aria-hidden="true" />
-              Message on WhatsApp
-            </a>
-            <a
-              href={formatPhoneLink(siteConfig.phone)}
-              className={buttonVariants({ variant: 'link' })}
-            >
-              <Phone size={18} aria-hidden="true" />
-              Call {siteConfig.phone}
-            </a>
+        <div className="container-main grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-7">
+            <SectionHeading
+              id="consultation-heading"
+              label={content.bannerLabel}
+              heading={content.bannerHeading}
+              accent={content.bannerHeadingAccent}
+              description={content.bannerText}
+              labelEdit={edit('bannerLabel')}
+              headingEdit={edit('bannerHeading')}
+              accentEdit={edit('bannerHeadingAccent')}
+              descriptionEdit={edit('bannerText')}
+            />
+            <div className="mt-8 flex flex-col gap-3 md:flex-row md:flex-wrap">
+              <Link to="/contact" className={buttonVariants()}>
+                Book Consultation
+              </Link>
+              <a
+                href={formatWhatsAppLink(siteConfig.whatsapp, siteConfig.whatsappMessage)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={buttonVariants({ variant: 'secondary' })}
+              >
+                <MessageCircle size={18} aria-hidden="true" />
+                Message on WhatsApp
+              </a>
+              <a
+                href={formatPhoneLink(siteConfig.phone)}
+                className={buttonVariants({ variant: 'link', className: 'md:px-2' })}
+              >
+                <Phone size={18} aria-hidden="true" />
+                Call {siteConfig.phone}
+              </a>
+            </div>
+            <ul className="mt-14 grid gap-10 md:grid-cols-2">
+              {content.bannerPoints.map((point, index) => (
+                <li key={point._key ?? index} className="border-t border-gold-deep/40 pt-5">
+                  <h3
+                    className="font-headline-md text-xl text-charcoal-text"
+                    {...edit(itemPath('bannerPoints', point, 'title'))}
+                  >
+                    {point.title}
+                  </h3>
+                  <p
+                    className="mt-2 font-body-md text-base leading-relaxed text-on-surface-variant"
+                    {...edit(itemPath('bannerPoints', point, 'description'))}
+                  >
+                    {point.description}
+                  </p>
+                </li>
+              ))}
+            </ul>
           </div>
-          <ul className="mt-14 grid gap-10 md:grid-cols-2 lg:max-w-4xl">
-            {content.bannerPoints.map((point, index) => (
-              <li key={point._key ?? index} className="border-t border-gold-deep/40 pt-5">
-                <h3
-                  className="font-headline-md text-xl text-charcoal-text"
-                  {...edit(itemPath('bannerPoints', point, 'title'))}
-                >
-                  {point.title}
-                </h3>
-                <p
-                  className="mt-2 font-body-md text-base leading-relaxed text-on-surface-variant"
-                  {...edit(itemPath('bannerPoints', point, 'description'))}
-                >
-                  {point.description}
-                </p>
-              </li>
-            ))}
-          </ul>
+          <img
+            src={
+              home.heroPhoto
+                ? urlForImage(home.heroPhoto).width(900).height(1080).fit('crop').url()
+                : doctorPhoto
+            }
+            alt={home.heroPhoto?.alt || 'Dr. Hassan in his clinic'}
+            loading="lazy"
+            className="aspect-[5/6] w-full rounded-2xl object-cover object-[60%_30%] lg:col-span-5"
+          />
         </div>
       </section>
     </>

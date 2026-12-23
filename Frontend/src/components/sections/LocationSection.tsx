@@ -1,6 +1,6 @@
 import { ArrowUpRight, MessageCircle } from 'lucide-react';
 import { buttonVariants } from '@/components/ui';
-import clinicPhoto from '@/assets/images/real/dr_hassan_clinic_portrait.jpg';
+import clinicPhoto from '@/assets/images/real/clinic_room.webp';
 import { clinicHours } from '@/content/clinicHours';
 import { editContact, editPage, itemPath } from '@/content/editFields';
 import { useContact, usePage } from '@/content/SiteContentProvider';
@@ -124,9 +124,9 @@ export function LocationSection({ id = 'location', className = '' }: LocationSec
 
         <img
           src={clinicPhoto}
-          alt="Dr. Hassan beside the dental chair in his clinic"
-          width={1200}
-          height={1600}
+          alt="The treatment room at the clinic"
+          width={660}
+          height={720}
           loading="lazy"
           className="aspect-[4/5] h-auto w-full rounded-2xl object-cover lg:col-span-5"
         />

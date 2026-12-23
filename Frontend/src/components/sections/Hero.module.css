@@ -47,7 +47,7 @@
 
 .headline {
   margin: 0;
-  max-width: 12.5em;
+  max-width: 11em;
   font-family: 'Playfair Display', serif;
   font-size: clamp(38px, 5.1vw, 76px);
   font-weight: 500;
@@ -62,22 +62,6 @@
 .headlineAccent {
   font-style: italic;
   color: var(--gold);
-}
-
-/* Each word slides up from behind its own edge */
-.wordClip {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: bottom;
-  margin-right: 0.24em;
-  /* Room for letters that hang down or lean out, such as g, y and italics */
-  padding: 0 0.06em 0.18em;
-  margin-left: -0.06em;
-  margin-bottom: -0.14em;
-}
-
-.wordInner {
-  display: inline-block;
 }
 
 .text {

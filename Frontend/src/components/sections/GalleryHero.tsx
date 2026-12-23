@@ -20,7 +20,7 @@ export function GalleryHero() {
       text={{ text: content.heroText, edit: edit('heroText') }}
       media={{ video, photo }}
     >
-      <div className="mt-8 flex flex-col gap-3 md:flex-row">
+      <div className="mt-8 flex flex-col gap-3 md:flex-row md:flex-wrap">
         <Link to="/contact" className={buttonVariants({ variant: 'gold' })}>
           Book Consultation
         </Link>
