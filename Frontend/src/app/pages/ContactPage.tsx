@@ -51,9 +51,9 @@ export default function ContactPage() {
                   <ContactForm />
                 </div>
 
-                {/* Right Column: VIP Concierge & Clinical Distinction Dock (5 Cols) */}
+                {/* Right Column: contact, first visit and the doctor (5 Cols) */}
                 <aside className="space-y-6 lg:col-span-5">
-                  {/* Card 1: Direct VIP Concierge & Priority Channels */}
+                  {/* Card 1: Ways to contact the clinic */}
                   <div className="rounded-2xl border border-gold-accent/25 bg-surface-container-lowest p-6 shadow-sm">
                     <div className="mb-4 flex items-center justify-between border-b border-outline-variant/20 pb-4">
                       <div className="flex items-center gap-3">
@@ -62,17 +62,13 @@ export default function ContactPage() {
                         </div>
                         <div>
                           <h3 className="font-headline-md text-base text-charcoal-text font-semibold">
-                            Direct VIP Concierge
+                            Contact the clinic
                           </h3>
                           <p className="font-body-sm text-xs text-on-surface-variant">
-                            Immediate coordination for private appointments
+                            Message, call or email to book a time
                           </p>
                         </div>
                       </div>
-                      <span className="flex items-center gap-1.5 rounded-full bg-emerald-100/80 px-2.5 py-0.5 font-label-caps text-[9px] font-bold uppercase tracking-wider text-emerald-800">
-                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                        Live
-                      </span>
                     </div>
 
                     <div className="space-y-2.5">

@@ -303,6 +303,11 @@
   border-right: none;
 }
 
+.credItem:only-child {
+  grid-column: 1 / -1;
+  justify-content: center;
+}
+
 .credValue {
   font-family: 'Playfair Display', Georgia, serif;
   font-size: clamp(1.35rem, 2.5vw, 1.85rem);

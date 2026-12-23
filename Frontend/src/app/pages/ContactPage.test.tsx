@@ -31,7 +31,6 @@ describe('ContactPage', () => {
       screen.getByText(/DIRECT ADMISSION • PRIVATE SURGICAL CONSULTATIONS/i)
     ).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
-    expect(screen.getByText('24h')).toBeInTheDocument();
   });
 
   it('renders the luxury booking consultation suite and form inputs', () => {
@@ -51,9 +50,11 @@ describe('ContactPage', () => {
     expect(screen.getByText('Clear Aligners / Invisalign')).toBeInTheDocument();
   });
 
-  it('renders VIP Concierge contact channels', () => {
-    renderContactPage();
-    expect(screen.getByText(/Direct VIP Concierge/i)).toBeInTheDocument();
+  it('lists the ways to contact the clinic without promising how fast it replies', () => {
+    const { container } = renderContactPage();
+    expect(screen.getByRole('heading', { name: 'Contact the clinic' })).toBeInTheDocument();
+    expect(container).not.toHaveTextContent(/24.?h|\bVIP\b|immediate|surgeon blueprint/i);
+    expect(screen.queryByText('Live')).toBeNull();
     expect(screen.getAllByText(/WhatsApp Concierge/i).length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText(/Surgery Reception Call/i)).toBeInTheDocument();
   });

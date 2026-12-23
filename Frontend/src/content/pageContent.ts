@@ -309,7 +309,6 @@ const contactPage = {
     'Step into an atmosphere of quiet discretion and bespoke surgical mastery. Schedule your private clinical evaluation directly with Dr. Hassan Salman at our GS Tower surgical operatory in Peshawar.',
   heroButton: 'Reserve Consultation Suite',
   heroStats: [
-    { value: '24h', label: 'Response Protocol', sub: 'Direct surgeon evaluation' },
     { value: '100%', label: 'Discretion & Privacy', sub: 'Confidential surgical intake' },
   ] as StatItem[],
   visitHeading: 'What to Expect at Your Visit',

@@ -11,7 +11,6 @@ import {
   Layers,
   Smile,
   Calendar,
-  Clock,
   Phone,
   MessageCircle,
   X,
@@ -483,16 +482,6 @@ export function ContactForm() {
               <span className="inline-flex items-center gap-1.5 font-label-caps text-[10px] uppercase tracking-wider text-muted-silver">
                 <Lock size={12} className="text-gold-accent" />
                 100% Medical Confidentiality
-              </span>
-              <span className="hidden sm:inline text-gold-accent/40">•</span>
-              <span className="inline-flex items-center gap-1.5 font-label-caps text-[10px] uppercase tracking-wider text-muted-silver">
-                <ShieldCheck size={12} className="text-gold-accent" />
-                Direct Surgeon Blueprint
-              </span>
-              <span className="hidden sm:inline text-gold-accent/40">•</span>
-              <span className="inline-flex items-center gap-1.5 font-label-caps text-[10px] uppercase tracking-wider text-muted-silver">
-                <Clock size={12} className="text-gold-accent" />
-                24-Hour Confirmation
               </span>
             </div>
           </div>
