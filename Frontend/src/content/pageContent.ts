@@ -76,41 +76,20 @@ const servicesPage = {
     'Every treatment starts with a close look at your teeth and a plan you understand.',
   standards: [
     {
-      title: 'Digital Smile Design',
-      description:
-        '3D images of your teeth and face help plan your new smile before any treatment begins.',
+      title: 'Keeping your natural teeth',
+      description: 'We remove as little healthy tooth as possible.',
     },
     {
-      title: 'Micro-Dentistry',
-      description:
-        'Working under a surgical microscope helps us keep more of your natural tooth.',
+      title: 'A clear plan',
+      description: 'You hear the steps and the cost before you decide on any treatment.',
     },
   ] as TextItem[],
   pillarsLabel: 'Our standard of care',
-  pillarsHeading: 'Four things we care about',
+  pillarsHeading: 'What we care about',
   pillarsText:
     'What you can expect from every treatment at the clinic.',
-  pillars: [
-    {
-      title: 'Keeping your natural teeth',
-      description:
-        'We remove as little healthy tooth as possible.',
-    },
-    {
-      title: 'Digital smile preview',
-      description:
-        'You see a 3D preview of your smile before any tooth is prepared.',
-    },
-    {
-      title: 'Hand-layered ceramics',
-      description:
-        'Crowns and veneers are layered by hand to match the colour and shine of your own teeth.',
-    },
-    {
-      title: 'Hospital-grade hygiene',
-      description: 'Instruments are sterilised in a Class B autoclave and the treatment room is kept sterile.',
-    },
-  ] as TextItem[],
+  // Empty, and hidden from visitors, until the doctor adds what he can prove
+  pillars: [] as TextItem[],
   treatmentGroups: [
     {
       id: 'restorative',
@@ -280,11 +259,6 @@ const galleryPage = {
       title: 'Time with Dr. Hassan',
       description:
         'You talk with Dr. Hassan one to one, without being rushed.',
-    },
-    {
-      title: 'Digital smile preview',
-      description:
-        'A 3D preview of your smile shows the planned result before treatment begins.',
     },
     {
       title: 'Keeping your natural teeth',

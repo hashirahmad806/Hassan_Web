@@ -31,6 +31,11 @@ describe('every page can be used by everyone', () => {
       violations.map(({ id, nodes }) => `${id}: ${nodes.map((node) => node.html).join(' | ')}`),
     ).toEqual([]);
 
+    // Claims about the clinic that the doctor has not confirmed
+    expect(container).not.toHaveTextContent(
+      /\b3D\b|microscope|layered by hand|hand-layered|autoclave|hospital-grade/i,
+    );
+
     const page = pageMeta.find((item) => item.path === path);
     if (page) expect(document.title).toBe(page.title);
   });

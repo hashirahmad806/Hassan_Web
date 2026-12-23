@@ -4,7 +4,7 @@ import { ArrowRight, Check } from 'lucide-react';
 import { Header, Footer, MobileStickyActions, PageWrapper } from '@/components/layout';
 import { ServicesHero } from '@/components/sections';
 import { PhotoStrip } from '@/components/sections/PhotoStrip';
-import { buttonVariants, SectionHeading } from '@/components/ui';
+import { buttonVariants, EditHint, SectionHeading } from '@/components/ui';
 import { editPage, itemPath } from '@/content/editFields';
 import type { PhotoItem } from '@/content/pageContent';
 import { usePage } from '@/content/SiteContentProvider';
@@ -170,37 +170,44 @@ export default function ServicesPage() {
             </div>
           </section>
 
-          <section className="bg-night py-16 text-cream md:py-24">
-            <div className="container-main">
-              <SectionHeading
-                tone="dark"
-                label={content.pillarsLabel}
-                heading={content.pillarsHeading}
-                description={content.pillarsText}
-                labelEdit={edit('pillarsLabel')}
-                headingEdit={edit('pillarsHeading')}
-                descriptionEdit={edit('pillarsText')}
-              />
-              <ul className="mt-12 grid gap-10 md:grid-cols-2 lg:grid-cols-4">
-                {content.pillars.map((item, index) => (
-                  <li key={item._key ?? index} className="border-t border-gold-accent/50 pt-5">
-                    <h3
-                      className="font-headline-md text-xl"
-                      {...edit(itemPath('pillars', item, 'title'))}
-                    >
-                      {item.title}
-                    </h3>
-                    <p
-                      className="mt-3 font-body-md text-base leading-relaxed text-outline-variant"
-                      {...edit(itemPath('pillars', item, 'description'))}
-                    >
-                      {item.description}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
+          {content.pillars.length > 0 ? (
+            <section className="bg-night py-16 text-cream md:py-24">
+              <div className="container-main">
+                <SectionHeading
+                  tone="dark"
+                  label={content.pillarsLabel}
+                  heading={content.pillarsHeading}
+                  description={content.pillarsText}
+                  labelEdit={edit('pillarsLabel')}
+                  headingEdit={edit('pillarsHeading')}
+                  descriptionEdit={edit('pillarsText')}
+                />
+                <ul className="mt-12 grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+                  {content.pillars.map((item, index) => (
+                    <li key={item._key ?? index} className="border-t border-gold-accent/50 pt-5">
+                      <h3
+                        className="font-headline-md text-xl"
+                        {...edit(itemPath('pillars', item, 'title'))}
+                      >
+                        {item.title}
+                      </h3>
+                      <p
+                        className="mt-3 font-body-md text-base leading-relaxed text-outline-variant"
+                        {...edit(itemPath('pillars', item, 'description'))}
+                      >
+                        {item.description}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </section>
+          ) : (
+            <EditHint edit={edit('pillars')}>
+              Click here to add what the clinic is proud of, such as its equipment. Visitors do not
+              see this box.
+            </EditHint>
+          )}
         </main>
         <Footer />
         <MobileStickyActions />

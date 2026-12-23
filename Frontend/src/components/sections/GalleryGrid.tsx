@@ -368,7 +368,7 @@ export function GalleryGrid() {
               Call {siteConfig.phone}
             </a>
           </div>
-          <ul className="mt-14 grid gap-10 md:grid-cols-3">
+          <ul className="mt-14 grid gap-10 md:grid-cols-2 lg:max-w-4xl">
             {content.bannerPoints.map((point, index) => (
               <li key={point._key ?? index} className="border-t border-gold-deep/40 pt-5">
                 <h3
