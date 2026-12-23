@@ -1,6 +1,6 @@
 .footer {
-  background: #f3e8d9;
-  color: #4d463c;
+  background: #14110e;
+  color: #cfc5b8;
   font-family: 'Inter', sans-serif;
   font-size: 16px;
   line-height: 1.6;
@@ -12,7 +12,7 @@
   flex-direction: column;
   gap: 28px;
   padding: 64px 0 44px;
-  border-bottom: 1px solid #dccdb6;
+  border-bottom: 1px solid #38322b;
 }
 
 .invitationHeading {
@@ -20,11 +20,11 @@
   font-size: clamp(34px, 4vw, 52px);
   font-weight: 500;
   line-height: 1.15;
-  color: #1d1b18;
+  color: #f6f0eb;
 }
 
 .invitationHeading em {
-  color: #765d33;
+  color: #d0b892;
 }
 
 .buttons {
@@ -47,21 +47,21 @@
 }
 
 .buttonGold {
-  background: #765d33;
-  color: #ffffff;
+  background: #d0b892;
+  color: #1a1714;
 }
 
 .buttonGold:hover {
-  background: #5f4a27;
+  background: #e2cda9;
 }
 
 .buttonOutline {
-  border: 1px solid #b9a37c;
-  color: #1d1b18;
+  border: 1px solid rgba(246, 240, 235, 0.4);
+  color: #f6f0eb;
 }
 
 .buttonOutline:hover {
-  border-color: #765d33;
+  border-color: #d0b892;
 }
 
 /* ── Columns ── */
@@ -82,7 +82,7 @@
   font-family: 'Playfair Display', serif;
   font-size: 21px;
   font-weight: 500;
-  color: #1d1b18;
+  color: #f6f0eb;
 }
 
 .address {
@@ -101,11 +101,11 @@
 }
 
 .address .link {
-  color: #1d1b18;
+  color: #f6f0eb;
 }
 
 .link:hover {
-  color: #765d33;
+  color: #d0b892;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -115,11 +115,11 @@
   align-items: center;
   gap: 7px;
   margin: 6px 0 12px;
-  color: #765d33;
+  color: #d0b892;
 }
 
 .directions:hover {
-  color: #5f4a27;
+  color: #e2cda9;
 }
 
 .hoursRow {
@@ -132,7 +132,7 @@
 
 .hoursRow dd {
   text-align: right;
-  color: #1d1b18;
+  color: #f6f0eb;
 }
 
 /* ── Last line ── */
@@ -142,7 +142,7 @@
   align-items: center;
   gap: 8px 40px;
   padding: 20px 0 32px;
-  border-top: 1px solid #dccdb6;
+  border-top: 1px solid #38322b;
   font-size: 14.5px;
 }
 
