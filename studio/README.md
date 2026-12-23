@@ -18,10 +18,10 @@ opens its box beside it. Changes show in the preview at once and reach visitors 
 | Blog Articles | `/journal` and `/journal/<web address>` | Author is optional. A future publication date hides the article until then. |
 | Instagram Reels | `/gallery` | Paste a reel link; uploading the MP4 is optional. The newest six are shown. |
 | Before & After Cases | `/gallery` | Both photos are required. |
-| Patient Reviews | `/gallery` | |
+| Patient Reviews | `/gallery` | Hidden until the first review is published. |
 | Research | `/research` | Publications, posts/talks/news, and degrees and awards. **Fill in details** reads a paper's DOI from Crossref. |
 
-The website's built-in videos, cases and reviews each stay until the first item of that kind is published, then
+The website's built-in videos and cases each stay until the first item of that kind is published, then
 they are replaced. Published changes can take up to two minutes to appear.
 
 ### How click-to-edit works

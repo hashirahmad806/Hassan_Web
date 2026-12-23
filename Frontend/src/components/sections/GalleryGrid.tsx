@@ -9,7 +9,8 @@ import {
   CheckCircle2,
   Phone,
 } from 'lucide-react';
-import { caseStudies, galleryCategories, testimonials } from '@/content';
+import { caseStudies, galleryCategories } from '@/content';
+import { EditHint } from '@/components/ui';
 import { editPage, itemPath } from '@/content/editFields';
 import { useContact, usePage } from '@/content/SiteContentProvider';
 import { useSanityList } from '@/hooks/useSanityList';
@@ -67,7 +68,6 @@ interface ReviewView {
   rating: number;
   badge?: string;
   procedure?: string;
-  outcome?: string;
 }
 
 const builtInCases: CaseView[] = caseStudies.map((item) => ({
@@ -83,11 +83,6 @@ const builtInCases: CaseView[] = caseStudies.map((item) => ({
     { heading: '02 · Solution', text: item.solution },
     { heading: '03 · Result', text: item.result },
   ],
-}));
-
-const builtInReviews: ReviewView[] = testimonials.map((t) => ({
-  ...t,
-  id: t.author,
 }));
 
 /** While someone is still filling in a form in the dashboard, the preview receives unfinished items. */
@@ -147,10 +142,10 @@ export function GalleryGrid() {
     testimonialsQuery,
   ).filter(isCompleteReview);
 
-  // The built-in cases and reviews stay until the doctor adds the first one of each
+  // The built-in cases stay until the doctor adds the first one. Reviews are only ever real ones.
   const hasSanityCases = sanityCases.length > 0;
   const cases = hasSanityCases ? sanityCases.map(toCaseView) : builtInCases;
-  const reviews = sanityReviews.length > 0 ? sanityReviews.map(toReviewView) : builtInReviews;
+  const reviews = sanityReviews.map(toReviewView);
   const categories = hasSanityCases
     ? ['All Cases', ...new Set(cases.map((item) => item.category))]
     : galleryCategories;
@@ -315,74 +310,80 @@ export function GalleryGrid() {
       {/* Clinical Experiences in Motion (ASH Aesthetics + Surgical Mastery) */}
       <ClinicalExperiences />
 
-      {/* Voices of Transformation Testimonials */}
-      <section
-        className={styles.testimonialsSection}
-        aria-labelledby="voices-of-transformation-heading"
-      >
-        <div className={styles.ambientGlow} aria-hidden="true" />
+      {/* Patient reviews, once there is a real one */}
+      {reviews.length > 0 ? (
+        <section
+          className={styles.testimonialsSection}
+          aria-labelledby="voices-of-transformation-heading"
+        >
+          <div className={styles.ambientGlow} aria-hidden="true" />
 
-        <div className={styles.container}>
-          <div className={styles.header}>
-            <div className={styles.labelTag}>
-              <Sparkles size={12} className={styles.labelIcon} aria-hidden="true" />
-              <span {...edit('reviewsLabel')}>{content.reviewsLabel}</span>
+          <div className={styles.container}>
+            <div className={styles.header}>
+              <div className={styles.labelTag}>
+                <Sparkles size={12} className={styles.labelIcon} aria-hidden="true" />
+                <span {...edit('reviewsLabel')}>{content.reviewsLabel}</span>
+              </div>
+              <h2 id="voices-of-transformation-heading" className={styles.headline}>
+                <span {...edit('reviewsHeading')}>{content.reviewsHeading}</span>{' '}
+                <span className={styles.headlineAccent} {...edit('reviewsHeadingAccent')}>
+                  {content.reviewsHeadingAccent}
+                </span>
+              </h2>
+              <p className={styles.subheading} {...edit('reviewsText')}>
+                {content.reviewsText}
+              </p>
             </div>
-            <h2 id="voices-of-transformation-heading" className={styles.headline}>
-              <span {...edit('reviewsHeading')}>{content.reviewsHeading}</span>{' '}
-              <span className={styles.headlineAccent} {...edit('reviewsHeadingAccent')}>
-                {content.reviewsHeadingAccent}
-              </span>
-            </h2>
-            <p className={styles.subheading} {...edit('reviewsText')}>
-              {content.reviewsText}
-            </p>
-          </div>
 
-          <div className={styles.testimonialGrid}>
-            {reviews.map((t) => (
-              <article
-                key={t.id}
-                {...(sanityReviews.length > 0 && editable(t.id, 'testimonial', 'patientName'))}
-                className={styles.testimonialCard}
-              >
-                <div className={`${styles.corner} ${styles.cornerTL}`} aria-hidden="true" />
-                <div className={`${styles.corner} ${styles.cornerBR}`} aria-hidden="true" />
-                <div className={styles.quoteWatermark} aria-hidden="true">
-                  “
-                </div>
-
-                <div className={styles.ratingRow}>
-                  <div className={styles.stars} aria-label={`${t.rating} out of 5 stars`}>
-                    {Array.from({ length: t.rating }).map((_, i) => (
-                      <Star key={i} size={15} fill="currentColor" />
-                    ))}
+            <div className={styles.testimonialGrid}>
+              {reviews.map((t) => (
+                <article
+                  key={t.id}
+                  {...editable(t.id, 'testimonial', 'patientName')}
+                  className={styles.testimonialCard}
+                >
+                  <div className={`${styles.corner} ${styles.cornerTL}`} aria-hidden="true" />
+                  <div className={`${styles.corner} ${styles.cornerBR}`} aria-hidden="true" />
+                  <div className={styles.quoteWatermark} aria-hidden="true">
+                    “
                   </div>
-                  {t.badge && (
-                    <div className={styles.verifiedBadge}>
-                      <span className={styles.verifiedDot} aria-hidden="true" />
-                      <span>{t.badge}</span>
+
+                  <div className={styles.ratingRow}>
+                    <div className={styles.stars} aria-label={`${t.rating} out of 5 stars`}>
+                      {Array.from({ length: t.rating }).map((_, i) => (
+                        <Star key={i} size={15} fill="currentColor" />
+                      ))}
                     </div>
-                  )}
-                </div>
-
-                <p className={styles.quoteText}>{t.quote}</p>
-
-                <div className={styles.cardFooter}>
-                  <div className={styles.monogramAvatar} aria-hidden="true">
-                    {t.initials}
+                    {t.badge && (
+                      <div className={styles.verifiedBadge}>
+                        <span className={styles.verifiedDot} aria-hidden="true" />
+                        <span>{t.badge}</span>
+                      </div>
+                    )}
                   </div>
-                  <div className={styles.authorMeta}>
-                    <div className={styles.authorName}>{t.author}</div>
-                    {t.procedure && <div className={styles.procedureTag}>{t.procedure}</div>}
-                    {t.outcome && <div className={styles.outcomeLine}>{t.outcome}</div>}
+
+                  <p className={styles.quoteText}>{t.quote}</p>
+
+                  <div className={styles.cardFooter}>
+                    <div className={styles.monogramAvatar} aria-hidden="true">
+                      {t.initials}
+                    </div>
+                    <div className={styles.authorMeta}>
+                      <div className={styles.authorName}>{t.author}</div>
+                      {t.procedure && <div className={styles.procedureTag}>{t.procedure}</div>}
+                    </div>
                   </div>
-                </div>
-              </article>
-            ))}
+                </article>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      ) : (
+        <EditHint>
+          Patient reviews appear here. To add one, go to Home and press “Add a review”. Visitors do
+          not see this box.
+        </EditHint>
+      )}
 
       {/* Consultation Anchor Section for #contact */}
       <section

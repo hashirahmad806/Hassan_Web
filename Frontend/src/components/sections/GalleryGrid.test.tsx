@@ -70,15 +70,17 @@ describe('Gallery page content from Sanity', () => {
     renderGrid();
 
     const review = (await screen.findByText('Ayesha K.')).closest('article')!;
+    expect(screen.getByRole('heading', { name: /Voices of Transformation/ })).toBeInTheDocument();
     expect(within(review).getByLabelText('4 out of 5 stars')).toBeInTheDocument();
     expect(within(review).queryByText(/verified/i)).not.toBeInTheDocument();
   });
 
-  it('keeps the built-in cases and reviews until something is added', async () => {
+  it('keeps the built-in cases until one is added, and shows no reviews until there is a real one', async () => {
     mockSanity({});
     renderGrid();
     expect(await screen.findByRole('heading', { name: 'Complete Smile Design' })).toBeInTheDocument();
-    expect(screen.getByText(/E\.R\. \(Reference Case 042\)/)).toBeInTheDocument();
+    expect(screen.queryByText(/Reference Case/)).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: /Voices of Transformation/ })).toBeNull();
   });
 
   it('leaves out a case or review that is still being filled in', async () => {

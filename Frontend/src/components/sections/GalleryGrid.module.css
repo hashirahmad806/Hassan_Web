@@ -260,12 +260,6 @@
   font-weight: 600;
 }
 
-.outcomeLine {
-  font-family: var(--font-body-sm, 'Inter', sans-serif);
-  font-size: 0.7rem;
-  color: #5f5e5e;
-}
-
 /* ── Consultation Section ("Begin Your Smile Journey") ───────────────────── */
 .consultationSection {
   position: relative;

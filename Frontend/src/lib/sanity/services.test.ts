@@ -5,7 +5,7 @@ import {
   fetchSanityTestimonials,
   fetchSanitySiteSettings,
 } from './services';
-import { treatments, caseStudies, testimonials, siteConfig } from '@/content';
+import { treatments, caseStudies, siteConfig } from '@/content';
 
 describe('fetchSanityServices (Seam 1: Sanity Services Data Access)', () => {
   it('returns formatted services when Sanity client successfully returns data', async () => {
@@ -110,7 +110,7 @@ describe('fetchSanityTestimonials (Seam 2: Sanity Testimonials Data Access)', ()
     expect(result.isFallback).toBe(false);
   });
 
-  it('falls back gracefully to static testimonials when Sanity client fails', async () => {
+  it('invents no reviews when Sanity client fails', async () => {
     const mockClient = {
       fetch: vi.fn().mockRejectedValue(new Error('Sanity timeout')),
     };
@@ -118,7 +118,7 @@ describe('fetchSanityTestimonials (Seam 2: Sanity Testimonials Data Access)', ()
     const result = await fetchSanityTestimonials(mockClient as any);
 
     expect(result.success).toBe(true);
-    expect(result.data).toEqual(testimonials);
+    expect(result.data).toEqual([]);
     expect(result.isFallback).toBe(true);
   });
 });

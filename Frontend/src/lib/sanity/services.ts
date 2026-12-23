@@ -8,7 +8,7 @@ import {
   postBySlugQuery,
   reelsQuery,
 } from './queries';
-import { treatments, caseStudies, testimonials, siteConfig } from '@/content';
+import { treatments, caseStudies, siteConfig } from '@/content';
 import type {
   Service,
   GalleryCase,
@@ -89,11 +89,11 @@ export async function fetchSanityGalleryCases(
 }
 
 /**
- * Fetches patient reviews and testimonials from Sanity CMS with fallback to static testimonials.
+ * Fetches patient reviews and testimonials from Sanity CMS and returns none when there are none.
  */
 export async function fetchSanityTestimonials(
   client = sanityClient,
-): Promise<FetchResult<SanityTestimonial[] | typeof testimonials>> {
+): Promise<FetchResult<SanityTestimonial[]>> {
   try {
     const data = await client.fetch<SanityTestimonial[]>(testimonialsQuery);
     if (Array.isArray(data) && data.length > 0) {
@@ -105,13 +105,13 @@ export async function fetchSanityTestimonials(
     }
     return {
       success: true,
-      data: testimonials,
+      data: [],
       isFallback: true,
     };
   } catch {
     return {
       success: true,
-      data: testimonials,
+      data: [],
       isFallback: true,
     };
   }
