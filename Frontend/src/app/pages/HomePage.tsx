@@ -21,7 +21,7 @@ export default function HomePage() {
       <PagePreloader />
       <Header />
       {/* Wait briefly for saved content, so an old photo or heading never flashes first */}
-      <main className={isReady ? undefined : 'min-h-screen bg-[#14110e]'} aria-busy={!isReady}>
+      <main className={isReady ? undefined : 'min-h-screen bg-surface'} aria-busy={!isReady}>
         {isReady && (
           <>
             <Hero />

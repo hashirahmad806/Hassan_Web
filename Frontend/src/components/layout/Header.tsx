@@ -102,11 +102,11 @@ export function Header() {
 
   const isServicesOpen = activeDropdown === 'services';
 
-  // Over the homepage photo the bar has no background until the visitor scrolls or opens a menu
-  const isOverPhoto = location.pathname === '/' && !activeDropdown && !mobileMenuOpen;
+  // On the homepage the bar blends into the page until the visitor scrolls or opens a menu
+  const isBlended = location.pathname === '/' && !activeDropdown && !mobileMenuOpen;
   const barStyle = navScrolled
     ? styles.headerScrolled
-    : isOverPhoto
+    : isBlended
       ? styles.headerClear
       : styles.headerDefault;
 
@@ -366,7 +366,7 @@ export function Header() {
                                 <span>{sub.label}</span>
                                 <ChevronRight
                                   size={13}
-                                  className="text-[#D0B892]/60"
+                                  className="text-primary"
                                   aria-hidden="true"
                                 />
                               </Link>
@@ -392,7 +392,7 @@ export function Header() {
                                     <span>{sub.label}</span>
                                     <ChevronRight
                                       size={15}
-                                      className="text-[#D0B892]"
+                                      className="text-primary"
                                       aria-hidden="true"
                                     />
                                   </Link>
@@ -406,11 +406,7 @@ export function Header() {
                               onClick={closeAllMenus}
                             >
                               <span>Smile gallery</span>
-                              <ChevronRight
-                                size={15}
-                                className="text-[#D0B892]"
-                                aria-hidden="true"
-                              />
+                              <ChevronRight size={15} className="text-primary" aria-hidden="true" />
                             </Link>
                           )}
                         </motion.div>

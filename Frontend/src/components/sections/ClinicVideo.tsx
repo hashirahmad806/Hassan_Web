@@ -17,7 +17,10 @@ export function ClinicVideo() {
   if (!video) return null;
 
   return (
-    <section className="bg-[#14110e] py-16 text-white md:py-28" aria-labelledby="video-heading">
+    <section
+      className="bg-[#f3e8d9] py-16 text-charcoal-text md:py-28"
+      aria-labelledby="video-heading"
+    >
       <div className="container-main grid items-center gap-10 lg:grid-cols-[1fr_1.7fr] lg:gap-16">
         <div>
           <h2
@@ -28,14 +31,14 @@ export function ClinicVideo() {
             {videoHeading}
           </h2>
           <p
-            className="mt-4 max-w-md font-body-md text-base leading-relaxed text-white/80 md:text-lg"
+            className="mt-4 max-w-md font-body-md text-base leading-relaxed text-on-surface-variant md:text-lg"
             {...editHome('videoText')}
           >
             {videoText}
           </p>
           <Link
             to="/gallery"
-            className="group mt-6 inline-flex min-h-11 items-center gap-2 font-body-md text-base font-semibold text-gold-accent underline-offset-4 hover:underline"
+            className="group mt-6 inline-flex min-h-11 items-center gap-2 font-body-md text-base font-semibold text-[#765d33] underline-offset-4 hover:underline"
           >
             See the gallery
             <ArrowRight
@@ -49,9 +52,9 @@ export function ClinicVideo() {
         <button
           type="button"
           onClick={() => setIsPlaying(true)}
-          className="group block w-full rounded-2xl text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-accent"
+          className="group block w-full rounded-2xl text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
         >
-          <span className="relative block aspect-video overflow-hidden rounded-2xl bg-[#241e18]">
+          <span className="relative block aspect-video overflow-hidden rounded-2xl bg-surface-container-high">
             {video.cover && (
               <img
                 src={video.cover}
@@ -62,7 +65,7 @@ export function ClinicVideo() {
             )}
             <span
               aria-hidden="true"
-              className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-gold-accent text-[#14110e] shadow-[0_8px_30px_rgba(0,0,0,0.35)] transition-transform duration-300 group-active:scale-95 motion-safe:group-hover:scale-110 md:h-20 md:w-20"
+              className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#765d33] shadow-[0_8px_30px_rgba(0,0,0,0.35)] transition-transform duration-300 group-active:scale-95 motion-safe:group-hover:scale-110 md:h-20 md:w-20"
             >
               <Play size={26} fill="currentColor" className="ml-1" />
             </span>

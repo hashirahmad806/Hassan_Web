@@ -8,7 +8,7 @@ import { groupHref } from '@/content/treatmentGroups';
 import { formatWhatsAppLink } from '@/utils';
 
 const focusRing =
-  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-accent';
+  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary';
 
 /** Patients know their problem, not the name of the treatment, so they start from the problem. */
 export function ConcernChooser() {
@@ -57,7 +57,7 @@ export function ConcernChooser() {
                   checked={concern === chosen}
                   onChange={() => setChosenIndex(index)}
                 />
-                <span className="flex min-h-16 items-center rounded-xl border border-outline-variant bg-surface-container-lowest px-4 py-3 font-body-md text-base font-medium text-charcoal-text transition duration-200 hover:border-primary active:scale-[0.98] peer-checked:border-charcoal-text peer-checked:bg-charcoal-text peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary md:px-5">
+                <span className="flex min-h-16 items-center rounded-xl border border-outline-variant bg-surface-container-lowest px-4 py-3 font-body-md text-base font-medium text-charcoal-text transition duration-200 hover:border-primary active:scale-[0.98] peer-checked:border-[#765d33] peer-checked:bg-[#765d33] peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary md:px-5">
                   {concern.title}
                 </span>
               </label>
@@ -66,7 +66,7 @@ export function ConcernChooser() {
         </fieldset>
 
         <div
-          className="flex min-h-[21rem] flex-col rounded-2xl bg-[#14110e] p-7 text-white md:p-10"
+          className="flex min-h-[21rem] flex-col rounded-2xl bg-[#f3e8d9] p-7 text-charcoal-text md:p-10"
           aria-live="polite"
         >
           <motion.div
@@ -76,7 +76,7 @@ export function ConcernChooser() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3, ease: 'easeOut' }}
           >
-            <p className="font-body-md text-base text-gold-accent">{chosen.title}</p>
+            <p className="font-body-md text-base font-medium text-[#765d33]">{chosen.title}</p>
             {chosen.treatment && (
               <h3
                 className="mt-2 font-headline-md text-3xl leading-tight md:text-4xl"
@@ -87,7 +87,7 @@ export function ConcernChooser() {
             )}
             {chosen.description && (
               <p
-                className="mt-4 font-body-md text-base leading-relaxed text-white/85 md:text-lg"
+                className="mt-4 font-body-md text-base leading-relaxed text-on-surface-variant md:text-lg"
                 {...edit('description')}
               >
                 {chosen.description}
@@ -102,7 +102,7 @@ export function ConcernChooser() {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-gold-accent px-6 py-3 font-body-md text-base font-semibold text-[#14110e] transition duration-200 hover:bg-[#dfc8a5] active:scale-[0.98] ${focusRing}`}
+                className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#765d33] px-6 py-3 font-body-md text-base font-semibold text-white transition duration-200 hover:bg-[#5f4a27] active:scale-[0.98] ${focusRing}`}
               >
                 <MessageCircle size={18} aria-hidden="true" />
                 Ask on WhatsApp

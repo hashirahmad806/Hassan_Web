@@ -7,8 +7,8 @@
   flex-direction: column;
   overflow: hidden;
   padding-top: 72px;
-  background: #14110e;
-  color: #f6f0eb;
+  background: linear-gradient(160deg, #fff8f3 0%, #fbf1e5 55%, #f1e3cf 100%);
+  color: #1d1b18;
 }
 
 /* ── Photo ── */
@@ -19,14 +19,6 @@
   aspect-ratio: 1 / 1;
   max-height: 560px;
   overflow: hidden;
-}
-
-.photo::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(to bottom, #14110e 0%, transparent 22%, transparent 70%, #14110e 100%);
 }
 
 .photoImg {
@@ -61,7 +53,7 @@
 
 .headlineAccent {
   font-style: italic;
-  color: #d0b892;
+  color: #765d33;
 }
 
 /* Each word slides up from behind its own edge */
@@ -86,7 +78,7 @@
   font-family: 'Inter', sans-serif;
   font-size: 17px;
   line-height: 1.65;
-  color: #d9d1c8;
+  color: #4d463c;
 }
 
 .buttons {
@@ -108,26 +100,28 @@
   font-family: 'Inter', sans-serif;
   font-size: 15px;
   font-weight: 600;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .buttonGold {
-  background: #d0b892;
-  color: #1a1714;
+  background: #765d33;
+  color: #ffffff;
 }
 
 .buttonGold:hover {
-  background: #e2cda9;
+  background: #5f4a27;
 }
 
 .buttonOutline {
-  border: 1px solid rgba(246, 240, 235, 0.4);
-  background: rgba(20, 17, 14, 0.35);
-  color: #f6f0eb;
+  border: 1px solid #b9a37c;
+  background: #fffdfa;
+  color: #1d1b18;
 }
 
 .buttonOutline:hover {
-  border-color: #d0b892;
+  border-color: #765d33;
 }
 
 /* ── Facts ── */
@@ -135,6 +129,8 @@
   position: relative;
   z-index: 1;
   order: 3;
+  margin-top: -36px;
+  padding-bottom: 32px;
 }
 
 .facts {
@@ -144,8 +140,9 @@
   margin: 0;
   padding: 26px 22px;
   list-style: none;
-  border-radius: 14px 14px 0 0;
-  background: #fff8f3;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 18px 50px -18px rgba(89, 72, 42, 0.28);
   color: #1d1b18;
 }
 
@@ -197,23 +194,16 @@
   .photo {
     position: absolute;
     z-index: 0;
-    inset: 0 0 0 auto;
-    width: 50%;
-    height: 100%;
+    inset: 84px 0 78px auto;
+    width: 48%;
+    height: auto;
+    border-radius: 28px 0 0 28px;
     max-height: none;
     aspect-ratio: auto;
   }
 
-  .photo::after {
-    background:
-      linear-gradient(to right, #14110e 0%, rgba(20, 17, 14, 0.5) 20%, transparent 46%),
-      linear-gradient(to top, rgba(20, 17, 14, 0.7) 0%, transparent 30%),
-      linear-gradient(to bottom, rgba(20, 17, 14, 0.82) 0%, transparent 18%);
-  }
-
-  .photoImg {
-    /* Without this, a hairline of the photo shows at its left edge */
-    clip-path: inset(0 0 0 2px);
+  .factsWrap {
+    margin-top: 0;
   }
 
   .content {
