@@ -1,13 +1,19 @@
-import { useCallback, useState } from 'react';
-import { ArrowUpRight, Play } from 'lucide-react';
+import { Fragment, useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowUpRight, ExternalLink, MessageCircle, Play } from 'lucide-react';
+import { buttonVariants } from '@/components/ui';
 import { editPage } from '@/content/editFields';
 import { useContact, usePage } from '@/content/SiteContentProvider';
+import { useMediaQuery } from '@/hooks';
 import { useVideos, type VideoView } from '@/hooks/useVideos';
+import { formatWhatsAppLink } from '@/utils';
 import { editable } from '@/lib/sanity/dashboard';
-import { VideoPlayer } from './VideoPlayer';
+import { InlinePlayer } from './InlinePlayer';
+import { VideoCover } from './VideoCover';
 import styles from './ClinicalExperiences.module.css';
 
 const edit = editPage('galleryPage');
+const firstCount = 6;
 
 /** Three covers fit side by side. Four are shown as two and two, so none is left alone. */
 function toRows(videos: VideoView[]): VideoView[][] {
@@ -17,97 +23,187 @@ function toRows(videos: VideoView[]): VideoView[][] {
   return rows;
 }
 
+/** The words of the video that is playing, which its player covers, and ways to ask about it. */
+function Details({ video, whatsapp }: { video: VideoView; whatsapp: string }) {
+  return (
+    <div className={styles.details}>
+      <div>
+        <h3 className={styles.detailsTitle}>{video.title}</h3>
+        {video.description && <p className={styles.detailsText}>{video.description}</p>}
+      </div>
+      <div className={styles.actions}>
+        <Link
+          to={`/contact?case=${encodeURIComponent(video.title)}&category=Clinical%20Experience`}
+          className={buttonVariants({ variant: 'gold' })}
+        >
+          Book Consultation
+        </Link>
+        <a
+          href={formatWhatsAppLink(
+            whatsapp,
+            `Hello Dr. Hassan, I watched your video "${video.title}" on your website and would like to book a consultation.`,
+          )}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={styles.quietLink}
+        >
+          <MessageCircle size={15} aria-hidden="true" />
+          <span>Ask on WhatsApp</span>
+        </a>
+        {video.url && (
+          <a
+            href={video.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.quietLink}
+          >
+            <ExternalLink size={15} aria-hidden="true" />
+            <span>Open on {video.platform}</span>
+          </a>
+        )}
+      </div>
+    </div>
+  );
+}
+
 function VideoRow({
   videos,
-  isEditable,
+  playingId,
   onPlay,
+  whatsapp,
 }: {
   videos: VideoView[];
-  isEditable: boolean;
-  onPlay: (video: VideoView) => void;
+  /** One video plays at a time on the page. */
+  playingId?: string;
+  onPlay: (id?: string) => void;
+  whatsapp: string;
 }) {
   const [wideIndex, setWideIndex] = useState(0);
   const [previewId, setPreviewId] = useState<string>();
+  const [tallIds, setTallIds] = useState<string[]>([]);
+  const buttons = useRef<Record<string, HTMLButtonElement | null>>({});
+  const lastPlayed = useRef<string>();
+  // Below 900px the videos stand under each other, so the words go right under the playing one
+  const isSideBySide = useMediaQuery('(min-width: 900px)');
+  const playingHere = videos.find(({ id }) => id === playingId);
+  const isTall = (video: VideoView) => video.isTall || tallIds.includes(video.id);
+
+  // Back to the cover after closing, for people who use the keyboard
+  useEffect(() => {
+    if (lastPlayed.current && !playingId)
+      buttons.current[lastPlayed.current]?.focus({ preventScroll: true });
+    lastPlayed.current = playingHere?.id;
+  }, [playingId, playingHere]);
 
   const startPreview = (video: VideoView) => {
     if (window.matchMedia?.('(prefers-reduced-motion: no-preference)').matches)
       setPreviewId(video.id);
   };
 
+  const details = playingHere && <Details video={playingHere} whatsapp={whatsapp} />;
+
   return (
-    <div className={styles.row}>
-      {videos.map((video, index) => {
-        const canPlayHere = Boolean(video.src || video.playerUrl);
-        return (
-          <article
-            key={video.id}
-            {...(isEditable && editable(video.id, 'reel', 'title'))}
-            className={`${styles.tile} ${index === wideIndex ? styles.tileWide : ''}`}
-            onPointerEnter={(event) => {
-              if (event.pointerType !== 'mouse') return;
-              setWideIndex(index);
-              startPreview(video);
-            }}
-            onPointerLeave={() => setPreviewId(undefined)}
-            onFocus={() => setWideIndex(index)}
-          >
-            {video.cover ? (
-              <img src={video.cover} alt="" loading="lazy" className={styles.media} />
-            ) : (
-              video.src && (
-                <video
-                  src={`${video.src}#t=0.5`}
-                  preload="metadata"
-                  muted
-                  playsInline
-                  className={styles.media}
-                />
-              )
-            )}
-            {video.src && previewId === video.id && (
-              <video src={video.src} autoPlay muted loop playsInline className={styles.preview} />
-            )}
-
-            <span className={styles.playMark} aria-hidden="true">
-              {canPlayHere ? <Play size={18} fill="currentColor" /> : <ArrowUpRight size={20} />}
-            </span>
-
-            <div className={styles.caption}>
-              {video.platform && <p className={styles.platform}>{video.platform}</p>}
-              <h3 className={styles.tileTitle}>
-                {canPlayHere ? (
-                  <button type="button" className={styles.tileAction} onClick={() => onPlay(video)}>
-                    <span className="sr-only">Play video: </span>
-                    {video.title}
-                  </button>
-                ) : (
-                  <a
-                    href={video.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={styles.tileAction}
-                  >
-                    {video.title}
-                    <span className="sr-only"> (opens on {video.platform})</span>
-                  </a>
+    <>
+      <div className={`${styles.row} ${playingHere && isTall(playingHere) ? styles.rowTall : ''}`}>
+        {videos.map((video, index) => {
+          const canPlayHere = Boolean(video.src || video.playerUrl);
+          const isPlaying = video === playingHere;
+          const isWide = playingHere ? isPlaying : index === wideIndex;
+          return (
+            <Fragment key={video.id}>
+              <article
+                {...(video.isOwn && !isPlaying && editable(video.id, 'reel', 'title'))}
+                className={`${styles.tile} ${isWide ? styles.tileWide : ''} ${
+                  isPlaying ? (isTall(video) ? styles.playingTall : styles.playing) : ''
+                }`}
+                onPointerEnter={(event) => {
+                  if (event.pointerType !== 'mouse') return;
+                  setWideIndex(index);
+                  startPreview(video);
+                }}
+                onPointerLeave={() => setPreviewId(undefined)}
+                onFocus={() => setWideIndex(index)}
+              >
+                <VideoCover video={video} className={styles.media} />
+                {video.src && previewId === video.id && !isPlaying && (
+                  <video
+                    src={video.src}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    className={styles.preview}
+                  />
                 )}
-              </h3>
-              {video.description && <p className={styles.tileText}>{video.description}</p>}
-            </div>
-          </article>
-        );
-      })}
-    </div>
+
+                {isPlaying ? (
+                  <InlinePlayer
+                    video={video}
+                    onClose={() => onPlay(undefined)}
+                    onShape={(tall) => tall && setTallIds((ids) => [...ids, video.id])}
+                  />
+                ) : (
+                  <>
+                    <span className={styles.playMark} aria-hidden="true">
+                      {canPlayHere ? (
+                        <Play size={18} fill="currentColor" />
+                      ) : (
+                        <ArrowUpRight size={20} />
+                      )}
+                    </span>
+
+                    <div className={styles.caption}>
+                      {video.platform && <p className={styles.platform}>{video.platform}</p>}
+                      <h3 className={styles.tileTitle}>
+                        {canPlayHere ? (
+                          <button
+                            ref={(element) => {
+                              buttons.current[video.id] = element;
+                            }}
+                            type="button"
+                            className={styles.tileAction}
+                            onClick={() => onPlay(video.id)}
+                          >
+                            <span className="sr-only">Play video: </span>
+                            {video.title}
+                          </button>
+                        ) : (
+                          <a
+                            href={video.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={styles.tileAction}
+                          >
+                            {video.title}
+                            <span className="sr-only"> (opens on {video.platform})</span>
+                          </a>
+                        )}
+                      </h3>
+                      {video.description && <p className={styles.tileText}>{video.description}</p>}
+                    </div>
+                  </>
+                )}
+              </article>
+              {isPlaying && !isSideBySide && details}
+            </Fragment>
+          );
+        })}
+      </div>
+      {isSideBySide && details}
+    </>
   );
 }
 
-/** Videos on the Gallery page: the doctor's own once added, the built-in ones until then. */
+/** Videos on the Gallery page: the doctor's own first, then the built-in ones. They play in place. */
 export function ClinicalExperiences() {
   const content = usePage('galleryPage');
-  const { instagram } = useContact();
-  const { videos: allVideos, isOwn } = useVideos();
-  const [playing, setPlaying] = useState<VideoView | null>(null);
-  const closePlayer = useCallback(() => setPlaying(null), []);
+  const { instagram, whatsapp } = useContact();
+  const allVideos = useVideos();
+  const [playingId, setPlayingId] = useState<string>();
+  const [showsAll, setShowsAll] = useState(false);
+  const videos = showsAll ? allVideos : allVideos.slice(0, firstCount);
+
+  if (allVideos.length === 0) return null;
 
   return (
     <section
@@ -144,12 +240,28 @@ export function ClinicalExperiences() {
           </div>
         </header>
 
-        {toRows(allVideos).map((videos) => (
-          <VideoRow key={videos[0].id} videos={videos} isEditable={isOwn} onPlay={setPlaying} />
+        {toRows(videos).map((row) => (
+          <VideoRow
+            key={row[0].id}
+            videos={row}
+            playingId={playingId}
+            onPlay={setPlayingId}
+            whatsapp={whatsapp}
+          />
         ))}
-      </div>
 
-      {playing && <VideoPlayer video={playing} onClose={closePlayer} />}
+        {videos.length < allVideos.length && (
+          <div className="mt-10 text-center">
+            <button
+              type="button"
+              className={buttonVariants({ variant: 'outlineDark' })}
+              onClick={() => setShowsAll(true)}
+            >
+              Show {allVideos.length - videos.length} more
+            </button>
+          </div>
+        )}
+      </div>
     </section>
   );
 }

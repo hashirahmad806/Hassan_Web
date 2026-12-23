@@ -1,5 +1,6 @@
 import { PlayIcon } from '@sanity/icons'
 import { defineField, defineType } from 'sanity'
+import { autoCover } from './autoCover'
 
 const INSTAGRAM_POST = /instagram\.com\/(?:[\w.]+\/)?(?:p|reels?|tv)\/[\w-]+/i
 
@@ -47,12 +48,13 @@ export const reel = defineType({
     }),
     defineField({
       name: 'coverImage',
-      title: 'Cover photo',
+      title: 'Cover photo (optional)',
       type: 'image',
       description:
-        'The picture visitors see before the video plays. An upright photo or a screenshot of the video works best. YouTube videos have one already.',
+        'The picture visitors see before the video plays. Leave it empty and one is chosen for you.',
       options: { hotspot: true },
     }),
+    autoCover('coverImage'),
     defineField({
       name: 'description',
       type: 'text',
@@ -71,7 +73,7 @@ export const reel = defineType({
       name: 'publishedAt',
       title: 'Date',
       type: 'datetime',
-      description: 'The newest six videos are shown, latest first.',
+      description: 'The newest video comes first.',
       initialValue: () => new Date().toISOString(),
       validation: (Rule) => Rule.required().error('Choose a date.'),
     }),
@@ -80,8 +82,8 @@ export const reel = defineType({
     { title: 'Newest first', name: 'newest', by: [{ field: 'publishedAt', direction: 'desc' }] },
   ],
   preview: {
-    select: { title: 'title', date: 'publishedAt', media: 'coverImage', video: 'video.asset._ref', link: 'link' },
-    prepare: ({ title, date, media, video, link }) => ({
+    select: { title: 'title', date: 'publishedAt', media: 'coverImage', auto: 'autoCover', video: 'video.asset._ref', link: 'link' },
+    prepare: ({ title, date, media, auto, video, link }) => ({
       title: title || 'Untitled video',
       subtitle: [
         date && new Date(date).toLocaleDateString('en-GB'),
@@ -92,7 +94,7 @@ export const reel = defineType({
       ]
         .filter(Boolean)
         .join(' · '),
-      media,
+      media: media ?? auto,
     }),
   },
 })

@@ -9,6 +9,9 @@ export interface VideoLink {
   cover?: string;
 }
 
+/** The website's own server finds the cover, see api/video-cover.ts. */
+const findCover = (url: string) => `/api/video-cover?link=${encodeURIComponent(url)}`;
+
 /** Works out how to show a video from the link the doctor pasted. */
 export function readVideoLink(link: string | undefined): VideoLink | undefined {
   let address: URL;
@@ -32,6 +35,7 @@ export function readVideoLink(link: string | undefined): VideoLink | undefined {
       url,
       isTall: true,
       playerUrl: post ? `https://www.instagram.com/${kind}/${post[2]}/embed/` : undefined,
+      cover: post ? findCover(`https://www.instagram.com/p/${post[2]}/`) : undefined,
     };
   }
 
@@ -58,6 +62,7 @@ export function readVideoLink(link: string | undefined): VideoLink | undefined {
       url,
       isTall: true,
       playerUrl: id ? `https://www.tiktok.com/player/v1/${id}?autoplay=1` : undefined,
+      cover: id ? findCover(url) : undefined,
     };
   }
 

@@ -142,4 +142,6 @@ export interface SanityReel {
   description?: string
   videoUrl?: string | null
   coverImage?: SanityImage
+  /** Best frame of an uploaded video, picked by the dashboard. */
+  autoCover?: SanityImage
 }

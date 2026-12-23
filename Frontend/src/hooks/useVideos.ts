@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { clinicalExperiencesContent } from '@/content';
+import { usePage } from '@/content/SiteContentProvider';
 import { useSanityList } from '@/hooks/useSanityList';
 import { urlForImage } from '@/lib/sanity/image';
 import { reelsQuery } from '@/lib/sanity/queries';
@@ -29,6 +30,8 @@ export interface VideoView {
   preview?: string;
   cover?: string;
   isTall: boolean;
+  /** Added by the doctor, so it can be edited in the dashboard. */
+  isOwn?: boolean;
 }
 
 const builtInFiles: Record<string, Pick<VideoView, 'src' | 'preview' | 'cover' | 'isTall'>> = {
@@ -44,6 +47,9 @@ const builtInVideos: VideoView[] = clinicalExperiencesContent.items.map((item) =
 
 function toVideoView(reel: SanityReel): VideoView {
   const link = readVideoLink(reel.link);
+  const cover = [reel.coverImage, reel.videoUrl && reel.autoCover].find(
+    (image) => image && image.asset,
+  );
   return {
     id: reel._id,
     title: reel.title,
@@ -52,21 +58,24 @@ function toVideoView(reel: SanityReel): VideoView {
     url: link?.url,
     src: reel.videoUrl ?? undefined,
     playerUrl: link?.playerUrl,
-    cover: reel.coverImage?.asset
-      ? urlForImage(reel.coverImage).width(1000).height(1000).fit('max').url()
-      : link?.cover,
+    cover: cover ? urlForImage(cover).width(1000).height(1000).fit('max').url() : link?.cover,
     isTall: link?.isTall ?? false,
+    isOwn: true,
   };
 }
 
-/** The doctor's own videos once added, the built-in ones until then. */
-export function useVideos(): { videos: VideoView[]; isOwn: boolean } {
+/** The doctor's own videos, newest first, then the built-in ones that he did not switch off. */
+export function useVideos(): VideoView[] {
   const saved = useSanityList<SanityReel>(fetchSanityReels, reelsQuery);
-  return useMemo(() => {
-    // The dashboard preview also receives videos that are not filled in yet
-    const own = saved
-      .filter((reel) => reel.title && (reel.videoUrl || readVideoLink(reel.link)))
-      .map(toVideoView);
-    return own.length > 0 ? { videos: own, isOwn: true } : { videos: builtInVideos, isOwn: false };
-  }, [saved]);
+  const { hiddenVideos } = usePage('galleryPage');
+  return useMemo(
+    () => [
+      // The dashboard preview also receives videos that are not filled in yet
+      ...saved
+        .filter((reel) => reel.title && (reel.videoUrl || readVideoLink(reel.link)))
+        .map(toVideoView),
+      ...builtInVideos.filter(({ id }) => !hiddenVideos.includes(id)),
+    ],
+    [saved, hiddenVideos],
+  );
 }

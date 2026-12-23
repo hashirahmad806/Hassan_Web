@@ -22,12 +22,12 @@ two match.
 | Menu | Appears on | Notes |
 | --- | --- | --- |
 | Blog Articles | `/journal` and `/journal/<web address>` | Author is optional. A future publication date hides the article until then. |
-| Videos | `/gallery` | Paste an Instagram, YouTube, TikTok or Facebook link, or upload an MP4. Links from other websites open there. The newest six are shown. |
+| Videos | `/gallery` | Paste an Instagram, YouTube, TikTok or Facebook link, or upload an MP4. Links from other websites open there. The newest is first, and visitors can open the rest with "Show more". A cover photo is optional: the best frame of an MP4 is picked in the dashboard (`components/AutoCoverInput.tsx`), and covers of links come from the platform (`api/video-cover.ts`). |
 | Before & After Cases | `/gallery` | Both photos are required. |
 | Patient Reviews | `/gallery` | Hidden until the first review is published. |
 | Research | `/research` | Publications, posts/talks/news, and degrees and awards. **Fill in details** reads a paper's DOI from Crossref. |
 
-The website's built-in videos stay until the first one is published, then they are replaced. Cases and
+The website's built-in videos stay after the client's own ones. They can be switched off in Gallery, under Videos. Cases and
 reviews have no built-in examples: each section stays hidden until the first real one is published. Published changes can take up to two minutes to appear.
 
 ### How click-to-edit works

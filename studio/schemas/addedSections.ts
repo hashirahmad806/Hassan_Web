@@ -8,6 +8,7 @@ import {
 } from '@sanity/icons'
 import type { ComponentType } from 'react'
 import { defineArrayMember, defineField, type FieldDefinition } from 'sanity'
+import { autoCover } from './autoCover'
 
 /**
  * Ready-made sections that the client can add to a page. The website draws them in its own style
@@ -281,7 +282,8 @@ export const addedSections = (name: string, title: string, group: string, places
             description: 'An MP4 under 50 MB.',
             options: { accept: 'video/mp4' },
           }),
-          image('cover', 'Cover photo', 'The picture visitors see before the video plays.'),
+          image('cover', 'Cover photo (optional)', 'Leave it empty and one is chosen for you.'),
+          autoCover('cover'),
         ],
         'cover',
       ),
@@ -301,13 +303,19 @@ export const addedSections = (name: string, title: string, group: string, places
   })
 
 /** Lets the client switch off sections that came with the website. */
-export const hiddenSections = (name: string, title: string, group: string, sections: Place[]) =>
+export const hiddenSections = (
+  name: string,
+  title: string,
+  group: string,
+  sections: Place[],
+  description = 'Tick a section to hide it from visitors. Its words are kept.',
+) =>
   defineField({
     name,
     title,
     type: 'array',
     group,
-    description: 'Tick a section to hide it from visitors. Its words are kept.',
+    description,
     of: [defineArrayMember({ type: 'string' })],
     options: { list: sections },
   })

@@ -17,6 +17,8 @@ export interface AddedSection {
   link?: string;
   video?: { asset?: { _ref: string } };
   cover?: SanityImage;
+  /** Best frame of the uploaded video, picked by the dashboard. */
+  autoCover?: SanityImage;
   lastDay?: string;
   buttonText?: string;
   buttonOpens?: string;

@@ -2,12 +2,14 @@ import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import viteImagemin from 'vite-plugin-imagemin';
 import path from 'path';
+import { apiPlugin } from './vite/apiPlugin';
 import { pageMetaPlugin } from './vite/pageMetaPlugin';
 
 export default defineConfig({
   plugins: [
     react(),
     pageMetaPlugin(),
+    apiPlugin(),
     viteImagemin({
       gifsicle: { optimizationLevel: 7 },
       optipng: { optimizationLevel: 7 },

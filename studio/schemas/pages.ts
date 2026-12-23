@@ -1,7 +1,7 @@
 import { BookIcon, CommentIcon, DocumentTextIcon, HeartIcon, ImagesIcon, UserIcon } from '@sanity/icons'
 import type { ComponentType } from 'react'
 import { defineArrayMember, defineField, defineType, type FieldDefinition } from 'sanity'
-import { addedSections } from './addedSections'
+import { addedSections, hiddenSections } from './addedSections'
 import { line, numbers, paragraph, photo, shortTexts, titledItems } from './fields'
 
 /**
@@ -248,6 +248,17 @@ export const pages = [
     line('reelsHeading', 'Heading', 'reels'),
     line('reelsHeadingAccent', 'Heading, gold part', 'reels'),
     paragraph('reelsText', 'Text', 'reels', 300),
+    hiddenSections(
+      'hiddenVideos',
+      'Hide the videos that came with the website',
+      'reels',
+      [
+        { title: 'Inside the Treatment Room', value: 'clinic' },
+        { title: 'Preventive Care & Oral Hygiene', value: 'checkup' },
+        { title: 'Precision at the Chair', value: 'treatment' },
+      ],
+      'They are shown after your own videos. Tick a video to hide it from visitors.',
+    ),
 
     line('reviewsLabel', above, 'reviews'),
     line('reviewsHeading', 'Heading', 'reviews'),

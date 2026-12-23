@@ -205,16 +205,17 @@ export const postBySlugQuery = `
   }
 `
 
-/** Instagram reels chosen by the doctor, newest first */
+/** Videos added by the doctor, newest first */
 export const reelsQuery = `
-  *[_type == "reel" && (defined(link) || defined(video.asset))] | order(publishedAt desc)[0...6] {
+  *[_type == "reel" && (defined(link) || defined(video.asset))] | order(publishedAt desc)[0...60] {
     _id,
     _type,
     title,
     link,
     description,
     "videoUrl": video.asset->url,
-    coverImage { asset, crop, hotspot, alt }
+    coverImage { asset, crop, hotspot, alt },
+    autoCover { asset }
   }
 `
 

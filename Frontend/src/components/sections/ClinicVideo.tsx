@@ -6,12 +6,17 @@ import { useHomeContent } from '@/content/SiteContentProvider';
 import { useVideos } from '@/hooks/useVideos';
 import { VideoCard } from './VideoCard';
 
-/** The newest Gallery video that can play on the website. See VideoCard for what is downloaded when. */
+/**
+ * The look around the clinic or, when the client hides that video in the Gallery form, his newest
+ * video that can play on the website. See VideoCard for what is downloaded when.
+ */
 export function ClinicVideo() {
   const { videoHeading, videoText } = useHomeContent();
-  const { videos } = useVideos();
+  const videos = useVideos();
 
-  const video = videos.find(({ src, playerUrl }) => src || playerUrl);
+  const video =
+    videos.find(({ id }) => id === 'clinic') ??
+    videos.find(({ src, playerUrl }) => src || playerUrl);
   if (!video) return null;
 
   return (
@@ -45,7 +50,7 @@ export function ClinicVideo() {
         </div>
 
         <Reveal>
-          <VideoCard video={video} />
+          <VideoCard key={video.id} video={video} />
         </Reveal>
       </div>
     </section>

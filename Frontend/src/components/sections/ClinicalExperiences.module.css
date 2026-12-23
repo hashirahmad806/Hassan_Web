@@ -1,4 +1,4 @@
-/* Gallery videos: a dark, cinema-like band of tall covers and one player */
+/* Gallery videos: a dark, cinema-like band of tall covers that play in place */
 
 .section {
   background-color: var(--night);
@@ -79,6 +79,21 @@
   overflow: hidden;
   border-radius: 6px;
   background: linear-gradient(160deg, #3a3127, #211c16);
+}
+
+/* While it plays, the tile takes the shape of the video */
+.playing {
+  aspect-ratio: 4 / 3;
+}
+
+.playingTall {
+  aspect-ratio: auto;
+  height: min(82svh, 720px);
+}
+
+.playing::after,
+.playingTall::after {
+  content: none;
 }
 
 .media,
@@ -203,10 +218,17 @@
   .row {
     display: flex;
     height: clamp(460px, 46vw, 600px);
+    transition: height 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* An upright video needs more height than the covers */
+  .rowTall {
+    height: min(88svh, 760px);
   }
 
   .tile {
     flex: 1 1 0;
+    height: auto;
     aspect-ratio: auto;
     transition: flex-grow 0.6s cubic-bezier(0.16, 1, 0.3, 1);
   }
@@ -230,95 +252,25 @@
   }
 }
 
-/* ── Player ─────────────────────────────────────────────── */
-
-.overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  display: flex;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: 5rem 1rem 1.5rem;
-  background: rgba(12, 10, 8, 0.97);
-  animation: fadeIn 0.25s ease-out;
-}
-
-.backdrop {
-  position: absolute;
-  inset: 0;
-  cursor: default;
-}
-
-.player {
-  position: relative;
-  width: min(100%, 960px);
-  margin: auto;
-  color: var(--cream);
-  outline: none;
-}
-
-.playerTall {
-  width: min(100%, 420px);
-}
-
-.closeBtn {
-  position: fixed;
-  z-index: 1;
-  top: 1rem;
-  right: 1rem;
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: #2b251e;
-  color: var(--cream);
-}
-
-.closeBtn:hover {
-  background: var(--gold);
-  color: var(--night);
-}
-
-.screen {
-  overflow: hidden;
-  border-radius: 6px;
-  background: #000;
-  aspect-ratio: 16 / 9;
-}
-
-.playerTall .screen {
-  aspect-ratio: 9 / 16;
-  max-height: 74dvh;
-  margin: 0 auto;
-}
-
-.screen video,
-.screen iframe {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  object-fit: contain;
-}
+/* ── Words of the playing video ─────────────────────────── */
 
 .details {
-  padding: 1.5rem 0 0.5rem;
+  display: grid;
+  gap: 1rem;
+  margin: 0.25rem 0 1.5rem;
 }
 
 .detailsTitle {
-  margin-top: 0.4rem;
   font-family: var(--font-headline-lg, 'Playfair Display', serif);
-  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  font-size: clamp(1.3rem, 2vw, 1.6rem);
   font-weight: 500;
-  line-height: 1.2;
+  line-height: 1.3;
 }
 
 .detailsText {
   max-width: 38rem;
-  margin-top: 0.75rem;
-  line-height: 1.65;
+  margin-top: 0.5rem;
+  line-height: 1.6;
   color: var(--line);
 }
 
@@ -327,10 +279,8 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem 1.5rem;
-  margin-top: 1.25rem;
 }
 
-.primaryBtn,
 .quietLink {
   display: inline-flex;
   align-items: center;
@@ -340,50 +290,22 @@
   font-weight: 500;
 }
 
-.primaryBtn {
-  padding: 0 1.4rem;
-  border-radius: 6px;
-  background: var(--gold);
-  color: var(--night);
-}
-
-.primaryBtn:hover {
-  background: #e2cfae;
-}
-
 .quietLink:hover {
   color: var(--gold);
 }
 
-.player a:focus-visible,
-.closeBtn:focus-visible,
+.quietLink:focus-visible,
 .followLink:focus-visible {
   outline: 2px solid var(--cream);
   outline-offset: 3px;
 }
 
 @media (min-width: 900px) {
-  .overlay {
-    padding: 1.5rem;
-  }
-
-  /* An upright video leaves room for its text beside it */
-  .playerTall {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: center;
-    gap: 3.5rem;
-    width: min(100%, 900px);
-  }
-
-  .playerTall .screen {
-    height: min(84dvh, 760px);
-    max-height: none;
-  }
-
-  .playerTall .actions {
-    flex-direction: column;
-    align-items: flex-start;
+  .details {
+    margin: 1.25rem 0 2.5rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 3rem;
   }
 }
 
@@ -394,9 +316,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .row,
   .tile,
-  .tileWide .tileText,
-  .overlay {
+  .tileWide .tileText {
     transition: none;
     animation: none;
   }

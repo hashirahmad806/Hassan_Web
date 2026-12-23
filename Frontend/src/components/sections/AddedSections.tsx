@@ -254,6 +254,7 @@ function Video(props: PartProps) {
   const link = readVideoLink(section.link);
   const src = fileUrl(section.video?.asset?._ref);
   const canPlayHere = src || link?.playerUrl;
+  const cover = section.cover?.asset ? section.cover : src ? section.autoCover : undefined;
   return (
     <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.7fr] lg:gap-16">
       <Heading {...props} />
@@ -268,8 +269,8 @@ function Video(props: PartProps) {
               url: link?.url,
               src,
               playerUrl: link?.playerUrl,
-              cover: section.cover?.asset
-                ? urlForImage(section.cover).width(1280).height(720).fit('crop').url()
+              cover: cover?.asset
+                ? urlForImage(cover).width(1280).height(720).fit('crop').url()
                 : link?.cover,
               isTall: link?.isTall ?? false,
             }}

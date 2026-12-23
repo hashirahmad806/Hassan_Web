@@ -267,6 +267,8 @@ const galleryPage = {
         'We remove as little healthy tooth as possible.',
     },
   ] as TextItem[],
+  /** Built-in videos that the client switched off. */
+  hiddenVideos: [] as string[],
   addedSections: [] as AddedSection[],
 };
 
