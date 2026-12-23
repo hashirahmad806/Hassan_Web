@@ -60,7 +60,7 @@ describe('page content from the dashboard', () => {
     for (const Page of [ServicesPage, GalleryPage, ContactPage, AboutPage]) {
       const { container, unmount } = await show(Page, null);
       expect(container).not.toHaveTextContent(
-        /500\+|50\+|10k\+|5\.0|patient satisfaction|patient rating|verified patient|VIP admission|class-100|leica|valet|(private|executive) lift/i,
+        /500\+|50\+|10k\+|5\.0|patient satisfaction|patient rating|verified patient|VIP admission|class-100|leica|valet|(private|executive) lift|espresso|chauffeur|mercedes|subterranean|CBCT|swiss|concierge hospitality|khyber range/i,
       );
       expect(screen.queryByLabelText('5 star rating')).toBeNull();
       unmount();

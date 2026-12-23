@@ -1,7 +1,6 @@
 import type {
   DoctorProfile,
   JourneyStep,
-  LocationSectionData,
   NavigationItem,
   NavLink,
   Treatment,
@@ -299,116 +298,11 @@ export const caseStudies: CaseStudy[] = [
   },
 ];
 
-export const contactContent = {
-  label: 'Get In Touch',
-  heading: 'Book Your Appointment',
-  description:
-    'Take the first step toward your ideal smile. Our team will respond within 24 hours to confirm your consultation.',
-  hours: [
-    { day: 'Monday – Friday', time: '9:00 AM – 6:00 PM' },
-    { day: 'Saturday', time: '10:00 AM – 2:00 PM' },
-    { day: 'Sunday', time: 'Closed' },
-  ],
-} as const;
-
-/**
- * Location Section Demo Content — Fully editable for Dr. Hassan's clinic sanctuary.
- * Update addresses, specifications, amenities, hours, transit times, or links below.
- */
-export const locationSectionContent: LocationSectionData = {
-  eyebrow: 'EXCLUSIVE CLINICAL SANCTUARY • PESHAWAR',
-  heading: 'The Architectural Sanctuary Where Precision Meets Discretion',
-  subheading:
-    'Situated in the premier medical quarter of Peshawar, our surgical suite offers discerning patients complete privacy, bespoke Swiss-level restorative craftsmanship, and VIP concierge hospitality.',
-  residence: {
-    badge: 'SURGICAL RESIDENCE',
-    wing: 'Floor 02 / Wing A',
-    name: 'ASH Aesthetics, 2nd Floor, GS Tower',
-    address: 'University Road / Premier Medical District, Peshawar, KPK, Pakistan',
-    coordinates: '34.0084° N, 71.5368° E',
-    specs: [
-      { icon: 'apartment', label: '2nd Floor Surgical Wing' },
-      { icon: 'parking', label: 'VIP Subterranean Bay' },
-    ],
-  },
-  amenitiesHeading: 'EXCLUSIVE SANCTUARY AMENITIES',
-  amenities: [
-    {
-      id: 'sanctuary',
-      title: 'Private VIP Waiting Sanctuary',
-      description:
-        'Curated espresso bar, tailored acoustic soundscapes, and strictly scheduled zero-crossover waiting protocols.',
-      icon: 'coffee',
-    },
-  ],
-  hoursTitle: 'Clinical Consultation Ledger',
-  hoursBadge: 'DISCRETE ADMISSION',
-  hours: [
-    {
-      day: 'Monday – Friday',
-      time: '10:00 AM – 07:00 PM',
-      note: 'By Appointment Only',
-    },
-    {
-      day: 'Saturday',
-      time: '11:00 AM – 05:00 PM',
-      note: 'Exclusive Transformations',
-    },
-    {
-      day: 'Sunday',
-      time: 'Closed for Regular Surgery',
-      note: 'International Concierge via Direct Arrangement',
-    },
-  ],
-  actions: {
-    googleMapsUrl: 'https://maps.google.com/?q=ASH+Aesthetics+GS+Tower+Peshawar',
-    googleMapsLabel: 'Open in Google Maps',
-    whatsappLabel: 'WhatsApp Concierge',
-    phoneLabel: 'Call Reception',
-    phone: '+92 334 9295638',
-  },
-  operatoryShowcase: {
-    badge: 'SUITE 201 • EXECUTIVE OPERATORY',
-    vista: 'Khyber Range Vista • 4K CBCT Rig',
-    caption: 'Dr. Hassan Aesthetic Dental Luxury Surgical Operatory in GS Tower Peshawar',
-  },
-  map: {
-    region: 'GEOGRAPHIC LOCATION • KHYBER CORRIDOR',
-    coordinates: '34.0084° N, 71.5368° E',
-    markerTitle: 'GS TOWER • FLOOR 2',
-    landmarks: [
-      { name: 'University of Peshawar', note: 'Academia Zone' },
-      { name: 'Hayatabad Medical Hub', note: '7 mins West' },
-      { name: 'Grand Trunk Expressway', note: 'Direct Arterial Access' },
-    ],
-  },
-  transitsHeading: 'DISCREET ARRIVAL & TRANSIT GUIDANCE',
-  transits: [
-    {
-      id: 'airport',
-      icon: 'plane',
-      title: "Bacha Khan Int'l Airport (PEW)",
-      duration: '18 Mins',
-      description:
-        'Direct express route via Grand Trunk / University Rd corridor. Bespoke Mercedes-Benz chauffeur transfer arranged upon VIP clinical booking.',
-    },
-    {
-      id: 'motorway',
-      icon: 'navigation',
-      title: 'Islamabad & Rawalpindi Corridor',
-      duration: '1h 45m (M-1)',
-      description:
-        'Direct transit via M-1 Motorway directly terminating at the Peshawar Interchange, leading immediately to University Road.',
-    },
-    {
-      id: 'portico',
-      icon: 'building',
-      title: 'Chauffeur & Executive Portico',
-      duration: 'Immediate',
-      description:
-        'Dedicated GS Tower drop-off bay shielded from pedestrian view. Seamless elevator transit directly up into the private clinical foyer.',
-    },
-  ],
+/** Where the clinic is, until the contact form in the dashboard is filled in. */
+export const clinicLocation = {
+  name: 'ASH Aesthetics, 2nd Floor, GS Tower',
+  address: 'University Road, Peshawar, Pakistan',
+  mapsUrl: 'https://maps.google.com/?q=ASH+Aesthetics+GS+Tower+Peshawar',
 };
 
 export const serviceOptions = [

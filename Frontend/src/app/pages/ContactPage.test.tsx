@@ -66,9 +66,9 @@ describe('ContactPage', () => {
     expect(screen.getByText(/Bespoke Surgical Blueprint/i)).toBeInTheDocument();
   });
 
-  it('renders the LocationSection with sanctuary address and map', () => {
+  it('shows where the clinic is', () => {
     renderContactPage();
-    const locationSection = screen.getByLabelText(/Clinic Sanctuary and Location/i);
+    const locationSection = screen.getByLabelText(/Visit the clinic/i);
     expect(locationSection).toBeInTheDocument();
     expect(locationSection).toHaveAttribute('id', 'location');
     expect(screen.getAllByText(/ASH Aesthetics, 2nd Floor, GS Tower/i).length).toBeGreaterThanOrEqual(1);

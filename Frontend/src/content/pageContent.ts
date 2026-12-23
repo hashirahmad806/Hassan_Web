@@ -333,10 +333,10 @@ const contactPage = {
   // Empty until the doctor adds the words of a real patient
   reviewText: '',
   reviewAuthor: '',
-  locationLabel: 'Exclusive Clinical Sanctuary • Peshawar',
-  locationHeading: 'The Architectural Sanctuary Where Precision Meets Discretion',
+  locationLabel: 'Find us',
+  locationHeading: 'Visit the clinic',
   locationText:
-    'Situated in the premier medical quarter of Peshawar, our surgical suite offers discerning patients complete privacy, bespoke Swiss-level restorative craftsmanship, and VIP concierge hospitality.',
+    'We are on the second floor of GS Tower in Peshawar. Please call or message to book a time before you visit.',
   assurances: [] as string[],
 };
 
