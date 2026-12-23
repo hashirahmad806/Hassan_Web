@@ -1,16 +1,7 @@
-import { describe, it, expect, vi, beforeAll } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import ContactPage from './ContactPage';
-
-beforeAll(() => {
-  global.IntersectionObserver = class IntersectionObserver {
-    observe = vi.fn();
-    unobserve = vi.fn();
-    disconnect = vi.fn();
-    constructor(_callback: any, _options?: any) {}
-  } as any;
-});
 
 vi.mock('@/store/preloaderStore', () => ({
   usePreloaderStore: () => true,
@@ -28,26 +19,26 @@ describe('ContactPage', () => {
   it('renders the ContactHero with live telemetry badge and headline', () => {
     renderContactPage();
     expect(
-      screen.getByText(/DIRECT ADMISSION • PRIVATE SURGICAL CONSULTATIONS/i)
+      screen.getByText('Consultations in Peshawar')
     ).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
   });
 
   it('renders the luxury booking consultation suite and form inputs', () => {
     renderContactPage();
-    expect(screen.getByLabelText(/Private Consultation Booking Form/i)).toBeInTheDocument();
+    expect(screen.getByLabelText('Book a consultation')).toBeInTheDocument();
     expect(screen.getByLabelText(/First Name/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/Last Name/i)).toBeInTheDocument();
-    expect(screen.getByLabelText(/Email Address/i)).toBeInTheDocument();
-    expect(screen.getByLabelText(/Phone/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/^Email/)).toBeInTheDocument();
+    expect(screen.getByLabelText(/Phone or WhatsApp number/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/Preferred Date/i)).toBeInTheDocument();
   });
 
   it('renders procedure selection options', () => {
     renderContactPage();
-    expect(screen.getByText('Smile Design & Veneers')).toBeInTheDocument();
-    expect(screen.getAllByText('Dental Implants').length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByText('Clear Aligners / Invisalign')).toBeInTheDocument();
+    expect(screen.getByRole('radio', { name: 'Smile design and veneers' })).toBeInTheDocument();
+    expect(screen.getByRole('radio', { name: 'Dental implants' })).toBeInTheDocument();
+    expect(screen.getByRole('radio', { name: 'Straighter teeth' })).toBeInTheDocument();
   });
 
   it('lists the ways to contact the clinic without promising how fast it replies', () => {
@@ -55,8 +46,7 @@ describe('ContactPage', () => {
     expect(screen.getByRole('heading', { name: 'Contact the clinic' })).toBeInTheDocument();
     expect(container).not.toHaveTextContent(/24.?h|\bVIP\b|immediate|surgeon blueprint/i);
     expect(screen.queryByText('Live')).toBeNull();
-    expect(screen.getAllByText(/WhatsApp Concierge/i).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByText(/Surgery Reception Call/i)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /^Phone/ })).toHaveAttribute('href', expect.stringMatching(/^tel:/));
   });
 
   it('explains the first visit in three plain steps', () => {

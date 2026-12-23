@@ -153,10 +153,10 @@ export const ctaContent = {
 
 export const galleryCategories = [
   'All Cases',
-  'Full Mouth Rehabilitation',
-  'Biomimetic Restorations',
-  'Anterior Aesthetics',
-  'Implantology',
+  'Full smile makeover',
+  'Veneers',
+  'Implants',
+  'Tooth repair',
 ];
 
 export interface CaseStudy {
@@ -175,73 +175,64 @@ export const caseStudies: CaseStudy[] = [
   {
     id: 'case-021',
     caseNumber: 'Case 021',
-    title: 'Full Arch Functional & Aesthetic Rehabilitation',
-    category: 'Full Mouth Rehabilitation',
+    title: 'Rebuilding a full set of worn teeth',
+    category: 'Full smile makeover',
     challenge:
-      'Severe generalized attrition, reduced vertical dimension of occlusion, and chronic masticatory strain affecting overall facial proportions.',
+      'Heavily worn teeth had made the bite lower, tired the jaw and changed the balance of the face.',
     solution:
-      'Complete digital mock-up, neuromuscular bite deprogramming, and full-arch layered ceramic restorations to restore natural biological contours.',
-    result:
-      'Harmonious facial aesthetics, restored vertical height, and a natural, radiantly confident smile with optimal biomechanics.',
-    beforeAlt: 'Clinical photography showing severe tooth wear and collapsed bite',
-    afterAlt:
-      'Clinical photography showing completed full mouth aesthetic and functional reconstruction',
+      'The new bite was planned with a digital mock-up and the teeth were rebuilt with layered ceramic.',
+    result: 'The bite is back at its natural height and the smile looks balanced again.',
+    beforeAlt: 'Badly worn teeth and a collapsed bite',
+    afterAlt: 'Smile after the worn teeth were rebuilt',
   },
   {
     id: 'case-042',
     caseNumber: 'Case 042',
     title: 'Complete Smile Design',
-    category: 'Anterior Aesthetics',
-    challenge:
-      'Patient presented with noticeable asymmetry, uneven incisal edges, and discoloration that compromised their confidence in professional settings.',
+    category: 'Veneers',
+    challenge: 'Uneven, discoloured front teeth made the patient less confident at work.',
     solution:
-      'A conservative approach utilizing minimal-prep, ultra-thin porcelain veneers across the maxillary anterior segment to establish ideal proportions and shade harmony.',
-    result:
-      'A luminous, structurally sound restoration that perfectly balances with the patient’s facial architecture, delivering a natural and vibrant aesthetic.',
-    beforeAlt: 'Close-up photography of patient smile before anterior aesthetic restoration',
-    afterAlt: 'Close-up photography of patient smile after porcelain veneer restoration',
+      'Very thin porcelain veneers were fixed to the upper front teeth, with little change to the teeth underneath.',
+    result: 'An even, brighter smile that suits the face.',
+    beforeAlt: 'Smile before the veneers',
+    afterAlt: 'Smile after porcelain veneers',
   },
   {
     id: 'case-089',
     caseNumber: 'Case 089',
-    title: 'Conservative Rejuvenation',
-    category: 'Biomimetic Restorations',
+    title: 'Brighter teeth without drilling',
+    category: 'Tooth repair',
     challenge:
-      'Deep intrinsic staining and micro-fractures in the enamel layer, resulting in a prematurely aged appearance of the dentition.',
+      'Deep stains and tiny cracks in the enamel made the teeth look older than they were.',
     solution:
-      'Targeted in-office laser whitening protocols followed by non-invasive resin infiltration to seal micro-defects without removing healthy tooth structure.',
-    result:
-      'Significant shade elevation and surface smoothing, restoring the youthful translucency and vibrance of the natural smile.',
-    beforeAlt: 'Photography showing discolored and micro-fractured enamel',
-    afterAlt: 'Photography showing whitened and rejuvenated smooth tooth surface',
+      'In-clinic whitening, then a thin resin to seal the small cracks. No healthy tooth was removed.',
+    result: 'Lighter, smoother teeth with a natural shine.',
+    beforeAlt: 'Stained teeth with small cracks',
+    afterAlt: 'Teeth after whitening and sealing',
   },
   {
     id: 'case-112',
     caseNumber: 'Case 112',
-    title: 'Single Anterior Implant',
-    category: 'Implantology',
+    title: 'Replacing one front tooth',
+    category: 'Implants',
     challenge:
-      'Loss of a central incisor with accompanying soft tissue defects, requiring highly demanding aesthetic integration in the visible smile zone.',
+      'A missing front tooth, with some gum lost around it, in the part of the smile people see most.',
     solution:
-      'Precision placement of a titanium implant paired with meticulous soft tissue grafting, crowned with a custom-layered ceramic restoration to mimic natural optics.',
-    result:
-      'Flawless integration with adjacent dentition, restoring full function and achieving an undetectable margin at the gingival level.',
-    beforeAlt: 'Dental photo showing missing central incisor',
-    afterAlt: 'Dental photo showing completed implant restoration with natural gingival contour',
+      'A titanium implant was placed, the gum was built up, and a custom ceramic tooth was fitted on top.',
+    result: 'The new tooth works like the others and blends in with them.',
+    beforeAlt: 'Smile with a missing front tooth',
+    afterAlt: 'Smile after the implant was fitted',
   },
   {
     id: 'case-135',
     caseNumber: 'Case 135',
-    title: 'Biomimetic Ceramic Onlay & Structural Restoration',
-    category: 'Biomimetic Restorations',
-    challenge:
-      'Extensive structural breakdown of posterior molar dentition from aged restorations, threatening tooth vitality and masticatory strength.',
-    solution:
-      'Biomimetic stress-reduced foundation combined with a custom-milled ceramic onlay meticulously replicating natural cuspal anatomy.',
-    result:
-      'Total anatomical preservation, reinforcement of natural tooth biomechanics, and invisible margin integration.',
-    beforeAlt: 'Dental macro photograph of compromised molar with recurrent decay',
-    afterAlt: 'Dental macro photograph of completed biomimetic ceramic onlay restoration',
+    title: 'Saving a broken back tooth',
+    category: 'Tooth repair',
+    challenge: 'A back tooth with old fillings had broken down and was at risk of being lost.',
+    solution: 'The tooth was rebuilt and covered with a custom-made ceramic onlay.',
+    result: 'The tooth is strong enough to chew on, and the repair is hard to see.',
+    beforeAlt: 'Broken back tooth with decay',
+    afterAlt: 'Back tooth after a ceramic onlay',
   },
 ];
 
@@ -251,15 +242,6 @@ export const clinicLocation = {
   address: 'University Road, Peshawar, Pakistan',
   mapsUrl: 'https://maps.google.com/?q=ASH+Aesthetics+GS+Tower+Peshawar',
 };
-
-export const serviceOptions = [
-  'General Consultation',
-  'Cosmetic Dentistry',
-  'Orthodontics',
-  'Dental Implants',
-  'Professional Whitening',
-  'Oral Surgery',
-];
 
 export const clinicalExperiencesContent = {
   items: [

@@ -10,13 +10,13 @@ const breakpoints = {
 type Breakpoint = keyof typeof breakpoints;
 
 /**
- * Returns true when viewport matches the given breakpoint (min-width).
+ * Returns true when the viewport is at least as wide as the breakpoint, or matches a full media query.
  */
-export function useMediaQuery(breakpoint: Breakpoint): boolean {
+export function useMediaQuery(breakpoint: Breakpoint | `(${string}`): boolean {
   const [matches, setMatches] = useState(false);
 
   useEffect(() => {
-    const query = `(min-width: ${breakpoints[breakpoint]}px)`;
+    const query = breakpoint in breakpoints ? `(min-width: ${breakpoints[breakpoint as Breakpoint]}px)` : breakpoint;
     const media = window.matchMedia(query);
     setMatches(media.matches);
 

@@ -4,6 +4,8 @@ import { ArrowRight, Calendar } from 'lucide-react';
 import { Header, Footer, MobileStickyActions, PageWrapper } from '@/components/layout';
 import { formatArticleDate, journalTopicLabel } from '@/content/journalTopics';
 import { editPage } from '@/content/editFields';
+import { PageHero } from '@/components/sections/PageHero';
+import { buttonVariants } from '@/components/ui';
 import { usePage } from '@/content/SiteContentProvider';
 import { urlForImage } from '@/lib/sanity/image';
 import { editable, onDashboardEdit } from '@/lib/sanity/dashboard';
@@ -46,62 +48,36 @@ export default function JournalPage() {
     <PageWrapper>
       <Header />
       <main className="min-h-screen bg-background">
-        {/* Luxury Obsidian Hero */}
-        <section className="relative overflow-hidden bg-[#0f0d0b] pb-20 pt-36 text-center text-[#f0e8d8] md:pb-28 md:pt-44">
-          <div
-            className="pointer-events-none absolute inset-0 opacity-40"
-            style={{
-              background:
-                'radial-gradient(ellipse 65% 55% at 50% 30%, rgba(208, 184, 146, 0.15) 0%, transparent 70%)',
-            }}
-            aria-hidden="true"
-          />
-
-          <div className="container-main relative z-10 mx-auto max-w-4xl">
-            <span
-              className="mb-4 inline-block font-label-caps text-xs uppercase tracking-[0.24em] text-[#D0B892]"
-              {...edit('label')}
+        <PageHero
+          label={{ text: content.label, edit: edit('label') }}
+          heading={{ text: content.heading, edit: edit('heading') }}
+          accent={{ text: content.headingAccent, edit: edit('headingAccent') }}
+          text={{ text: content.text, edit: edit('text') }}
+        >
+          {topics.length > 1 && (
+            <div
+              role="group"
+              aria-label="Filter articles by topic"
+              className="mt-10 flex flex-wrap gap-2"
             >
-              {content.label}
-            </span>
-            <h1 className="mb-6 font-display-lg text-4xl font-semibold tracking-tight text-[#f0e8d8] md:text-6xl">
-              <span {...edit('heading')}>{content.heading}</span>{' '}
-              <span className="italic text-[#D0B892]" {...edit('headingAccent')}>
-                {content.headingAccent}
-              </span>
-            </h1>
-            <p
-              className="mx-auto max-w-2xl font-body-md text-base leading-relaxed text-[#f0e8d8]/70 md:text-lg"
-              {...edit('text')}
-            >
-              {content.text}
-            </p>
-
-            {topics.length > 1 && (
-              <div
-                role="group"
-                aria-label="Filter articles by topic"
-                className="mt-12 flex flex-wrap items-center justify-center gap-2 border-b border-[#D0B892]/20 pb-4"
-              >
-                {['all', ...topics].map((topic) => (
-                  <button
-                    key={topic}
-                    type="button"
-                    aria-pressed={activeTopic === topic}
-                    onClick={() => setActiveTopic(topic)}
-                    className={`relative rounded-full px-5 py-2 font-button text-xs font-semibold tracking-wider transition-all duration-300 ${
-                      activeTopic === topic
-                        ? 'bg-[#D0B892] text-[#0f0d0b] shadow-[0_0_20px_rgba(208,184,146,0.3)]'
-                        : 'text-[#f0e8d8]/65 hover:text-[#D0B892]'
-                    }`}
-                  >
-                    {topic === 'all' ? 'All Articles' : journalTopicLabel(topic)}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-        </section>
+              {['all', ...topics].map((topic) => (
+                <button
+                  key={topic}
+                  type="button"
+                  aria-pressed={activeTopic === topic}
+                  onClick={() => setActiveTopic(topic)}
+                  className={`min-h-11 rounded border px-4 font-body-md text-base transition-colors ${
+                    activeTopic === topic
+                      ? 'border-gold-accent bg-gold-accent text-night'
+                      : 'border-cream/40 text-cream hover:border-gold-accent'
+                  }`}
+                >
+                  {topic === 'all' ? 'All articles' : journalTopicLabel(topic)}
+                </button>
+              ))}
+            </div>
+          )}
+        </PageHero>
 
         <section
           className="section-padding bg-surface"
@@ -126,7 +102,7 @@ export default function JournalPage() {
                 <button
                   type="button"
                   onClick={loadPosts}
-                  className="rounded-full bg-primary px-7 py-3 font-button text-sm text-on-primary transition-colors hover:bg-gold-accent hover:text-on-surface"
+                  className={buttonVariants()}
                 >
                   Try again
                 </button>
@@ -171,10 +147,10 @@ export default function JournalPage() {
                   <div className="flex flex-1 flex-col justify-between p-8">
                     <div>
                       <div className="mb-4 flex items-center justify-between gap-4">
-                        <span className="font-label-caps text-[10px] font-bold uppercase tracking-widest text-primary">
+                        <span className="font-body-md text-sm font-bold text-primary">
                           {journalTopicLabel(post.category)}
                         </span>
-                        <span className="shrink-0 font-body-md text-xs text-on-surface-variant">
+                        <span className="shrink-0 font-body-md text-sm text-on-surface-variant">
                           {post.readTimeMinutes ?? 1} min read
                         </span>
                       </div>
@@ -194,9 +170,9 @@ export default function JournalPage() {
                       </p>
                     </div>
 
-                    <div className="flex items-center justify-between border-t border-outline-variant/20 pt-4 text-xs text-on-surface-variant">
-                      <span className="flex items-center gap-1.5 font-label-caps text-[11px]">
-                        <Calendar size={12} className="text-gold-accent" aria-hidden="true" />
+                    <div className="flex items-center justify-between border-t border-outline-variant/20 pt-4 text-sm text-on-surface-variant">
+                      <span className="flex items-center gap-1.5 font-body-md text-sm">
+                        <Calendar size={12} className="text-gold-deep" aria-hidden="true" />
                         {formatArticleDate(post.publishedAt)}
                       </span>
                       <span

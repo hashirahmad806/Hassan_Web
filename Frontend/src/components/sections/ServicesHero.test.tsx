@@ -1,75 +1,48 @@
-import { describe, it, expect, vi, beforeAll } from 'vitest';
+import { afterEach, describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { ServicesHero } from './ServicesHero';
 
-beforeAll(() => {
-  Object.defineProperty(HTMLVideoElement.prototype, 'play', {
-    configurable: true,
-    value: vi.fn().mockResolvedValue(undefined),
-  });
-
-  global.IntersectionObserver = class IntersectionObserver {
-    observe = vi.fn();
-    unobserve = vi.fn();
-    disconnect = vi.fn();
-    constructor(_callback: any, _options?: any) {}
-  } as any;
-});
-
-function renderServicesHero() {
-  return render(
+const renderHero = () =>
+  render(
     <MemoryRouter>
       <ServicesHero />
     </MemoryRouter>,
   );
-}
+
+afterEach(() => vi.restoreAllMocks());
 
 describe('ServicesHero', () => {
-  it('renders background video with autoplay, loop, muted, and playsinline attributes', () => {
-    const { container } = renderServicesHero();
-    const video = container.querySelector('video');
-    expect(video).toBeInTheDocument();
-    expect(video).toHaveAttribute('autoplay');
-    expect(video).toHaveAttribute('loop');
-    expect((video as HTMLVideoElement).muted).toBe(true);
+  it('shows phones a photo and does not load the video', () => {
+    const { container } = renderHero();
+    expect(container.querySelector('video')).toBeNull();
+    expect(container.querySelector('img')).toHaveAttribute('src', expect.stringContaining('.webp'));
+  });
+
+  it('plays a silent video on a large screen', () => {
+    vi.spyOn(window, 'matchMedia').mockImplementation(
+      (query) =>
+        ({
+          matches: query.includes('min-width: 1024px') && query.includes('no-preference'),
+          addEventListener: vi.fn(),
+          removeEventListener: vi.fn(),
+        }) as unknown as MediaQueryList,
+    );
+    const { container } = renderHero();
+    const video = container.querySelector('video')!;
+    expect(video.muted).toBe(true);
     expect(video).toHaveAttribute('playsinline');
-    expect(video?.getAttribute('src')).toContain("Dentist_examining_patient's_teeth_1080p_20260914005225.mp4");
+    expect(video).toHaveAttribute('src', expect.stringContaining('services_top.mp4'));
   });
 
-  it('renders treatment portfolio badge and doctor attribution', () => {
-    renderServicesHero();
-    expect(screen.getByText(/Treatment Portfolio · Dr\. Hassan Salman/i)).toBeInTheDocument();
-  });
-
-  it('renders headline with accessible label', () => {
-    renderServicesHero();
-    const heading = screen.getByRole('heading', { level: 1 });
-    expect(heading).toBeInTheDocument();
-    expect(heading).toHaveTextContent(/Craft/i);
-    expect(heading).toHaveTextContent(/Dentistry/i);
-  });
-
-  it('renders dual CTAs for consultation and exploration', () => {
-    renderServicesHero();
-    const consultLink = screen.getByRole('link', { name: /Schedule Consultation/i });
-    expect(consultLink).toHaveAttribute('href', '/contact');
-
-    const exploreLink = screen.getByRole('link', { name: /Explore Treatments/i });
-    expect(exploreLink).toHaveAttribute('href', '#treatment-directory');
-  });
-
-  it('renders the clinical stats', () => {
-    renderServicesHero();
-    expect(screen.getByText('3+')).toBeInTheDocument();
-    expect(screen.getByText('Years Expertise')).toBeInTheDocument();
-  });
-
-  it('renders floating preview treatment cards with anchors', () => {
-    renderServicesHero();
-    expect(screen.getByText('Porcelain Veneers')).toBeInTheDocument();
-    expect(screen.getByText('Dental Implants')).toBeInTheDocument();
-    expect(screen.getByText('Orthodontics')).toBeInTheDocument();
-    expect(screen.getByText('Preventative Care')).toBeInTheDocument();
+  it('has one heading that reads as a sentence, and links to booking and the treatments', () => {
+    renderHero();
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('The Craft of Dentistry');
+    expect(screen.getByRole('link', { name: 'Book Consultation' })).toHaveAttribute('href', '/contact');
+    expect(screen.getByRole('link', { name: 'See all treatments' })).toHaveAttribute(
+      'href',
+      '#treatment-directory',
+    );
+    expect(screen.getByText('Years of experience')).toBeInTheDocument();
   });
 });

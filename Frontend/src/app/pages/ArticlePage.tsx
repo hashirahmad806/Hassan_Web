@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { Header, Footer, MobileStickyActions, PageWrapper } from '@/components/layout';
+import { buttonVariants } from '@/components/ui';
 import { ArticleBody } from '@/components/journal/ArticleBody';
 import { useLenis } from '@/hooks';
 import { formatArticleDate, journalTopicLabel } from '@/content/journalTopics';
@@ -89,7 +90,7 @@ export default function ArticlePage() {
                 <button
                   type="button"
                   onClick={retry}
-                  className="rounded-full bg-primary px-7 py-3 font-button text-sm text-on-primary transition-colors hover:bg-gold-accent hover:text-on-surface"
+                  className={buttonVariants()}
                 >
                   Try again
                 </button>
@@ -105,7 +106,7 @@ export default function ArticlePage() {
             {loadState === 'ready' && post && (
               <article>
                 <header className="mb-10">
-                  <p className="mb-4 font-label-caps text-xs uppercase tracking-widest text-primary">
+                  <p className="mb-4 font-body-md text-sm text-primary">
                     {journalTopicLabel(post.category)}
                   </p>
                   <h1
@@ -143,15 +144,15 @@ export default function ArticlePage() {
                   </div>
                 )}
 
-                <div className="mt-16 rounded-2xl bg-[#0f0d0b] p-8 text-center text-[#f0e8d8]">
+                <div className="mt-16 rounded-2xl bg-night p-8 text-center text-cream">
                   <h2 className="mb-5 font-headline-md text-2xl">
                     Have a question about your teeth?
                   </h2>
                   <Link
                     to="/contact"
-                    className="inline-block rounded-full bg-[#D0B892] px-7 py-3 font-button text-sm font-semibold text-[#0f0d0b] transition-colors hover:bg-[#e0caa4]"
+                    className={buttonVariants({ variant: 'gold' })}
                   >
-                    Book an appointment
+                    Book Consultation
                   </Link>
                 </div>
               </article>

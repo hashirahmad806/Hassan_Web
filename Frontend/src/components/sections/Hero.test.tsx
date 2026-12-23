@@ -11,13 +11,6 @@ beforeAll(() => {
     configurable: true,
     value: vi.fn().mockResolvedValue(undefined),
   });
-
-  global.IntersectionObserver = class IntersectionObserver {
-    observe = vi.fn();
-    unobserve = vi.fn();
-    disconnect = vi.fn();
-    constructor(_callback: any, _options?: any) {}
-  } as any;
 });
 
 // GSAP — stubs out the timeline to avoid ScrollTrigger issues in jsdom

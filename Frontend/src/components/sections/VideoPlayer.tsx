@@ -44,7 +44,15 @@ export function VideoPlayer({ video, onClose }: { video: VideoView; onClose: () 
   }, [onClose]);
 
   return createPortal(
-    <div className={styles.overlay} onClick={onClose} data-lenis-prevent>
+    <div className={styles.overlay} data-lenis-prevent>
+      {/* Clicking beside the video closes it. The keyboard has Escape and the close button. */}
+      <button
+        type="button"
+        tabIndex={-1}
+        aria-hidden="true"
+        className={styles.backdrop}
+        onClick={onClose}
+      />
       <div
         ref={dialogRef}
         role="dialog"
@@ -52,7 +60,6 @@ export function VideoPlayer({ video, onClose }: { video: VideoView; onClose: () 
         aria-label={video.title}
         tabIndex={-1}
         className={`${styles.player} ${isTall ? styles.playerTall : ''}`}
-        onClick={(event) => event.stopPropagation()}
       >
         <button
           type="button"
@@ -65,6 +72,8 @@ export function VideoPlayer({ video, onClose }: { video: VideoView; onClose: () 
 
         <div className={styles.screen}>
           {video.src ? (
+            // The clinic's videos come without caption files
+            // eslint-disable-next-line jsx-a11y/media-has-caption
             <video
               src={video.src}
               poster={video.cover}
@@ -95,7 +104,7 @@ export function VideoPlayer({ video, onClose }: { video: VideoView; onClose: () 
               className={styles.primaryBtn}
               onClick={onClose}
             >
-              <span>Book a consultation</span>
+              <span>Book Consultation</span>
               <ArrowRight size={15} aria-hidden="true" />
             </Link>
             <a

@@ -76,7 +76,7 @@ export function Treatments() {
                 {...editHome(itemPath('services', service))}
                 className={`group relative flex overflow-hidden rounded-2xl ${
                   isLarge
-                    ? `min-h-[420px] items-end bg-[#14110e] text-white lg:min-h-[620px] ${
+                    ? `min-h-[420px] items-end bg-night text-white lg:min-h-[620px] ${
                         services.length > 1 ? '' : 'lg:col-span-2'
                       }`
                     : 'min-h-[180px] bg-surface-container-lowest shadow-[0_1px_0_#e8ddcf] transition-shadow duration-300 hover:shadow-[0_14px_36px_rgba(110,92,60,0.14)]'
@@ -104,7 +104,7 @@ export function Treatments() {
                     {isLarge && (
                       <div
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#14110e]/95 via-[#14110e]/35 to-transparent"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-night/95 via-night/35 to-transparent"
                       />
                     )}
                   </div>

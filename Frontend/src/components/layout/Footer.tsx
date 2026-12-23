@@ -63,7 +63,7 @@ export function Footer({ hidePreFooter = false }: FooterProps = {}) {
 
         <div className={styles.columns}>
           <div className={styles.clinic}>
-            <h3 className={styles.title}>{contact.name}</h3>
+            <h2 className={styles.title}>{contact.name}</h2>
             <address className={styles.address}>
               <p {...editContact('address')}>{contact.address}</p>
               <a
@@ -89,7 +89,7 @@ export function Footer({ hidePreFooter = false }: FooterProps = {}) {
           </div>
 
           <nav aria-label="Treatments">
-            <h3 className={styles.title}>Treatments</h3>
+            <h2 className={styles.title}>Treatments</h2>
             <ul>
               {treatmentGroups
                 .filter((group) => group.title)
@@ -104,7 +104,7 @@ export function Footer({ hidePreFooter = false }: FooterProps = {}) {
           </nav>
 
           <nav aria-label="Clinic">
-            <h3 className={styles.title}>Clinic</h3>
+            <h2 className={styles.title}>Clinic</h2>
             <ul>
               {clinicLinks.map(({ label, href }) => (
                 <li key={href}>
@@ -117,7 +117,7 @@ export function Footer({ hidePreFooter = false }: FooterProps = {}) {
           </nav>
 
           <div className={styles.hours}>
-            <h3 className={styles.title}>Opening hours</h3>
+            <h2 className={styles.title}>Opening hours</h2>
             <dl>
               {clinicHours(contact).map((slot) => (
                 <div

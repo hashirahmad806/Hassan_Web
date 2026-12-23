@@ -7,8 +7,8 @@
   flex-direction: column;
   overflow: hidden;
   padding-top: 72px;
-  background: #14110e;
-  color: #f6f0eb;
+  background: var(--night);
+  color: var(--cream);
 }
 
 /* ── Photo ── */
@@ -26,7 +26,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(to bottom, #14110e 0%, transparent 22%, transparent 70%, #14110e 100%);
+  background: linear-gradient(to bottom, var(--night) 0%, transparent 22%, transparent 70%, var(--night) 100%);
 }
 
 .photoImg {
@@ -61,7 +61,7 @@
 
 .headlineAccent {
   font-style: italic;
-  color: #d0b892;
+  color: var(--gold);
 }
 
 /* Each word slides up from behind its own edge */
@@ -112,7 +112,7 @@
 }
 
 .buttonGold {
-  background: #d0b892;
+  background: var(--gold);
   color: #1a1714;
 }
 
@@ -123,11 +123,11 @@
 .buttonOutline {
   border: 1px solid rgba(246, 240, 235, 0.4);
   background: rgba(20, 17, 14, 0.35);
-  color: #f6f0eb;
+  color: var(--cream);
 }
 
 .buttonOutline:hover {
-  border-color: #d0b892;
+  border-color: var(--gold);
 }
 
 /* ── Facts ── */
@@ -145,7 +145,7 @@
   padding: 26px 22px;
   list-style: none;
   border-radius: 14px 14px 0 0;
-  background: #fff8f3;
+  background: var(--surface);
   color: #1d1b18;
 }
 
@@ -169,7 +169,7 @@
   font-family: 'Inter', sans-serif;
   font-size: 14.5px;
   line-height: 1.5;
-  color: #4d463c;
+  color: var(--ink-soft);
 }
 
 .factAction {
@@ -206,7 +206,7 @@
 
   .photo::after {
     background:
-      linear-gradient(to right, #14110e 0%, rgba(20, 17, 14, 0.5) 20%, transparent 46%),
+      linear-gradient(to right, var(--night) 0%, rgba(20, 17, 14, 0.5) 20%, transparent 46%),
       linear-gradient(to top, rgba(20, 17, 14, 0.7) 0%, transparent 30%),
       linear-gradient(to bottom, rgba(20, 17, 14, 0.82) 0%, transparent 18%);
   }

@@ -2,6 +2,7 @@ import { lazy, Suspense, type ReactNode } from 'react';
 import { Routes, Route } from 'react-router-dom';
 
 import HomePage from '@/app/pages/HomePage';
+import { PageHead } from '@/app/PageHead';
 import { ScrollToLocation } from '@/app/ScrollToLocation';
 import { useSiteContentReady } from '@/content/SiteContentProvider';
 const AboutPage = lazy(() => import('@/app/pages/AboutPage'));
@@ -25,6 +26,7 @@ function WhenContentReady({ children }: { children: ReactNode }) {
 export function AppRouter() {
   return (
     <>
+      <PageHead />
       <ScrollToLocation />
       <Routes>
         <Route path="/" element={<HomePage />} />

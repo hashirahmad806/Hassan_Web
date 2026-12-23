@@ -21,14 +21,14 @@ global.IntersectionObserver = class IntersectionObserver {
   unobserve = () => {};
   disconnect = () => {};
   constructor() {}
-} as any;
+} as unknown as typeof IntersectionObserver;
 
 global.ResizeObserver = class ResizeObserver {
   observe = () => {};
   unobserve = () => {};
   disconnect = () => {};
   constructor() {}
-} as any;
+} as unknown as typeof ResizeObserver;
 
 // Tests must never reach the real Sanity project. Individual tests override this.
 beforeEach(() => {

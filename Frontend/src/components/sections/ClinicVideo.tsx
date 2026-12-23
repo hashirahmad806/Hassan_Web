@@ -18,7 +18,7 @@ export function ClinicVideo() {
 
   return (
     <section
-      className="bg-[#f3e8d9] py-16 text-charcoal-text md:py-28"
+      className="bg-sand py-16 text-charcoal-text md:py-28"
       aria-labelledby="video-heading"
     >
       <div className="container-main grid items-center gap-10 lg:grid-cols-[1fr_1.7fr] lg:gap-16">
@@ -38,7 +38,7 @@ export function ClinicVideo() {
           </p>
           <Link
             to="/gallery"
-            className="group mt-6 inline-flex min-h-11 items-center gap-2 font-body-md text-base font-semibold text-[#765d33] underline-offset-4 hover:underline"
+            className="group mt-6 inline-flex min-h-11 items-center gap-2 font-body-md text-base font-semibold text-gold-deep underline-offset-4 hover:underline"
           >
             See the gallery
             <ArrowRight
@@ -65,7 +65,7 @@ export function ClinicVideo() {
             )}
             <span
               aria-hidden="true"
-              className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#765d33] shadow-[0_8px_30px_rgba(0,0,0,0.35)] transition-transform duration-300 group-active:scale-95 motion-safe:group-hover:scale-110 md:h-20 md:w-20"
+              className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-gold-deep shadow-[0_8px_30px_rgba(0,0,0,0.35)] transition-transform duration-300 group-active:scale-95 motion-safe:group-hover:scale-110 md:h-20 md:w-20"
             >
               <Play size={26} fill="currentColor" className="ml-1" />
             </span>

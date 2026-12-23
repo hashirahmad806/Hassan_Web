@@ -56,13 +56,13 @@ const aboutPage = {
 };
 
 const servicesPage = {
-  heroLabel: 'Treatment Portfolio · Dr. Hassan Salman',
+  heroLabel: 'Dental treatments · Dr. Hassan Salman',
   heroHeading: 'The Craft',
   heroHeadingAccent: 'of Dentistry',
   heroText:
-    'Curated specialized dental and aesthetic treatments designed to elevate your health and confidence in a serene, luxurious environment. Every procedure merges micro-surgical precision with biomimetic artistry.',
+    'From a check-up to implants and a new smile. See what each treatment involves and who it helps, then book when you are ready.',
   heroStats: [
-    { value: '3+', label: 'Years Expertise' },
+    { value: '3+', label: 'Years of experience' },
   ] as StatItem[],
   heroPhotos: [
     { title: 'Porcelain Veneers' },
@@ -70,65 +70,65 @@ const servicesPage = {
     { title: 'Orthodontics' },
     { title: 'Preventative Care' },
   ] as PhotoItem[],
-  standardsLabel: 'Scientific Standards',
-  standardsHeading: 'Clinical Excellence',
+  standardsLabel: 'How we work',
+  standardsHeading: 'Careful, planned treatment',
   standardsText:
-    'Setting the standard in modern dental care through uncompromising precision and technology.',
+    'Every treatment starts with a close look at your teeth and a plan you understand.',
   standards: [
     {
       title: 'Digital Smile Design',
       description:
-        'Advanced 3D imaging and facial analysis to predictably design and simulate your optimal smile before any treatment begins.',
+        '3D images of your teeth and face help plan your new smile before any treatment begins.',
     },
     {
       title: 'Micro-Dentistry',
       description:
-        'Utilizing high-powered surgical microscopes for ultra-conservative treatments, preserving more of your natural tooth structure.',
+        'Working under a surgical microscope helps us keep more of your natural tooth.',
     },
   ] as TextItem[],
-  pillarsLabel: 'Aesthetic Standard of Care',
-  pillarsHeading: 'Four Pillars of Clinical Precision',
+  pillarsLabel: 'Our standard of care',
+  pillarsHeading: 'Four things we care about',
   pillarsText:
-    "Every treatment at Dr. Hassan's clinic adheres to uncompromising biological, structural, and aesthetic benchmarks.",
+    'What you can expect from every treatment at the clinic.',
   pillars: [
     {
-      title: 'Biomimetic Philosophy',
+      title: 'Keeping your natural teeth',
       description:
-        'Conservative micro-dentistry preserving natural tooth vitality and structural integrity.',
+        'We remove as little healthy tooth as possible.',
     },
     {
-      title: 'Digital Smile Blueprint',
+      title: 'Digital smile preview',
       description:
-        'High-resolution 3D photogrammetry and facial simulation prior to any tooth preparation.',
+        'You see a 3D preview of your smile before any tooth is prepared.',
     },
     {
-      title: 'Master Ceramist Artistry',
+      title: 'Hand-layered ceramics',
       description:
-        'Custom hand-layered ceramic restorations matched to natural optical enamel translucency.',
+        'Crowns and veneers are layered by hand to match the colour and shine of your own teeth.',
     },
     {
-      title: 'Hospital-Grade Asepsis',
-      description: 'Strict Class-B vacuum autoclave protocols and sterile operatory environments.',
+      title: 'Hospital-grade hygiene',
+      description: 'Instruments are sterilised in a Class B autoclave and the treatment room is kept sterile.',
     },
   ] as TextItem[],
   treatmentGroups: [
     {
       id: 'restorative',
       title: 'Restorative Dentistry',
-      subtitle: 'Rebuilding strength, function, and aesthetics.',
-      indications: ['Severe tooth decay', 'Missing teeth', 'Structural damage or wear'],
+      subtitle: 'Repairing damaged teeth and replacing missing ones.',
+      indications: ['Deep tooth decay', 'Missing teeth', 'Worn or broken teeth'],
       treatments: [
         {
           title: 'Dental Implants',
           description:
-            'The gold standard for tooth replacement. Biocompatible titanium fixtures that mimic natural tooth roots, providing a permanent foundation for custom restorations.',
-          benefit: 'Prevents bone loss and restores full masticatory function.',
+            'A small titanium post is placed in the jaw to act as a new tooth root. A custom-made tooth is then fixed on top.',
+          benefit: 'Fills the gap and helps you chew comfortably again.',
         },
         {
           title: 'Porcelain Crowns',
           description:
-            'Custom-milled ceramic caps that encase severely damaged teeth. Designed to perfectly match the translucency and shade of your natural dentition.',
-          benefit: 'Long-lasting structural reinforcement with elite aesthetics.',
+            'A custom-made ceramic cap that covers and protects a badly damaged tooth. Its shade is matched to your other teeth.',
+          benefit: 'Makes a weak tooth strong again and looks natural.',
         },
         {
           title: 'Root Canal Treatment',
@@ -141,8 +141,8 @@ const servicesPage = {
     {
       id: 'cosmetic',
       title: 'Cosmetic Enhancement',
-      subtitle: 'Refining symmetry, shade, and proportion.',
-      indications: ['Discoloration or staining', 'Minor misalignments', 'Gaps or irregular shapes'],
+      subtitle: 'Improving the shape, shade and balance of your smile.',
+      indications: ['Stained or yellow teeth', 'Slightly uneven teeth', 'Gaps, chips or odd shapes'],
       treatments: [
         {
           title: 'Smile Design',
@@ -153,38 +153,38 @@ const servicesPage = {
         {
           title: 'Porcelain Veneers',
           description:
-            'Ultra-thin, custom-made ceramic shells bonded to the front surface of teeth to comprehensively transform your smile’s appearance.',
-          benefit: 'Dramatic, stain-resistant smile transformation.',
+            'Thin, custom-made ceramic covers bonded to the front of your teeth to change their shape and colour.',
+          benefit: 'Changes shape and colour together, and resists stains.',
         },
         {
           title: 'Professional Whitening',
           description:
-            'Clinical-grade bleaching treatments that safely and effectively lift deep stains, offering results far superior to over-the-counter options.',
-          benefit: 'Immediate, predictable brightening of your natural teeth.',
+            'A whitening treatment done by the dentist to lift stains from your natural teeth.',
+          benefit: 'Brightens your own teeth without changing their shape.',
         },
       ],
     },
     {
       id: 'preventative',
       title: 'Preventative Care',
-      subtitle: 'The foundation of long-term oral health.',
+      subtitle: 'Keeping your teeth and gums healthy for longer.',
       indications: [
-        'Routine maintenance',
-        'Early detection of pathology',
-        'Periodontal management',
+        'Regular check-ups',
+        'Finding problems early',
+        'Sore or bleeding gums',
       ],
       treatments: [
         {
           title: 'Comprehensive Exams',
           description:
-            'Detailed assessments utilizing advanced imaging, oral cancer screening, and periodontal probing to monitor your oral health baseline.',
-          benefit: 'Early intervention minimizes need for invasive treatments.',
+            'A full check of your teeth and gums, with dental images and a check for signs of mouth cancer.',
+          benefit: 'Problems found early are easier to treat.',
         },
         {
           title: 'Periodontal Therapy',
           description:
-            'Advanced cleaning protocols (scaling and root planing) to manage gum disease, remove subgingival calculus, and promote tissue reattachment.',
-          benefit: 'Preserves the supporting structures of your teeth.',
+            'Deep cleaning above and below the gum line to treat gum disease and remove hard deposits.',
+          benefit: 'Protects the gums and bone that hold your teeth.',
         },
       ],
     },
@@ -239,13 +239,13 @@ const researchPage = {
 };
 
 const galleryPage = {
-  heroLabel: 'Clinical Portfolio · Dr. Hassan Aesthetics',
+  heroLabel: 'Smile gallery · Dr. Hassan',
   heroHeading: 'Where Art',
   heroHeadingAccent: 'Meets Dentistry',
   heroText:
-    'An archive of clinical excellence — complex oral rehabilitations, bespoke porcelain veneers, and full-arch restorations, each meticulously documented from first consultation to final reveal.',
+    'See treatment cases and short videos from the clinic, with the problem, the treatment and the result explained in plain words.',
   heroStats: [
-    { value: '4', label: 'Specialisms' },
+    { value: '4', label: 'Treatment areas' },
   ] as StatItem[],
   heroPhotos: [
     { title: 'Veneers' },
@@ -253,43 +253,43 @@ const galleryPage = {
     { title: 'Full Rehab' },
     { title: 'Smile Makeover' },
   ] as PhotoItem[],
-  casesLabel: 'Documented Clinical Archive',
-  casesHeading: 'Clinical Case Studies',
+  casesLabel: 'Treatment cases',
+  casesHeading: 'Problems, treatments and results',
   casesText:
-    'An archive of clinical excellence. Explore detailed accounts of complex oral rehabilitations, where meticulous scientific planning meets refined aesthetic execution.',
-  approachHeading: 'The Clinical Approach',
+    'Choose a kind of treatment to see what was wrong, what was done and how it turned out.',
+  approachHeading: 'How we approach each case',
   approachText:
-    'Every case presented here is a testament to our core philosophy: balancing form and function. By utilizing state-of-the-art diagnostic imaging and conservative, biomimetic principles, we achieve outcomes that are structurally sound and visually imperceptible from natural dentition.',
-  reelsLabel: 'Clinical Experience in Motion',
-  reelsHeading: 'Surgical Artistry &',
-  reelsHeadingAccent: 'In-Practice Care',
+    'We aim for a result that works well and looks natural, and we keep as much of the healthy tooth as we can.',
+  reelsLabel: 'From the clinic',
+  reelsHeading: 'Inside the clinic,',
+  reelsHeadingAccent: 'on video',
   reelsText:
     'Step inside the clinic: short videos of care, advice and everyday work at the dental chair.',
-  reviewsLabel: 'Patient Perspectives · Verified Results',
-  reviewsHeading: 'Voices of Transformation &',
-  reviewsHeadingAccent: 'Lasting Confidence',
+  reviewsLabel: 'Patient reviews',
+  reviewsHeading: 'What patients say',
+  reviewsHeadingAccent: 'about their care',
   reviewsText:
-    'Direct accounts of restorative precision, aesthetic smile makeovers, and life-changing patient care under the clinical stewardship of Dr. Hassan Salman.',
-  bannerLabel: 'Tailored Consultation · GS Tower Peshawar',
-  bannerHeading: 'Begin Your Bespoke',
-  bannerHeadingAccent: 'Smile Journey',
+    'In the words of people treated by Dr. Hassan.',
+  bannerLabel: 'GS Tower, Peshawar',
+  bannerHeading: 'Thinking about',
+  bannerHeadingAccent: 'your own smile?',
   bannerText:
-    'Inspired by our documented clinical cases? Schedule a private clinical evaluation with Dr. Hassan Salman at ASH Aesthetics, 2nd Floor, GS Tower, Peshawar to formulate your customized aesthetic blueprint.',
+    'Book a consultation with Dr. Hassan Salman. He will look at your teeth, explain your options and answer your questions.',
   bannerPoints: [
     {
-      title: 'Private Operatory Suite',
+      title: 'Time with Dr. Hassan',
       description:
-        'Dedicated, unhurried one-on-one clinical time with Dr. Hassan in our modern GS Tower surgical operatory.',
+        'You talk with Dr. Hassan one to one, without being rushed.',
     },
     {
-      title: 'Digital Aesthetic Blueprint',
+      title: 'Digital smile preview',
       description:
-        'Detailed 3D facial analysis and smile simulation so you visualize your outcome before treatment begins.',
+        'A 3D preview of your smile shows the planned result before treatment begins.',
     },
     {
-      title: 'Biomimetic Preservation',
+      title: 'Keeping your natural teeth',
       description:
-        'Ultra-conservative micro-dentistry designed to preserve your natural tooth structure with lifelong longevity.',
+        'We remove as little healthy tooth as possible.',
     },
   ] as TextItem[],
 };
@@ -302,16 +302,16 @@ const journalPage = {
 };
 
 const contactPage = {
-  heroNote: 'Direct Admission • Private Surgical Consultations',
-  heroHeading: 'Curating Bespoke',
-  heroHeadingAccent: 'Smiles & Confidence',
+  heroNote: 'Consultations in Peshawar',
+  heroHeading: 'Book your visit',
+  heroHeadingAccent: 'with Dr. Hassan',
   heroText:
-    'Step into an atmosphere of quiet discretion and bespoke surgical mastery. Schedule your private clinical evaluation directly with Dr. Hassan Salman at our GS Tower surgical operatory in Peshawar.',
-  heroButton: 'Reserve Consultation Suite',
+    'Fill in a short form and send it on WhatsApp, or call the clinic. You will see Dr. Hassan Salman at GS Tower in Peshawar.',
+  heroButton: 'Book Consultation',
   heroStats: [
-    { value: '100%', label: 'Discretion & Privacy', sub: 'Confidential surgical intake' },
+    { value: '100%', label: 'Private', sub: 'Your visit and your details stay confidential' },
   ] as StatItem[],
-  visitHeading: 'What to Expect at Your Visit',
+  visitHeading: 'What to expect at your visit',
   visitSteps: [
     {
       title: 'A check-up',

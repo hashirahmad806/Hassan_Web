@@ -1,50 +1,73 @@
-import type { ReactNode } from 'react';
 import type { EditAttribute } from '@/lib/sanity/dashboard';
 
 export interface SectionHeadingProps {
+  id?: string;
   label?: string;
   heading: string;
+  /** Second part of the heading, in gold. */
+  accent?: string;
   description?: string;
   align?: 'left' | 'center';
+  /** `dark` is for sections with a dark background. */
+  tone?: 'light' | 'dark';
   className?: string;
-  children?: ReactNode;
-  /** Makes the heading clickable in the dashboard. */
-  headingEdit?: EditAttribute;
+  /** These make the words clickable in the dashboard. */
   labelEdit?: EditAttribute;
+  headingEdit?: EditAttribute;
+  accentEdit?: EditAttribute;
+  descriptionEdit?: EditAttribute;
 }
 
-/**
- * Standardized section heading with optional label and description.
- */
+/** The heading of a page section: small line, heading and introduction. */
 export function SectionHeading({
+  id,
   label,
   heading,
+  accent,
   description,
-  align = 'center',
+  align = 'left',
+  tone = 'light',
   className = '',
-  headingEdit,
   labelEdit,
+  headingEdit,
+  accentEdit,
+  descriptionEdit,
 }: SectionHeadingProps) {
-  const alignClass = align === 'center' ? 'text-center mx-auto' : 'text-left';
+  const isDark = tone === 'dark';
+  const gold = isDark ? 'text-gold-accent' : 'text-gold-deep';
 
   return (
-    <div className={`mb-16 max-w-3xl ${alignClass} ${className}`} data-reveal>
+    <div className={`max-w-2xl ${align === 'center' ? 'mx-auto text-center' : ''} ${className}`}>
       {label && (
-        <span
-          className="mb-4 block font-label-caps text-label-caps uppercase tracking-widest text-primary"
-          {...labelEdit}
-        >
+        <p className={`mb-3 font-body-md text-base ${gold}`} {...labelEdit}>
           {label}
-        </span>
+        </p>
       )}
       <h2
-        className="font-headline-lg text-headline-lg-mobile text-charcoal-text md:text-headline-lg"
-        {...headingEdit}
+        id={id}
+        className={`text-balance font-headline-lg text-headline-lg-mobile md:text-headline-lg ${
+          isDark ? 'text-cream' : 'text-charcoal-text'
+        }`}
       >
-        {heading}
+        <span {...headingEdit}>{heading}</span>
+        {accent && (
+          <>
+            {' '}
+            <em className={gold} {...accentEdit}>
+              {accent}
+            </em>
+          </>
+        )}
       </h2>
       {description && (
-        <p className="mt-4 font-body-lg text-body-lg text-on-surface-variant">{description}</p>
+        <p
+          className={`mt-4 font-body-md text-[17px] leading-relaxed ${
+            isDark ? 'text-outline-variant' : 'text-on-surface-variant'
+          }`}
+          {...descriptionEdit}
+        >
+          {description}
+        </p>
       )}
     </div>
   );

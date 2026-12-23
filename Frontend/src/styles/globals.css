@@ -3,6 +3,21 @@
 @tailwind utilities;
 
 @layer base {
+  /* The same colours as in tailwind.config, for the CSS modules */
+  :root {
+    --night: theme('colors.night');
+    --cream: theme('colors.cream');
+    --sand: theme('colors.sand');
+    --gold: theme('colors.gold-accent');
+    --gold-light: theme('colors.gold-light');
+    --gold-deep: theme('colors.gold-deep');
+    --gold-deeper: theme('colors.gold-deeper');
+    --surface: theme('colors.surface');
+    --ink: theme('colors.on-surface');
+    --ink-soft: theme('colors.on-surface-variant');
+    --line: theme('colors.outline-variant');
+  }
+
   html {
     scroll-behavior: auto;
   }

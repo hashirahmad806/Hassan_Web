@@ -58,7 +58,7 @@ export function About() {
               <div
                 key={stat._key ?? stat.label}
                 {...editHome(itemPath('aboutStats', stat, 'value'))}
-                className={`absolute ${index === 0 ? 'bottom-6 left-6' : index === 1 ? 'right-6 top-6' : 'bottom-6 right-6'} rounded-2xl border border-gold-accent/30 bg-surface-container-lowest/85 px-5 py-4 shadow-lg backdrop-blur-xl`}
+                className={`absolute ${index === 0 ? 'bottom-6 left-6' : index === 1 ? 'right-6 top-6' : 'bottom-6 right-6'} rounded-2xl border border-gold-accent/30 bg-surface-container-lowest/95 px-5 py-4 shadow-lg backdrop-blur-xl`}
               >
                 <span
                   className="block font-headline-md text-2xl font-semibold text-primary"
@@ -66,7 +66,7 @@ export function About() {
                 >
                   {stat.value}
                 </span>
-                <span className="mt-0.5 block font-label-caps text-[10px] uppercase tracking-widest text-on-surface-variant">
+                <span className="mt-0.5 block font-body-md text-sm text-on-surface-variant">
                   {stat.label}
                 </span>
               </div>
@@ -84,7 +84,7 @@ export function About() {
         {/* Text column */}
         <div data-reveal>
           <span
-            className="mb-4 block font-label-caps text-label-caps uppercase tracking-[0.2em] text-gold-accent"
+            className="mb-4 block font-body-md text-base text-gold-deep"
             {...editHome('aboutLabel')}
           >
             {home.aboutLabel}

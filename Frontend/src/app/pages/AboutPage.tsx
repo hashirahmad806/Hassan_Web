@@ -8,7 +8,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { Header, Footer, MobileStickyActions, PageWrapper } from '@/components/layout';
 import { LocationSection } from '@/components/sections';
-import { EditHint } from '@/components/ui';
+import { buttonVariants, EditHint } from '@/components/ui';
 import { editPage, itemPath } from '@/content/editFields';
 import { usePage } from '@/content/SiteContentProvider';
 import { urlForImage } from '@/lib/sanity/image';
@@ -100,7 +100,7 @@ export default function AboutPage() {
             <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-12">
               <div className="z-10 md:col-span-5">
                 <span
-                  className="mb-4 inline-block font-label-caps text-xs uppercase tracking-[0.2em] text-gold-accent"
+                  className="mb-4 inline-block font-body-md text-base text-gold-deep"
                   {...edit('label')}
                 >
                   {content.label}
@@ -160,7 +160,7 @@ export default function AboutPage() {
                     key={item._key ?? index}
                     className="animate-stagger-item rounded-xl border border-outline-variant/30 bg-surface-container-low p-8 text-center shadow-sm"
                   >
-                    <div className="mb-4 flex justify-center text-gold-accent">
+                    <div className="mb-4 flex justify-center text-gold-deep">
                       <Award size={36} aria-hidden="true" />
                     </div>
                     <h3
@@ -170,7 +170,7 @@ export default function AboutPage() {
                       {item.title}
                     </h3>
                     <p
-                      className="font-body-md text-sm text-on-surface-variant"
+                      className="font-body-md text-base text-on-surface-variant"
                       {...edit(itemPath('distinctions', item, 'description'))}
                     >
                       {item.description}
@@ -224,7 +224,7 @@ export default function AboutPage() {
                             }`}
                           />
                           <p
-                            className="font-display-lg text-2xl font-semibold text-gold-accent"
+                            className="font-display-lg text-2xl font-semibold text-gold-deep"
                             {...edit(itemPath('journey', event, 'year'))}
                           >
                             {event.year}
@@ -236,7 +236,7 @@ export default function AboutPage() {
                             {event.title}
                           </h3>
                           <p
-                            className="mt-2 font-body-md text-sm text-on-surface-variant"
+                            className="mt-2 font-body-md text-base text-on-surface-variant"
                             {...edit(itemPath('journey', event, 'description'))}
                           >
                             {event.description}
@@ -267,23 +267,23 @@ export default function AboutPage() {
                         key={list}
                         className="animate-stagger-item rounded-2xl border border-outline-variant/30 bg-surface-container-highest p-8 md:p-12"
                       >
-                        <h3 className="mb-6 flex items-center gap-3 font-display-lg text-2xl text-primary">
-                          <Icon className="text-gold-accent" size={28} aria-hidden="true" />
+                        <h2 className="mb-6 flex items-center gap-3 font-display-lg text-2xl text-primary">
+                          <Icon className="text-gold-deep" size={28} aria-hidden="true" />
                           <span {...edit(headingField)}>{content[headingField]}</span>
-                        </h3>
+                        </h2>
                         <ul className="space-y-6">
                           {items.map((item, index) => (
                             <li key={item._key ?? index} className="flex items-start gap-4">
                               <div className="mt-2 h-2 w-2 shrink-0 rounded-full bg-gold-accent" />
                               <div>
-                                <h4
+                                <h3
                                   className="font-headline-md text-base font-medium text-on-surface"
                                   {...edit(itemPath(list, item, 'title'))}
                                 >
                                   {item.title}
-                                </h4>
+                                </h3>
                                 <p
-                                  className="mt-1 font-body-md text-sm text-on-surface-variant"
+                                  className="mt-1 font-body-md text-base text-on-surface-variant"
                                   {...edit(itemPath(list, item, 'description'))}
                                 >
                                   {item.description}
@@ -309,17 +309,17 @@ export default function AboutPage() {
             {/* Academic & Research Spotlight Callout */}
             <div className="mt-8 rounded-2xl border border-gold-accent/40 bg-gradient-to-r from-surface-container to-surface-container-highest p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
               <div className="space-y-1 text-center md:text-left">
-                <span className="inline-flex items-center gap-1.5 font-label-caps text-xs uppercase tracking-[0.15em] text-gold-accent">
-                  <Award size={14} /> Research
+                <span className="inline-flex items-center gap-2 font-body-md text-base text-gold-deep">
+                  <Award size={18} aria-hidden="true" /> Research
                 </span>
-                <h4
+                <h2
                   className="font-display-lg text-xl md:text-2xl text-primary"
                   {...edit('researchHeading')}
                 >
                   {content.researchHeading}
-                </h4>
+                </h2>
                 <p
-                  className="font-body-md text-sm text-on-surface-variant max-w-xl"
+                  className="font-body-md text-base text-on-surface-variant max-w-xl"
                   {...edit('researchText')}
                 >
                   {content.researchText}
@@ -327,20 +327,20 @@ export default function AboutPage() {
               </div>
               <Link
                 to="/research"
-                className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-primary px-6 py-3 font-button text-sm text-on-primary transition-all duration-300 hover:bg-gold-accent hover:text-on-surface"
+                className={buttonVariants({ className: 'whitespace-nowrap' })}
               >
-                <span>View Research &amp; Papers</span>
-                <ArrowRight size={16} />
+                See the research
+                <ArrowRight size={18} aria-hidden="true" />
               </Link>
             </div>
           </section>
 
           {/* Philosophy Section */}
-          <section className="bg-inverse-surface py-16 text-inverse-on-surface md:py-24 animate-section">
+          <section className="bg-night py-16 text-inverse-on-surface md:py-24 animate-section">
             <div className="container-main grid grid-cols-1 items-center gap-16 md:grid-cols-2">
               <div className="space-y-6">
                 <span
-                  className="inline-block rounded-full border border-gold-accent/50 px-4 py-1 font-label-caps text-xs uppercase tracking-widest text-gold-accent"
+                  className="inline-block font-body-md text-base text-gold-accent"
                   {...edit('philosophyLabel')}
                 >
                   {content.philosophyLabel}
@@ -380,7 +380,7 @@ export default function AboutPage() {
                   alt={philosophyPhoto?.alt ?? ''}
                   className="h-full w-full object-cover opacity-90 transition-transform duration-700 hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-inverse-surface to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-night to-transparent" />
               </div>
             </div>
           </section>

@@ -1,3 +1,4 @@
+import { buttonVariants } from '@/components/ui';
 import { useEffect } from 'react';
 import { formatPhoneLink } from '@/utils';
 import { Link } from 'react-router-dom';
@@ -15,26 +16,26 @@ interface QuickDestination {
 
 const destinations: QuickDestination[] = [
   {
-    title: 'Smile Artistry Gallery',
-    description: 'Explore verified before & after transformations sculpted by Dr. Hassan.',
+    title: 'Smile Gallery',
+    description: 'See treatment cases and short videos from the clinic.',
     href: '/gallery',
     icon: Sparkles,
   },
   {
-    title: 'Bespoke Treatments',
-    description: 'Discover porcelain veneers, surgical implants, and composite mastery.',
+    title: 'Treatments',
+    description: 'See what each treatment involves and who it helps.',
     href: '/services',
     icon: Compass,
   },
   {
-    title: 'Clinical Philosophy',
-    description: 'Learn about our meticulous approach, credentials, and surgical precision.',
+    title: 'About Dr. Hassan',
+    description: 'Meet the dentist and see how he works.',
     href: '/about',
     icon: Sparkles,
   },
   {
-    title: 'Reserve Consultation',
-    description: 'Schedule your private smile consultation and treatment planning session.',
+    title: 'Book Consultation',
+    description: 'Send your request on WhatsApp.',
     href: '/contact',
     icon: Calendar,
   },
@@ -47,7 +48,7 @@ export default function NotFoundPage() {
   const siteConfig = useContact();
   useEffect(() => {
     const originalTitle = document.title;
-    document.title = '404 - Page Not Located | Dr. Hassan Salman Aesthetic Dental Surgery';
+    document.title = 'Page not found (404) | Dr. Hassan';
     return () => {
       document.title = originalTitle;
     };
@@ -71,10 +72,10 @@ export default function NotFoundPage() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-gold-accent/40 bg-surface/80 backdrop-blur-md text-primary text-xs font-semibold tracking-widest uppercase mb-6 shadow-sm"
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-gold-accent/40 bg-surface/80 backdrop-blur-md text-primary text-sm font-semibold mb-6 shadow-sm"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-              <span>Error 404 • Route Not Located</span>
+              <span>Error 404</span>
             </motion.div>
 
             {/* Monumental 404 Display */}
@@ -96,10 +97,10 @@ export default function NotFoundPage() {
               transition={{ duration: 0.6, delay: 0.2 }}
             >
               <h1 className="font-display-lg text-3xl md:text-5xl font-semibold text-on-surface tracking-tight mb-4">
-                This Clinical Pathway Does Not Exist
+                We could not find this page
               </h1>
               <p className="font-body-md text-base md:text-lg text-on-surface-variant max-w-xl mx-auto mb-8 leading-relaxed">
-                The page you are looking for has shifted, been renamed, or is no longer available. Let us guide you back to our clinical sanctuary.
+                It may have moved or been removed. These links will help you find what you need.
               </p>
             </motion.div>
 
@@ -112,15 +113,15 @@ export default function NotFoundPage() {
             >
               <Link
                 to="/"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-primary text-on-primary font-medium text-sm tracking-wide transition-all duration-300 hover:bg-on-primary-fixed-variant hover:shadow-xl hover:shadow-primary/20 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                className={buttonVariants({ className: 'w-full md:w-auto' })}
               >
                 <Home className="w-4 h-4" />
-                <span>Return to Sanctuary Home</span>
+                <span>Back to Home</span>
               </Link>
 
               <Link
                 to="/services"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full border border-outline-variant text-primary bg-surface/60 backdrop-blur-md font-medium text-sm tracking-wide transition-all duration-300 hover:bg-surface-container hover:border-gold-accent/60 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                className={buttonVariants({ variant: 'secondary', className: 'w-full md:w-auto' })}
               >
                 <span>Explore Treatments</span>
                 <ArrowRight className="w-4 h-4" />
@@ -144,7 +145,7 @@ export default function NotFoundPage() {
                   <h2 className="font-display-lg text-lg sm:text-xl font-semibold text-on-surface">
                     Recommended Destinations
                   </h2>
-                  <p className="text-xs sm:text-sm text-on-surface-variant">
+                  <p className="text-sm text-on-surface-variant">
                     Discover key areas of our clinical practice
                   </p>
                 </div>
@@ -172,7 +173,7 @@ export default function NotFoundPage() {
                           </div>
                           <ArrowRight className="w-4 h-4 text-gold-accent transition-transform duration-300 group-hover:translate-x-1" />
                         </div>
-                        <p className="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+                        <p className="text-sm text-on-surface-variant leading-relaxed">
                           {dest.description}
                         </p>
                       </div>
@@ -183,17 +184,17 @@ export default function NotFoundPage() {
 
               {/* Direct Concierge Contact Strip */}
               <div className="mt-8 pt-6 border-t border-gold-accent/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-                <div className="flex items-center gap-3 text-xs sm:text-sm text-on-surface-variant">
+                <div className="flex items-center gap-3 text-sm text-on-surface-variant">
                   <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary flex-shrink-0">
                     <PhoneCall className="w-4 h-4" />
                   </div>
                   <span>
-                    Need immediate appointment assistance? Contact our concierge directly.
+                    Need help booking? Call the clinic.
                   </span>
                 </div>
                 <a
                   href={formatPhoneLink(siteConfig.phone)}
-                  className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-primary hover:text-on-primary-fixed-variant transition-colors underline-offset-4 hover:underline flex-shrink-0"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-on-primary-fixed-variant transition-colors underline-offset-4 hover:underline flex-shrink-0"
                 >
                   <span>{siteConfig.phone}</span>
                 </a>

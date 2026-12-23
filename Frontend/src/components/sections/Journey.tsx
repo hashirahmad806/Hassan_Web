@@ -62,7 +62,7 @@ export function Journey() {
                   aria-hidden="true"
                   className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border font-headline-md text-lg transition-colors duration-500 ${
                     isReached(index)
-                      ? 'border-gold-accent bg-gold-accent text-[#14110e]'
+                      ? 'border-gold-accent bg-gold-accent text-night'
                       : 'border-outline-variant bg-surface text-on-surface-variant'
                   }`}
                 >

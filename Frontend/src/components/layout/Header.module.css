@@ -13,7 +13,7 @@
 
 /* Default state */
 .headerDefault {
-  background: #14110e;
+  background: var(--night);
   border-bottom: 1px solid rgba(208, 184, 146, 0.16);
 }
 
@@ -25,7 +25,7 @@
 
 /* Scrolled state: rich obsidian glass with ambient shadow */
 .headerScrolled {
-  background: #14110e;
+  background: var(--night);
   border-bottom: 1px solid rgba(208, 184, 146, 0.2);
   box-shadow: 0 6px 24px rgba(20, 17, 14, 0.22);
 }
@@ -83,7 +83,7 @@
   font-family: 'Inter', sans-serif;
   font-size: 12.5px;
   font-weight: 500;
-  color: #D0B892;
+  color: var(--gold);
   line-height: 1.3;
 }
 
@@ -121,7 +121,7 @@
   font-family: 'Inter', sans-serif;
   font-size: 15px;
   font-weight: 500;
-  color: #f6f0eb;
+  color: var(--cream);
   text-decoration: none;
   padding: 10px 0;
   transition: color 0.22s ease;
@@ -132,7 +132,7 @@
 }
 
 .navLink:hover {
-  color: #D0B892;
+  color: var(--gold);
 }
 
 .navLinkActive {
@@ -145,12 +145,12 @@
 }
 
 .navLink:hover .navChevron {
-  color: #D0B892;
+  color: var(--gold);
 }
 
 .navChevronOpen {
   transform: rotate(180deg);
-  color: #D0B892;
+  color: var(--gold);
 }
 
 /* Gold active/hover underline indicator */
@@ -160,7 +160,7 @@
   left: 0;
   right: 0;
   height: 2px;
-  background: #D0B892;
+  background: var(--gold);
   pointer-events: none;
 }
 
@@ -187,7 +187,7 @@
 .dropdownPanel {
   pointer-events: auto;
   width: 290px;
-  background: #14110e;
+  background: var(--night);
   border: 1px solid rgba(208, 184, 146, 0.20);
   border-radius: 14px;
   box-shadow: 0 20px 48px -8px rgba(0, 0, 0, 0.8), 0 2px 10px rgba(208, 184, 146, 0.08);
@@ -229,13 +229,13 @@
 }
 
 .dropdownItem:hover .dropdownItemTitle {
-  color: #D0B892;
+  color: var(--gold);
 }
 
 .dropdownItemArrow {
   opacity: 0;
   transform: translateX(-4px);
-  color: #D0B892;
+  color: var(--gold);
   transition: all 0.2s ease;
 }
 
@@ -248,7 +248,7 @@
   font-family: 'Inter', sans-serif;
   font-size: 13.5px;
   line-height: 1.45;
-  color: #cfc5b8;
+  color: var(--line);
 }
 
 /* ── Services Mega-Menu (Centered Full Width) ─────────────── */
@@ -269,7 +269,7 @@
   pointer-events: auto;
   width: 100%;
   max-width: 1232px;
-  background: #14110e;
+  background: var(--night);
   border: 1px solid rgba(208, 184, 146, 0.22);
   border-radius: 14px;
   box-shadow: 0 24px 56px -12px rgba(0, 0, 0, 0.6);
@@ -288,7 +288,7 @@
   font-family: 'Playfair Display', serif;
   font-size: 18px;
   line-height: 1.3;
-  color: #D0B892;
+  color: var(--gold);
 }
 
 .megaLink {
@@ -297,12 +297,12 @@
   font-family: 'Inter', sans-serif;
   font-size: 15px;
   line-height: 1.4;
-  color: #f6f0eb;
+  color: var(--cream);
 }
 
 .megaCategory:hover,
 .megaLink:hover {
-  color: #D0B892;
+  color: var(--gold);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -322,7 +322,7 @@
   font-family: 'Inter', sans-serif;
   font-size: 15px;
   font-weight: 600;
-  color: #D0B892;
+  color: var(--gold);
 }
 
 .megaFooterLink:hover {
@@ -342,7 +342,7 @@
   align-items: center;
   padding: 12px 22px;
   border-radius: 8px;
-  background: #D0B892;
+  background: var(--gold);
   color: #1a1714;
   font-family: 'Inter', sans-serif;
   font-size: 15px;
@@ -369,7 +369,7 @@
   height: 44px;
   border-radius: 8px;
   border: 1px solid rgba(208, 184, 146, 0.35);
-  color: #D0B892;
+  color: var(--gold);
   cursor: pointer;
 }
 
@@ -381,7 +381,7 @@
 
 .menuToggle:hover {
   background: rgba(208, 184, 146, 0.18);
-  border-color: #D0B892;
+  border-color: var(--gold);
 }
 
 /* ── Mobile Navigation Drawer ────────────────────────────── */
@@ -426,7 +426,7 @@
   font-family: 'Inter', sans-serif;
   font-size: 17px;
   font-weight: 600;
-  color: #f6f0eb;
+  color: var(--cream);
   text-align: left;
   cursor: pointer;
   transition: color 0.2s ease;
@@ -434,11 +434,11 @@
 
 .mobileAccordionTrigger:hover,
 .mobileAccordionTriggerActive {
-  color: #D0B892;
+  color: var(--gold);
 }
 
 .mobileAccordionChevron {
-  color: #D0B892;
+  color: var(--gold);
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -460,7 +460,7 @@
   font-family: 'Inter', sans-serif;
   font-size: 15px;
   font-weight: 600;
-  color: #D0B892;
+  color: var(--gold);
   text-decoration: none;
   padding: 4px 0 8px;
   border-bottom: 1px dashed rgba(208, 184, 146, 0.25);
@@ -471,7 +471,7 @@
   font-family: 'Inter', sans-serif;
   font-size: 14px;
   font-weight: 600;
-  color: #D0B892;
+  color: var(--gold);
   margin-top: 6px;
   margin-bottom: 2px;
 }
@@ -483,14 +483,14 @@
   font-family: 'Inter', sans-serif;
   font-size: 16px;
   font-weight: 500;
-  color: #f6f0eb;
+  color: var(--cream);
   text-decoration: none;
   padding: 9px 0;
   transition: color 0.2s ease, padding-left 0.2s ease;
 }
 
 .mobileSubLink:hover {
-  color: #D0B892;
+  color: var(--gold);
   padding-left: 4px;
 }
 
@@ -504,14 +504,14 @@
   font-family: 'Inter', sans-serif;
   font-size: 17px;
   font-weight: 600;
-  color: #f6f0eb;
+  color: var(--cream);
   text-decoration: none;
   transition: color 0.2s ease, padding-left 0.2s ease;
 }
 
 .mobileNavLink:hover,
 .mobileNavLinkActive {
-  color: #D0B892;
+  color: var(--gold);
   padding-left: 6px;
 }
 
@@ -541,9 +541,9 @@
 }
 
 .mobileContactBtn:hover {
-  border-color: #D0B892;
+  border-color: var(--gold);
   background: rgba(208, 184, 146, 0.12);
-  color: #D0B892;
+  color: var(--gold);
 }
 
 .mobileCtaBtn {
@@ -554,7 +554,7 @@
   width: 100%;
   padding: 14px;
   border-radius: 8px;
-  background: #D0B892;
+  background: var(--gold);
   color: #0f0d0b;
   font-family: 'Inter', sans-serif;
   font-size: 15px;

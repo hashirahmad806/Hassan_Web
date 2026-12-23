@@ -54,7 +54,7 @@ const components: PortableTextComponents = {
       ) : null,
     dentalCallout: ({ value }) => (
       <aside className="my-8 rounded-2xl border border-gold-accent/50 bg-surface-container-low p-6">
-        <p className="mb-1 font-label-caps text-xs uppercase tracking-widest text-primary">
+        <p className="mb-1 font-body-md text-sm uppercase tracking-widest text-primary">
           {calloutLabels[value.type] ?? 'Note'}
         </p>
         <p className="mb-2 font-headline-md text-lg text-charcoal-text">{value.title}</p>

@@ -86,7 +86,7 @@ export interface Service {
   coverImage: SanityImage
   pricingNote?: string
   keyHighlights?: string[]
-  body?: any[]
+  body?: unknown[]
   order?: number
 }
 

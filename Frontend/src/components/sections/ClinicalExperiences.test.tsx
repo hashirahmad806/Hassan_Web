@@ -20,7 +20,7 @@ describe('Gallery videos', () => {
   it('shows a cover for each built-in video and loads no video until one is played', () => {
     const { container } = renderSection();
     expect(
-      screen.getByRole('heading', { name: /Surgical Artistry & In-Practice Care/ }),
+      screen.getByRole('heading', { name: /Inside the clinic, on video/ }),
     ).toBeInTheDocument();
     clinicalExperiencesContent.items.forEach(({ title }) =>
       expect(screen.getByRole('button', { name: `Play video: ${title}` })).toBeInTheDocument(),
@@ -38,7 +38,7 @@ describe('Gallery videos', () => {
 
     expect(screen.getByRole('dialog', { name: 'Inside the Treatment Room' })).toBeInTheDocument();
     expect(document.querySelector('video')).toHaveAttribute('controls');
-    expect(screen.getByRole('link', { name: 'Book a consultation' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Book Consultation' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Ask on WhatsApp' })).toHaveAttribute(
       'href',
       expect.stringContaining('https://wa.me/923349295638'),

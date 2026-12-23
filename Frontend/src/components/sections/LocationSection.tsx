@@ -1,4 +1,5 @@
 import { ArrowUpRight, MessageCircle } from 'lucide-react';
+import { buttonVariants } from '@/components/ui';
 import clinicPhoto from '@/assets/images/real/dr_hassan_clinic_portrait.jpg';
 import { clinicHours } from '@/content/clinicHours';
 import { editContact, editPage, itemPath } from '@/content/editFields';
@@ -8,9 +9,7 @@ import { formatPhoneLink, formatWhatsAppLink } from '@/utils';
 const edit = editPage('contactPage');
 
 const rowClass = 'grid gap-2 border-t border-gold-accent/20 py-6 md:grid-cols-[9rem_1fr] md:gap-6';
-const labelClass = 'font-body-md text-sm text-gold-accent';
-const buttonClass =
-  'inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 font-body-md text-base font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-accent';
+const labelClass = 'font-body-md text-base text-gold-accent';
 
 interface LocationSectionProps {
   id?: string;
@@ -26,11 +25,11 @@ export function LocationSection({ id = 'location', className = '' }: LocationSec
     <section
       id={id}
       aria-label="Visit the clinic"
-      className={`bg-[#0f0d0b] py-16 text-inverse-on-surface md:py-24 ${className}`}
+      className={`bg-night py-16 text-inverse-on-surface md:py-24 ${className}`}
     >
       <div className="container-main grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-7">
-          <p className="font-body-md text-sm text-gold-accent" {...edit('locationLabel')}>
+          <p className="font-body-md text-base text-gold-accent" {...edit('locationLabel')}>
             {locationLabel}
           </p>
           <h2
@@ -104,7 +103,7 @@ export function LocationSection({ id = 'location', className = '' }: LocationSec
               href={contact.mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={`${buttonClass} bg-gold-accent text-[#0f0d0b] hover:bg-[#dfc8a5]`}
+              className={buttonVariants({ variant: 'gold' })}
               {...editContact('mapsUrl')}
             >
               Open in Google Maps
@@ -114,7 +113,7 @@ export function LocationSection({ id = 'location', className = '' }: LocationSec
               href={formatWhatsAppLink(contact.whatsapp)}
               target="_blank"
               rel="noopener noreferrer"
-              className={`${buttonClass} border border-gold-accent/40 hover:border-gold-accent hover:text-gold-accent`}
+              className={buttonVariants({ variant: 'outlineDark' })}
               {...editContact('whatsapp')}
             >
               <MessageCircle size={18} aria-hidden="true" />

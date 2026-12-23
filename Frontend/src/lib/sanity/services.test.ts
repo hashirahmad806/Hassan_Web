@@ -1,3 +1,4 @@
+import type { SanityClient } from '@sanity/client';
 import { describe, it, expect, vi } from 'vitest';
 import {
   fetchSanityServices,
@@ -27,7 +28,7 @@ describe('fetchSanityServices (Seam 1: Sanity Services Data Access)', () => {
       fetch: vi.fn().mockResolvedValue(mockSanityData),
     };
 
-    const result = await fetchSanityServices(mockClient as any);
+    const result = await fetchSanityServices(mockClient as unknown as SanityClient);
 
     expect(mockClient.fetch).toHaveBeenCalled();
     expect(result.success).toBe(true);
@@ -39,7 +40,7 @@ describe('fetchSanityServices (Seam 1: Sanity Services Data Access)', () => {
       fetch: vi.fn().mockRejectedValue(new Error('Network error or invalid Sanity Project ID')),
     };
 
-    const result = await fetchSanityServices(mockClient as any);
+    const result = await fetchSanityServices(mockClient as unknown as SanityClient);
 
     expect(result.success).toBe(true);
     expect(result.data).toEqual(treatments);
@@ -64,7 +65,7 @@ describe('fetchSanityGalleryCases (Seam 1: Sanity Gallery Data Access)', () => {
       fetch: vi.fn().mockResolvedValue(mockCases),
     };
 
-    const result = await fetchSanityGalleryCases(mockClient as any);
+    const result = await fetchSanityGalleryCases(mockClient as unknown as SanityClient);
 
     expect(result.success).toBe(true);
     expect(result.data).toEqual(mockCases);
@@ -76,7 +77,7 @@ describe('fetchSanityGalleryCases (Seam 1: Sanity Gallery Data Access)', () => {
       fetch: vi.fn().mockRejectedValue(new Error('Sanity API rate limit or offline')),
     };
 
-    const result = await fetchSanityGalleryCases(mockClient as any);
+    const result = await fetchSanityGalleryCases(mockClient as unknown as SanityClient);
 
     expect(result.success).toBe(true);
     expect(result.data).toEqual(caseStudies);
@@ -103,7 +104,7 @@ describe('fetchSanityTestimonials (Seam 2: Sanity Testimonials Data Access)', ()
       fetch: vi.fn().mockResolvedValue(mockTestimonials),
     };
 
-    const result = await fetchSanityTestimonials(mockClient as any);
+    const result = await fetchSanityTestimonials(mockClient as unknown as SanityClient);
 
     expect(result.success).toBe(true);
     expect(result.data).toEqual(mockTestimonials);
@@ -115,7 +116,7 @@ describe('fetchSanityTestimonials (Seam 2: Sanity Testimonials Data Access)', ()
       fetch: vi.fn().mockRejectedValue(new Error('Sanity timeout')),
     };
 
-    const result = await fetchSanityTestimonials(mockClient as any);
+    const result = await fetchSanityTestimonials(mockClient as unknown as SanityClient);
 
     expect(result.success).toBe(true);
     expect(result.data).toEqual([]);
@@ -138,7 +139,7 @@ describe('fetchSanitySiteSettings (Seam 3: Sanity Site Settings Data Access)', (
       fetch: vi.fn().mockResolvedValue(mockSettings),
     };
 
-    const result = await fetchSanitySiteSettings(mockClient as any);
+    const result = await fetchSanitySiteSettings(mockClient as unknown as SanityClient);
 
     expect(result.success).toBe(true);
     expect(result.data).toEqual(mockSettings);
@@ -150,7 +151,7 @@ describe('fetchSanitySiteSettings (Seam 3: Sanity Site Settings Data Access)', (
       fetch: vi.fn().mockRejectedValue(new Error('Network error')),
     };
 
-    const result = await fetchSanitySiteSettings(mockClient as any);
+    const result = await fetchSanitySiteSettings(mockClient as unknown as SanityClient);
 
     expect(result.success).toBe(true);
     expect(result.data).toEqual(siteConfig);

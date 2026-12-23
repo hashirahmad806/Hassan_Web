@@ -1,6 +1,6 @@
 .footer {
-  background: #14110e;
-  color: #cfc5b8;
+  background: var(--night);
+  color: var(--line);
   font-family: 'Inter', sans-serif;
   font-size: 16px;
   line-height: 1.6;
@@ -20,11 +20,11 @@
   font-size: clamp(34px, 4vw, 52px);
   font-weight: 500;
   line-height: 1.15;
-  color: #f6f0eb;
+  color: var(--cream);
 }
 
 .invitationHeading em {
-  color: #d0b892;
+  color: var(--gold);
 }
 
 .buttons {
@@ -47,7 +47,7 @@
 }
 
 .buttonGold {
-  background: #d0b892;
+  background: var(--gold);
   color: #1a1714;
 }
 
@@ -57,11 +57,11 @@
 
 .buttonOutline {
   border: 1px solid rgba(246, 240, 235, 0.4);
-  color: #f6f0eb;
+  color: var(--cream);
 }
 
 .buttonOutline:hover {
-  border-color: #d0b892;
+  border-color: var(--gold);
 }
 
 /* ── Columns ── */
@@ -82,7 +82,7 @@
   font-family: 'Playfair Display', serif;
   font-size: 21px;
   font-weight: 500;
-  color: #f6f0eb;
+  color: var(--cream);
 }
 
 .address {
@@ -101,11 +101,11 @@
 }
 
 .address .link {
-  color: #f6f0eb;
+  color: var(--cream);
 }
 
 .link:hover {
-  color: #d0b892;
+  color: var(--gold);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -115,7 +115,7 @@
   align-items: center;
   gap: 7px;
   margin: 6px 0 12px;
-  color: #d0b892;
+  color: var(--gold);
 }
 
 .directions:hover {
@@ -132,7 +132,7 @@
 
 .hoursRow dd {
   text-align: right;
-  color: #f6f0eb;
+  color: var(--cream);
 }
 
 /* ── Last line ── */

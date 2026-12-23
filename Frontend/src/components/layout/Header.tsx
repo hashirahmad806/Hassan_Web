@@ -366,7 +366,7 @@ export function Header() {
                                 <span>{sub.label}</span>
                                 <ChevronRight
                                   size={13}
-                                  className="text-[#D0B892]/60"
+                                  className="text-gold-accent/60"
                                   aria-hidden="true"
                                 />
                               </Link>
@@ -392,7 +392,7 @@ export function Header() {
                                     <span>{sub.label}</span>
                                     <ChevronRight
                                       size={15}
-                                      className="text-[#D0B892]"
+                                      className="text-gold-accent"
                                       aria-hidden="true"
                                     />
                                   </Link>
@@ -408,7 +408,7 @@ export function Header() {
                               <span>Smile gallery</span>
                               <ChevronRight
                                 size={15}
-                                className="text-[#D0B892]"
+                                className="text-gold-accent"
                                 aria-hidden="true"
                               />
                             </Link>

@@ -4,7 +4,8 @@ import { Skeleton } from 'boneyard-js/react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Header, Footer, MobileStickyActions, PageWrapper } from '@/components/layout';
 import { PublicationList } from '@/components/research/PublicationList';
-import { EditHint } from '@/components/ui';
+import { PageHero } from '@/components/sections/PageHero';
+import { buttonVariants, EditHint } from '@/components/ui';
 import { editPage } from '@/content/editFields';
 import { formatArticleDate } from '@/content/journalTopics';
 import { usePage } from '@/content/SiteContentProvider';
@@ -143,41 +144,25 @@ export default function ResearchPage() {
       <PageWrapper>
         <Header />
         <main className="min-h-screen bg-background pb-20">
-          <section className="bg-[#0f0d0b] pb-16 pt-36 text-[#f0e8d8] md:pb-20 md:pt-44">
-            <div className="container-main">
-              <p
-                className="mb-4 font-label-caps text-xs uppercase tracking-[0.24em] text-[#D0B892]"
-                {...edit('label')}
-              >
-                {content.label}
-              </p>
-              <h1
-                className="mb-6 max-w-4xl text-balance font-display-lg text-4xl font-semibold tracking-tight md:text-6xl"
-                {...edit('heading')}
-              >
-                {content.heading}
-              </h1>
-              <p
-                className="max-w-2xl font-body-md text-base leading-relaxed text-[#f0e8d8]/75 md:text-lg"
-                {...edit('text')}
-              >
-                {content.text}
-              </p>
-              {contents.length > 0 && (
-                <nav aria-label="On this page" className="mt-8 flex flex-wrap gap-x-8">
-                  {contents.map(({ id, count, one, many }) => (
-                    <a
-                      key={id}
-                      href={`#${id}`}
-                      className="inline-flex min-h-11 items-center font-body-md text-sm text-[#D0B892] underline underline-offset-4 hover:text-[#f0e8d8]"
-                    >
-                      {count} {count === 1 ? one : many}
-                    </a>
-                  ))}
-                </nav>
-              )}
-            </div>
-          </section>
+          <PageHero
+            label={{ text: content.label, edit: edit('label') }}
+            heading={{ text: content.heading, edit: edit('heading') }}
+            text={{ text: content.text, edit: edit('text') }}
+          >
+            {contents.length > 0 && (
+              <nav aria-label="On this page" className="mt-8 flex flex-wrap gap-x-8">
+                {contents.map(({ id, count, one, many }) => (
+                  <a
+                    key={id}
+                    href={`#${id}`}
+                    className="inline-flex min-h-11 items-center font-body-md text-base text-gold-accent underline underline-offset-4 hover:text-cream"
+                  >
+                    {count} {count === 1 ? one : many}
+                  </a>
+                ))}
+              </nav>
+            )}
+          </PageHero>
 
           <PageSection
             id="publications"
@@ -252,7 +237,7 @@ export default function ResearchPage() {
               </div>
               <Link
                 to="/contact"
-                className="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-full bg-primary px-7 font-button text-sm text-on-primary transition-colors hover:bg-gold-accent hover:text-on-surface"
+                className={buttonVariants({ className: 'shrink-0' })}
               >
                 <span {...edit('contactButton')}>{content.contactButton}</span>
                 <ArrowRight size={16} aria-hidden="true" />

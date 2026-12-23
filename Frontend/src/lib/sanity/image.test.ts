@@ -4,10 +4,10 @@ import { urlForImage } from './image';
 describe('urlForImage (Seam 2: Sanity Image URL Builder)', () => {
   it('generates a formatted image URL with dimensions for a valid Sanity image asset', () => {
     const mockImage = {
-      _type: 'image',
+      _type: 'image' as const,
       asset: {
         _ref: 'image-Tb9Ew8CXIwaY6R1kjMvI0uRR-2000x3000-jpg',
-        _type: 'reference',
+        _type: 'reference' as const,
       },
     };
 
@@ -21,7 +21,7 @@ describe('urlForImage (Seam 2: Sanity Image URL Builder)', () => {
 
   it('safely handles null or undefined image source without throwing runtime errors', () => {
     expect(() => {
-      const url = urlForImage(null as any).width(400).url();
+      const url = urlForImage(null).width(400).url();
       expect(url).toBe('');
     }).not.toThrow();
   });

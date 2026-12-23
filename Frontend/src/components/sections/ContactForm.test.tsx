@@ -20,11 +20,11 @@ function fillIn() {
       <ContactForm />
     </MemoryRouter>,
   );
-  type(/First Name/, 'Sana');
-  type(/Last Name/, 'Khan');
+  type(/First name/, 'Sana');
+  type(/Last name/, 'Khan');
   type(/Phone/, '0300 1234567');
-  type(/Preferred Date/, '2030-03-05');
-  type(/Aspirations/, 'Pain & swelling, upper left');
+  type(/Preferred date/, '2030-03-05');
+  type(/should know/, 'Pain & swelling, upper left');
 }
 
 it('opens WhatsApp with the details written, and does not say the clinic has them yet', async () => {
@@ -60,7 +60,7 @@ it('still offers WhatsApp when the browser blocked the new window, and keeps the
     expect.stringContaining('Sana%20Khan'),
   );
   fireEvent.click(screen.getByRole('button', { name: 'Change my details' }));
-  expect(screen.getByLabelText(/First Name/)).toHaveValue('Sana');
+  expect(screen.getByLabelText(/First name/)).toHaveValue('Sana');
 });
 
 it('does not open WhatsApp while something is missing', async () => {

@@ -1,8 +1,8 @@
 /* Gallery videos: a dark, cinema-like band of tall covers and one player */
 
 .section {
-  background-color: #15120e;
-  color: #f6f0eb;
+  background-color: var(--night);
+  color: var(--cream);
   padding: 5rem 1.25rem;
 }
 
@@ -19,12 +19,9 @@
 
 .label,
 .platform {
-  font-family: var(--font-label-caps, 'Inter', sans-serif);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #d0b892;
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  color: var(--gold);
 }
 
 .headline {
@@ -40,14 +37,14 @@
 .headlineAccent {
   font-style: italic;
   font-weight: 400;
-  color: #d0b892;
+  color: var(--gold);
 }
 
 .intro {
   max-width: 27rem;
   font-size: 1.0625rem;
   line-height: 1.65;
-  color: #cfc5b8;
+  color: var(--line);
 }
 
 .followLink {
@@ -58,14 +55,14 @@
   margin-top: 0.5rem;
   font-size: 0.95rem;
   font-weight: 500;
-  color: #f6f0eb;
+  color: var(--cream);
   text-decoration: underline;
   text-decoration-color: rgba(208, 184, 146, 0.6);
   text-underline-offset: 6px;
 }
 
 .followLink:hover {
-  color: #d0b892;
+  color: var(--gold);
 }
 
 /* ── Covers ─────────────────────────────────────────────── */
@@ -128,7 +125,7 @@
   height: 48px;
   border-radius: 50%;
   background: rgba(21, 18, 14, 0.72);
-  color: #f6f0eb;
+  color: var(--cream);
   transition:
     background-color 0.25s ease,
     color 0.25s ease;
@@ -136,8 +133,8 @@
 
 .tile:hover .playMark,
 .tile:focus-within .playMark {
-  background: #d0b892;
-  color: #15120e;
+  background: var(--gold);
+  color: var(--night);
 }
 
 .caption {
@@ -174,7 +171,7 @@
 }
 
 .tile:has(.tileAction:focus-visible) {
-  outline: 3px solid #d0b892;
+  outline: 3px solid var(--gold);
   outline-offset: 4px;
 }
 
@@ -252,11 +249,17 @@
   animation: fadeIn 0.25s ease-out;
 }
 
+.backdrop {
+  position: absolute;
+  inset: 0;
+  cursor: default;
+}
+
 .player {
   position: relative;
   width: min(100%, 960px);
   margin: auto;
-  color: #f6f0eb;
+  color: var(--cream);
   outline: none;
 }
 
@@ -275,12 +278,12 @@
   height: 48px;
   border-radius: 50%;
   background: #2b251e;
-  color: #f6f0eb;
+  color: var(--cream);
 }
 
 .closeBtn:hover {
-  background: #d0b892;
-  color: #15120e;
+  background: var(--gold);
+  color: var(--night);
 }
 
 .screen {
@@ -321,7 +324,7 @@
   max-width: 38rem;
   margin-top: 0.75rem;
   line-height: 1.65;
-  color: #cfc5b8;
+  color: var(--line);
 }
 
 .actions {
@@ -345,8 +348,8 @@
 .primaryBtn {
   padding: 0 1.4rem;
   border-radius: 6px;
-  background: #d0b892;
-  color: #15120e;
+  background: var(--gold);
+  color: var(--night);
 }
 
 .primaryBtn:hover {
@@ -354,13 +357,13 @@
 }
 
 .quietLink:hover {
-  color: #d0b892;
+  color: var(--gold);
 }
 
 .player a:focus-visible,
 .closeBtn:focus-visible,
 .followLink:focus-visible {
-  outline: 2px solid #f6f0eb;
+  outline: 2px solid var(--cream);
   outline-offset: 3px;
 }
 

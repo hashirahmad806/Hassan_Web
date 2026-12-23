@@ -1,16 +1,7 @@
-import { describe, it, expect, vi, beforeAll } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import NotFoundPage from './NotFoundPage';
-
-beforeAll(() => {
-  global.IntersectionObserver = class IntersectionObserver {
-    observe = vi.fn();
-    unobserve = vi.fn();
-    disconnect = vi.fn();
-    constructor(_callback: any, _options?: any) {}
-  } as any;
-});
 
 // Preloader store mock
 vi.mock('@/store/preloaderStore', () => ({
@@ -28,16 +19,16 @@ function renderNotFoundPage() {
 describe('NotFoundPage', () => {
   it('renders 404 badge and status typography', () => {
     renderNotFoundPage();
-    expect(screen.getByText(/Error 404 • Route Not Located/i)).toBeInTheDocument();
+    expect(screen.getByText(/Error 404/i)).toBeInTheDocument();
     expect(screen.getByText('404')).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-      /This Clinical Pathway Does Not Exist/i,
+      /We could not find this page/i,
     );
   });
 
   it('renders return to home button linking to root', () => {
     renderNotFoundPage();
-    const homeLink = screen.getByRole('link', { name: /Return to Sanctuary Home/i });
+    const homeLink = screen.getByRole('link', { name: /Back to Home/i });
     expect(homeLink).toBeInTheDocument();
     expect(homeLink).toHaveAttribute('href', '/');
   });
@@ -54,10 +45,10 @@ describe('NotFoundPage', () => {
     const directory = screen.getByTestId('recommended-destinations');
     expect(directory).toBeInTheDocument();
     const { getByText } = within(directory);
-    expect(getByText('Smile Artistry Gallery')).toBeInTheDocument();
-    expect(getByText('Bespoke Treatments')).toBeInTheDocument();
-    expect(getByText('Clinical Philosophy')).toBeInTheDocument();
-    expect(getByText('Reserve Consultation')).toBeInTheDocument();
+    expect(getByText('Smile Gallery')).toBeInTheDocument();
+    expect(getByText('Treatments')).toBeInTheDocument();
+    expect(getByText('About Dr. Hassan')).toBeInTheDocument();
+    expect(getByText('Book Consultation')).toBeInTheDocument();
   });
 
   it('updates document title on render', () => {
