@@ -1,8 +1,12 @@
 {
   "rewrites": [
     {
-      "source": "/(.*)",
-      "destination": "/index.html"
+      "source": "/journal/:slug",
+      "destination": "/api/journal?slug=:slug"
+    },
+    {
+      "source": "/sitemap-articles.xml",
+      "destination": "/api/journal"
     }
   ]
 }

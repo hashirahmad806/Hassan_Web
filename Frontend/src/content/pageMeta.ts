@@ -11,14 +11,15 @@ export const previewImage = `${siteUrl}/link-preview.jpg`;
 export const pageMeta: PageMeta[] = [
   {
     path: '/',
-    title: 'Dr. Hassan | General Dentist in Peshawar',
+    title: 'Dr. Hassan | General Dentist in Peshawar, ASH Aesthetics',
     description:
-      'Dentist in Peshawar. Find the right treatment for your teeth, meet Dr. Hassan and book a consultation on WhatsApp.',
+      'Dr. Hassan is a general dentist at ASH Aesthetics, GS Tower, Peshawar. See the treatments, meet the dentist and book a consultation on WhatsApp.',
   },
   {
     path: '/about',
     title: 'About Dr. Hassan | Dentist in Peshawar',
-    description: 'Meet Dr. Hassan, his approach to dental care and his clinic in GS Tower, Peshawar.',
+    description:
+      'Meet Dr. Hassan, his approach to dental care and his clinic in GS Tower, Peshawar.',
   },
   {
     path: '/services',
@@ -29,12 +30,14 @@ export const pageMeta: PageMeta[] = [
   {
     path: '/gallery',
     title: 'Smile Gallery and Clinic Videos | Dr. Hassan',
-    description: 'Short videos of dental care and advice from the clinic of Dr. Hassan in Peshawar.',
+    description:
+      'Short videos of dental care and advice from the clinic of Dr. Hassan in Peshawar.',
   },
   {
     path: '/research',
     title: 'Dental Research and Publications | Dr. Hassan',
-    description: 'Published dental research by Dr. Hassan, with links to read each paper at its source.',
+    description:
+      'Published dental research by Dr. Hassan, with links to read each paper at its source.',
   },
   {
     path: '/journal',

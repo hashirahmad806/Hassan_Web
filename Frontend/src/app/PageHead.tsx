@@ -27,6 +27,10 @@ export function PageHead() {
     telephone: contact.phone,
     email: contact.email,
     hasMap: contact.mapsUrl,
+    // Tells Google that these profiles belong to the same dentist
+    sameAs: Object.values(contact.socials)
+      .filter(Boolean)
+      .map((address) => address.split('?')[0]),
     address: {
       '@type': 'PostalAddress',
       streetAddress: `${contact.clinicName}, ${contact.fullAddress}`,

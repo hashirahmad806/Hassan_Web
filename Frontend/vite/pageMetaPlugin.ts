@@ -25,14 +25,40 @@ export function metaTags({ path: page, title, description }: PageMeta): string {
   ].join('\n    ');
 }
 
-const sitemap = () =>
+const xml = (tag: string, lines: string[]) =>
   [
     '<?xml version="1.0" encoding="UTF-8"?>',
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...pageMeta.map((page) => `  <url><loc>${siteUrl}${page.path}</loc></url>`),
-    '</urlset>',
+    `<${tag} xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`,
+    ...lines,
+    `</${tag}>`,
     '',
   ].join('\n');
+
+const pageList = () =>
+  xml(
+    'urlset',
+    pageMeta.map((page) => `  <url><loc>${siteUrl}${page.path}</loc></url>`),
+  );
+
+/** The one address given to Google. The articles are listed by api/journal.ts. */
+const sitemap = () =>
+  xml(
+    'sitemapindex',
+    ['sitemap-pages.xml', 'sitemap-articles.xml'].map(
+      (file) => `  <sitemap><loc>${siteUrl}/${file}</loc></sitemap>`,
+    ),
+  );
+
+/** What the page is about, for readers that do not run the website's code, such as some AI assistants. */
+export const pageText = ({ title, description }: Pick<PageMeta, 'title' | 'description'>) =>
+  `<noscript><h1>${escape(title)}</h1><p>${escape(description)}</p><ul>${pageMeta
+    .map((page) => `<li><a href="${page.path}">${escape(page.title)}</a></li>`)
+    .join('')}</ul></noscript>`;
+
+const notFound = {
+  title: 'Page not found | Dr. Hassan',
+  description: 'This page does not exist or has moved.',
+};
 
 /**
  * LinkedIn and WhatsApp read a page without running it, so each page gets its own HTML file with its
@@ -41,6 +67,7 @@ const sitemap = () =>
 export function pageMetaPlugin(): Plugin {
   let outDir = 'dist';
   const marker = '<!-- page-meta -->';
+  const textMarker = '<!-- page-text -->';
   return {
     name: 'page-meta',
     configResolved(config) {
@@ -56,12 +83,23 @@ export function pageMetaPlugin(): Plugin {
       const indexFile = path.join(outDir, 'index.html');
       const template = await readFile(indexFile, 'utf8').catch(() => null);
       if (!template) return;
-      if (!template.includes(marker)) this.error(`index.html has no ${marker}`);
+      for (const text of [marker, textMarker])
+        if (!template.includes(text)) this.error(`index.html has no ${text}`);
       for (const page of pageMeta) {
         const folder = path.join(outDir, page.path);
         await mkdir(folder, { recursive: true });
-        await writeFile(path.join(folder, 'index.html'), template.replace(marker, metaTags(page)));
+        const html = template.replace(marker, metaTags(page)).replace(textMarker, pageText(page));
+        await writeFile(path.join(folder, 'index.html'), html);
       }
+      // Vercel sends this for every unknown address. api/journal.ts fills the marked parts for articles.
+      const head = `<title>${notFound.title}</title>\n    <meta name="robots" content="noindex" />`;
+      await writeFile(
+        path.join(outDir, '404.html'),
+        template
+          .replace(marker, `<!-- head -->${head}<!-- /head -->`)
+          .replace(textMarker, `<!-- text -->${pageText(notFound)}<!-- /text -->`),
+      );
+      await writeFile(path.join(outDir, 'sitemap-pages.xml'), pageList());
       await writeFile(path.join(outDir, 'sitemap.xml'), sitemap());
       await writeFile(
         path.join(outDir, 'robots.txt'),
