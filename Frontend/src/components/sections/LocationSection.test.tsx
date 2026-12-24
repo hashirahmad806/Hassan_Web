@@ -16,7 +16,7 @@ describe('LocationSection', () => {
   it('tells patients where the clinic is and how to reach it', () => {
     render(<LocationSection />);
     expect(screen.getByText('ASH Aesthetics, 2nd Floor, GS Tower')).toBeInTheDocument();
-    expect(screen.getByText('University Road, Peshawar, Pakistan')).toBeInTheDocument();
+    expect(screen.getByText('Ring Road, near Hayatabad Toll Plaza, Peshawar, Pakistan')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Open in Google Maps' })).toHaveAttribute(
       'href',
       expect.stringMatching(/^https:\/\/maps\.google\.com/),

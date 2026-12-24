@@ -154,7 +154,7 @@ export const ctaContent = {
 /** Where the clinic is, until the contact form in the dashboard is filled in. */
 export const clinicLocation = {
   name: 'ASH Aesthetics, 2nd Floor, GS Tower',
-  address: 'University Road, Peshawar, Pakistan',
+  address: 'Ring Road, near Hayatabad Toll Plaza, Peshawar, Pakistan',
   mapsUrl: 'https://maps.google.com/?q=ASH+Aesthetics+GS+Tower+Peshawar',
 };
 
