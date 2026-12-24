@@ -7,12 +7,8 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { createLenis, destroyLenis } from './lenis';
-
-gsap.registerPlugin(ScrollTrigger);
 
 interface LenisContextValue {
   lenis: Lenis | null;
@@ -29,7 +25,7 @@ export interface LenisProviderProps {
 }
 
 /**
- * Top-level provider that initializes Lenis and syncs GSAP ScrollTrigger.
+ * Top-level provider that starts Lenis, the smooth scrolling.
  */
 export function LenisProvider({ children }: LenisProviderProps) {
   const [lenis, setLenis] = useState<Lenis | null>(null);
@@ -50,40 +46,16 @@ export function LenisProvider({ children }: LenisProviderProps) {
     };
     rafRef.current = requestAnimationFrame(raf);
 
-    ScrollTrigger.scrollerProxy(document.body, {
-      scrollTop(value) {
-        if (arguments.length && value !== undefined) {
-          instance.scrollTo(value, { immediate: true });
-        }
-        return instance.scroll;
-      },
-      getBoundingClientRect() {
-        return {
-          top: 0,
-          left: 0,
-          width: window.innerWidth,
-          height: window.innerHeight,
-        };
-      },
-    });
-
-    ScrollTrigger.defaults({ scroller: document.body });
-    ScrollTrigger.refresh();
-
     return () => {
       if (rafRef.current) {
         cancelAnimationFrame(rafRef.current);
       }
-      ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
       destroyLenis();
       setLenis(null);
     };
   }, [reducedMotion]);
 
-  const value = useMemo(
-    () => ({ lenis, reducedMotion }),
-    [lenis, reducedMotion],
-  );
+  const value = useMemo(() => ({ lenis, reducedMotion }), [lenis, reducedMotion]);
 
   return <LenisContext.Provider value={value}>{children}</LenisContext.Provider>;
 }

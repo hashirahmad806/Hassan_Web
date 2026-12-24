@@ -62,7 +62,8 @@ const builtInConcerns: ConcernItem[] = [
   {
     title: 'Crooked teeth',
     treatment: 'Clear aligners',
-    description: 'Removable clear trays move the teeth little by little into a straighter position.',
+    description:
+      'Removable clear trays move the teeth little by little into a straighter position.',
     opens: 'orthodontics',
   },
   {
@@ -215,6 +216,13 @@ const toSiteContent = (saved: SavedContent | null) => {
   };
 };
 
+declare global {
+  interface Window {
+    /** Asked for by index.html while the code was still downloading, see vite/pageMetaPlugin.ts. */
+    earlyContent?: Promise<unknown>;
+  }
+}
+
 const SiteContentContext = createContext({ ...toSiteContent(null), isReady: true });
 
 /** Loads the page text, photos and contact details that the client manages in Sanity. */
@@ -230,8 +238,9 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
       setIsReady(true);
     };
     const timer = setTimeout(() => show(null), MAX_WAIT_MS);
-    sanityClient
-      .fetch<SavedContent>(siteContentQuery)
+    const ask = () => sanityClient.fetch<SavedContent>(siteContentQuery);
+    ((window.earlyContent as Promise<SavedContent> | undefined) ?? ask())
+      .catch(ask)
       .then(show)
       .catch(() => show(null))
       .finally(() => clearTimeout(timer));

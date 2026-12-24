@@ -1,5 +1,3 @@
-import { pageNames } from '@/content/pageContent'
-
 /**
  * Production GROQ Queries for Dr. Hassan BDS Clinic Website
  */
@@ -233,11 +231,4 @@ export const researchQuery = `{
   }
 }`
 
-/**
- * Text and photos of every page and the contact details, each a single document edited by the client.
- */
-export const siteContentQuery = `{
-  "home": *[_id == "homePage"][0],
-  "contact": *[_id == "clinicContact"][0],
-  ${pageNames.map((name) => `"${name}": *[_id == "${name}"][0]`).join(',\n  ')}
-}`
+export { siteContentQuery } from './siteContentQuery'

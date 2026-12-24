@@ -8,7 +8,8 @@ import { clinicHours } from '@/content/clinicHours';
 import { builtInPapers } from '@/content/scholarlyContent';
 import { useContact, useHomeContent } from '@/content/SiteContentProvider';
 import { useResearch } from '@/hooks/useResearch';
-import { urlForImage } from '@/lib/sanity/image';
+import { photoFolder } from '@/lib/sanity/client';
+import { heroPhotoUrl } from '@/lib/sanity/heroPhotoUrl';
 import { MaskedWords } from '@/components/ui';
 import { formatPhoneLink } from '@/utils';
 import { usePreloaderStore } from '@/store/preloaderStore';
@@ -74,7 +75,7 @@ export function Hero() {
           initial={{ scale: 1.08 }}
           animate={{ scale: 1 }}
           transition={{ duration: 2.4, ease: EASE, delay: d }}
-          src={photo ? urlForImage(photo).width(1100).height(1200).fit('crop').url() : profileImg}
+          src={heroPhotoUrl(photoFolder, photo) || profileImg}
           alt={photo ? (photo.alt ?? '') : doctorProfile.imageAlt}
           className={styles.photoImg}
         />

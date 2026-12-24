@@ -23,7 +23,7 @@ import { useState, useCallback, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useEntranceLoader } from './useEntranceLoader';
 import styles from './EntranceLoader.module.css';
-import logoSvg from '@/assets/images/main_design.svg';
+import logo from '@/assets/images/main_design.webp';
 
 /* -- Easing curves --------------------------------------------------------- */
 const ENTRANCE = [0.22, 1, 0.36, 1] as const;
@@ -256,7 +256,7 @@ export function EntranceLoader({ onComplete }: EntranceLoaderProps) {
                     transition={{ duration: 3.4, ease: 'easeInOut', repeat: Infinity, repeatType: 'loop' }}
                   >
                     <motion.img
-                      src={logoSvg}
+                      src={logo}
                       alt="Dr. Hassan"
                       animate={isReady ? { scale: 1.05 } : { scale: 1 }}
                       transition={{ duration: 0.5, ease: 'easeOut' }}

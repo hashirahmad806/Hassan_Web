@@ -1,5 +1,4 @@
 import Lenis from 'lenis';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 let lenisInstance: Lenis | null = null;
 
@@ -21,8 +20,6 @@ export function createLenis(options: LenisOptions = {}): Lenis {
     smoothWheel: !options.reducedMotion,
     touchMultiplier: 2,
   });
-
-  lenisInstance.on('scroll', ScrollTrigger.update);
 
   return lenisInstance;
 }

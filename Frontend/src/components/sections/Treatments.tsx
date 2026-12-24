@@ -1,8 +1,7 @@
-import { useRef, type PointerEvent } from 'react';
+import type { PointerEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { useGSAP } from '@gsap/react';
+import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
-import { createCardsRevealTimeline } from '@/animations/gsap';
 import { editHome, itemPath } from '@/content/editFields';
 import { photoSource } from '@/content/photoSource';
 import { useHomeContent, usePage } from '@/content/SiteContentProvider';
@@ -16,6 +15,8 @@ import generalImg from '@/assets/images/real/service_general_care.jpg';
 /** Photos used until the client uploads his own, in the order of the built-in services. */
 const builtInPhotos = [cosmeticImg, implantsImg, orthodonticsImg, generalImg];
 
+const CardLink = motion.create(Link);
+
 /** Moves the photo a little towards the pointer. */
 const followPointer = (event: PointerEvent<HTMLElement>) => {
   if (event.pointerType !== 'mouse') return;
@@ -26,23 +27,12 @@ const followPointer = (event: PointerEvent<HTMLElement>) => {
 
 /** Homepage services: one large treatment and up to three smaller ones, all edited by the client. */
 export function Treatments() {
-  const sectionRef = useRef<HTMLElement>(null);
   const home = useHomeContent();
   const { treatmentGroups } = usePage('servicesPage');
   const services = home.services.filter((service) => service.title);
 
-  useGSAP(
-    () => {
-      if (!sectionRef.current) return undefined;
-      const tl = createCardsRevealTimeline(sectionRef.current);
-      return () => tl.kill();
-    },
-    { scope: sectionRef },
-  );
-
   return (
     <section
-      ref={sectionRef}
       id="treatments"
       className="bg-surface py-16 md:py-28"
       aria-labelledby="treatments-heading"
@@ -76,10 +66,13 @@ export function Treatments() {
             const edit = (field: string) => editHome(itemPath('services', service, field));
 
             return (
-              <Link
+              <CardLink
                 key={service._key ?? index}
                 to={groupHref(treatmentGroups, service.opens)}
-                data-reveal-card
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, ease: 'easeOut', delay: index * 0.07 }}
                 onPointerMove={followPointer}
                 // Without this, a click beside the text would leave the page being edited
                 {...editHome(itemPath('services', service))}
@@ -167,7 +160,7 @@ export function Treatments() {
                     />
                   </span>
                 </div>
-              </Link>
+              </CardLink>
             );
           })}
         </div>

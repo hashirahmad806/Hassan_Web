@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'motion/react';
+import { motion, useInView } from 'motion/react';
 import { ArrowRight, MessageCircle } from 'lucide-react';
 import { editHome, itemPath } from '@/content/editFields';
 import { useContact, useHomeContent, usePage } from '@/content/SiteContentProvider';
@@ -34,6 +34,8 @@ export function ConcernChooser() {
   const { treatmentGroups } = usePage('servicesPage');
   const { whatsapp } = useContact();
   const [chosenIndex, setChosenIndex] = useState(0);
+  const photosRef = useRef<HTMLDivElement>(null);
+  const isSeen = useInView(photosRef, { once: true });
 
   const choices = concerns.filter((concern) => concern.title);
   // The list can get shorter while the doctor edits it
@@ -84,24 +86,26 @@ export function ConcernChooser() {
         </fieldset>
 
         <div className="flex min-h-[21rem] flex-col overflow-hidden rounded-2xl bg-sand text-charcoal-text">
-          {/* All photos are in place, so choosing a problem fades from one to the next */}
-          <div className="relative h-48 bg-night md:h-64" {...edit('photo')}>
-            {choices.map((concern) => (
-              <img
-                key={concern._key ?? concern.title}
-                src={
-                  concern.photo?.asset
-                    ? urlForImage(concern.photo).width(1000).height(520).fit('crop').url()
-                    : (builtInPhotos[concern.title] ?? checkupPhoto)
-                }
-                alt={concern.photo?.asset ? (concern.photo.alt ?? '') : ''}
-                aria-hidden={concern !== chosen || undefined}
-                loading="lazy"
-                className={`absolute inset-0 h-full w-full object-cover object-[50%_30%] transition duration-700 ease-out ${
-                  concern === chosen ? 'opacity-100' : 'opacity-0 motion-safe:scale-105'
-                }`}
-              />
-            ))}
+          {/* The other photos load once the visitor gets here, so that choosing a problem fades from one to the next */}
+          <div ref={photosRef} className="relative h-48 bg-night md:h-64" {...edit('photo')}>
+            {choices
+              .filter((concern) => isSeen || concern === chosen)
+              .map((concern) => (
+                <img
+                  key={concern._key ?? concern.title}
+                  src={
+                    concern.photo?.asset
+                      ? urlForImage(concern.photo).width(1000).height(520).fit('crop').url()
+                      : (builtInPhotos[concern.title] ?? checkupPhoto)
+                  }
+                  alt={concern.photo?.asset ? (concern.photo.alt ?? '') : ''}
+                  aria-hidden={concern !== chosen || undefined}
+                  loading="lazy"
+                  className={`absolute inset-0 h-full w-full object-cover object-[50%_30%] transition duration-700 ease-out ${
+                    concern === chosen ? 'opacity-100' : 'opacity-0 motion-safe:scale-105'
+                  }`}
+                />
+              ))}
           </div>
           <div className="flex flex-1 flex-col p-7 md:p-10" aria-live="polite">
             <motion.div

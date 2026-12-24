@@ -1,6 +1,8 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import type { Plugin } from 'vite';
+import { heroPhotoUrl } from '../src/lib/sanity/heroPhotoUrl';
+import { siteContentQuery } from '../src/lib/sanity/siteContentQuery';
 import { pageMeta, previewImage, siteUrl, type PageMeta } from '../src/content/pageMeta';
 
 const escape = (text: string) =>
@@ -55,6 +57,28 @@ export const pageText = ({ title, description }: Pick<PageMeta, 'title' | 'descr
     .map((page) => `<li><a href="${page.path}">${escape(page.title)}</a></li>`)
     .join('')}</ul></noscript>`;
 
+/**
+ * Asks for the client's text at once, instead of after all code has been downloaded, and then for
+ * the photo at the top of the homepage. Plain JavaScript, because it is written into the page.
+ */
+function earlyContent(env: Record<string, string>) {
+  const project = env.VITE_SANITY_PROJECT_ID || 'eqhpsuo3';
+  const dataset = env.VITE_SANITY_DATASET || 'production';
+  const version = env.VITE_SANITY_API_VERSION || '2024-03-01';
+  const url = `https://${project}.apicdn.sanity.io/v${version}/data/query/${dataset}?query=${encodeURIComponent(siteContentQuery)}`;
+  const folder = `https://cdn.sanity.io/images/${project}/${dataset}`;
+  return `
+window.earlyContent = fetch(${JSON.stringify(url)})
+  .then(function (reply) { if (!reply.ok) throw Error(reply.status); return reply.json(); })
+  .then(function (reply) { return reply.result; });
+window.earlyContent.then(function (content) {
+  if (location.pathname !== '/' || !content.home) return;
+  var address = (${heroPhotoUrl.toString()})(${JSON.stringify(folder)}, content.home.heroPhoto);
+  if (address) { window.earlyPhoto = new Image(); window.earlyPhoto.fetchPriority = 'high'; window.earlyPhoto.src = address; }
+}).catch(function () { /* The website's own code asks again */ });
+`;
+}
+
 const notFound = {
   title: 'Page not found | Dr. Hassan',
   description: 'This page does not exist or has moved.',
@@ -66,18 +90,26 @@ const notFound = {
  */
 export function pageMetaPlugin(): Plugin {
   let outDir = 'dist';
+  let env: Record<string, string> = {};
   const marker = '<!-- page-meta -->';
   const textMarker = '<!-- page-text -->';
   return {
     name: 'page-meta',
     configResolved(config) {
       outDir = path.resolve(config.root, config.build.outDir);
+      env = config.env;
     },
     transformIndexHtml: {
       order: 'pre',
-      handler: (html, context) =>
+      handler: (html, context) => {
+        // Before the styles, which would hold it back, but after the encoding, which must come first
+        const early = html.replace(
+          '<meta charset="UTF-8" />',
+          (encoding) => `${encoding}\n    <script>${earlyContent(env)}</script>`,
+        );
         // The built file keeps the marker until every page has its copy
-        context.server ? html.replace(marker, metaTags(pageMeta[0])) : html,
+        return context.server ? early.replace(marker, metaTags(pageMeta[0])) : early;
+      },
     },
     async closeBundle() {
       const indexFile = path.join(outDir, 'index.html');

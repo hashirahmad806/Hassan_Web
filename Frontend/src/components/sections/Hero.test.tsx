@@ -14,10 +14,6 @@ beforeAll(() => {
 });
 
 // GSAP — stubs out the timeline to avoid ScrollTrigger issues in jsdom
-vi.mock('@/animations/gsap', () => ({
-  createHeroTimeline: () => ({ kill: vi.fn() }),
-}));
-
 // Preloader store — assume intro already seen so no animation delay
 vi.mock('@/store/preloaderStore', () => ({
   usePreloaderStore: () => true,
