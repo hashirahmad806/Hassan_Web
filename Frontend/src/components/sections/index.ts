@@ -5,10 +5,4 @@ export { ConcernChooser } from './ConcernChooser';
 export { ClinicVideo } from './ClinicVideo';
 export { AddedSections } from './AddedSections';
 export { Journey } from './Journey';
-export { ContactForm } from './ContactForm';
-export { GalleryGrid } from './GalleryGrid';
-export { GalleryHero } from './GalleryHero';
-export { ClinicalExperiences } from './ClinicalExperiences';
-export { ServicesHero } from './ServicesHero';
-export { LocationSection } from './LocationSection';
-export { ContactHero } from './ContactHero';
+// Sections of one page are imported from their own file, so other pages do not download them

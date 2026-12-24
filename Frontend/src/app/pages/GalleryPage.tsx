@@ -1,6 +1,8 @@
 import { Header, Footer, MobileStickyActions, PageWrapper } from '@/components/layout';
 import { Skeleton } from 'boneyard-js/react';
-import { AddedSections, GalleryGrid, GalleryHero } from '@/components/sections';
+import { AddedSections } from '@/components/sections';
+import { GalleryGrid } from '@/components/sections/GalleryGrid';
+import { GalleryHero } from '@/components/sections/GalleryHero';
 
 /** Treatment cases, clinic videos and patient reviews. */
 export default function GalleryPage() {

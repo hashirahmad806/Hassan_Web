@@ -61,7 +61,9 @@ describe('ServicesHero', () => {
 
   it('has one heading that reads as a sentence, and links to the treatments', () => {
     renderHero();
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('The Craft of Dentistry');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
+      'Dental treatments in Peshawar',
+    );
     expect(screen.getByRole('link', { name: 'See all treatments' })).toHaveAttribute(
       'href',
       '#treatment-directory',

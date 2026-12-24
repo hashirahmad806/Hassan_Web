@@ -58,14 +58,12 @@ const aboutPage = {
 };
 
 const servicesPage = {
-  heroLabel: 'Dental treatments · Dr. Hassan',
-  heroHeading: 'The Craft',
-  heroHeadingAccent: 'of Dentistry',
+  heroLabel: 'Dr. Hassan · General Dentist',
+  heroHeading: 'Dental treatments',
+  heroHeadingAccent: 'in Peshawar',
   heroText:
     'From a check-up to implants and a new smile. See what each treatment involves and who it helps, then book when you are ready.',
-  heroStats: [
-    { value: '3+', label: 'Years of experience' },
-  ] as StatItem[],
+  heroStats: [{ value: '3+', label: 'Years of experience' }] as StatItem[],
   heroPhotos: [
     { title: 'Porcelain Veneers' },
     { title: 'Dental Implants' },
@@ -88,8 +86,7 @@ const servicesPage = {
   ] as TextItem[],
   pillarsLabel: 'Our standard of care',
   pillarsHeading: 'What we care about',
-  pillarsText:
-    'What you can expect from every treatment at the clinic.',
+  pillarsText: 'What you can expect from every treatment at the clinic.',
   // Empty, and hidden from visitors, until the doctor adds what he can prove
   pillars: [] as TextItem[],
   treatmentGroups: [
@@ -123,7 +120,11 @@ const servicesPage = {
       id: 'cosmetic',
       title: 'Cosmetic Enhancement',
       subtitle: 'Improving the shape, shade and balance of your smile.',
-      indications: ['Stained or yellow teeth', 'Slightly uneven teeth', 'Gaps, chips or odd shapes'],
+      indications: [
+        'Stained or yellow teeth',
+        'Slightly uneven teeth',
+        'Gaps, chips or odd shapes',
+      ],
       treatments: [
         {
           title: 'Smile Design',
@@ -149,11 +150,7 @@ const servicesPage = {
       id: 'preventative',
       title: 'Preventative Care',
       subtitle: 'Keeping your teeth and gums healthy for longer.',
-      indications: [
-        'Regular check-ups',
-        'Finding problems early',
-        'Sore or bleeding gums',
-      ],
+      indications: ['Regular check-ups', 'Finding problems early', 'Sore or bleeding gums'],
       treatments: [
         {
           title: 'Comprehensive Exams',
@@ -222,8 +219,8 @@ const researchPage = {
 
 const galleryPage = {
   heroLabel: 'Smile gallery · Dr. Hassan',
-  heroHeading: 'Where Art',
-  heroHeadingAccent: 'Meets Dentistry',
+  heroHeading: 'Dental clinic videos',
+  heroHeadingAccent: 'from Dr. Hassan',
   heroText:
     'Step inside the clinic with Dr. Hassan and see how he works, in short videos of care and advice.',
   heroStats: [] as StatItem[],
@@ -248,23 +245,19 @@ const galleryPage = {
   reviewsLabel: 'Patient reviews',
   reviewsHeading: 'What patients say',
   reviewsHeadingAccent: 'about their care',
-  reviewsText:
-    'In the words of people treated by Dr. Hassan.',
+  reviewsText: 'In the words of people treated by Dr. Hassan.',
   bannerLabel: 'GS Tower, Peshawar',
   bannerHeading: 'Thinking about',
   bannerHeadingAccent: 'your own smile?',
-  bannerText:
-    'Dr. Hassan will look at your teeth, explain your options and answer your questions.',
+  bannerText: 'Dr. Hassan will look at your teeth, explain your options and answer your questions.',
   bannerPoints: [
     {
       title: 'Time with Dr. Hassan',
-      description:
-        'You talk with Dr. Hassan one to one, without being rushed.',
+      description: 'You talk with Dr. Hassan one to one, without being rushed.',
     },
     {
       title: 'Keeping your natural teeth',
-      description:
-        'We remove as little healthy tooth as possible.',
+      description: 'We remove as little healthy tooth as possible.',
     },
   ] as TextItem[],
   /** Built-in videos that the client switched off. */
@@ -274,8 +267,8 @@ const galleryPage = {
 
 const journalPage = {
   label: 'Dr. Hassan · Clinical Journal',
-  heading: 'Knowledge, Artistry &',
-  headingAccent: 'Perspectives',
+  heading: 'Dental advice',
+  headingAccent: 'from Dr. Hassan',
   text: 'Practical advice on dental care and treatment, written by Dr. Hassan.',
 };
 

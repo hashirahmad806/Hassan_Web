@@ -1,7 +1,10 @@
 import { Skeleton } from 'boneyard-js/react';
 import { Check, Mail, MessageCircle, Phone, Star } from 'lucide-react';
 import { Header, Footer, MobileStickyActions, PageWrapper } from '@/components/layout';
-import { AddedSections, ContactHero, ContactForm, LocationSection } from '@/components/sections';
+import { AddedSections } from '@/components/sections';
+import { ContactHero } from '@/components/sections/ContactHero';
+import { ContactForm } from '@/components/sections/ContactForm';
+import { LocationSection } from '@/components/sections/LocationSection';
 import { doctorProfile } from '@/content';
 import { EditHint } from '@/components/ui';
 import { editContact, editPage, itemPath } from '@/content/editFields';
@@ -171,7 +174,10 @@ export default function ContactPage() {
           <LocationSection id="location" />
 
           {content.assurances.length > 0 ? (
-            <section aria-label="Good to know" className="border-t border-gold-accent/20 bg-night py-8">
+            <section
+              aria-label="Good to know"
+              className="border-t border-gold-accent/20 bg-night py-8"
+            >
               <ul className="container-main flex flex-wrap justify-center gap-x-10 gap-y-3 font-body-md text-base text-cream">
                 {content.assurances.map((item) => (
                   <li key={item} className="flex items-center gap-2">
@@ -183,8 +189,8 @@ export default function ContactPage() {
             </section>
           ) : (
             <EditHint edit={edit('assurances')}>
-              Click here to add short promises about the clinic, such as free parking. Visitors do not
-              see this box.
+              Click here to add short promises about the clinic, such as free parking. Visitors do
+              not see this box.
             </EditHint>
           )}
           <AddedSections page="contactPage" place="bottom" />
