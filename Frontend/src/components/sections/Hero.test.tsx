@@ -39,7 +39,7 @@ describe('Hero', () => {
       'href',
       expect.stringMatching(/^https:/),
     );
-    expect(screen.getByText('Mon – Fri')).toBeInTheDocument();
+    expect(screen.getByText('Mon – Sat')).toBeInTheDocument();
   });
 
   it('claims no accreditation, award, rating or number of smiles until the client adds one', () => {

@@ -131,7 +131,7 @@ describe('contact details from the dashboard', () => {
     await act(async () => {});
     expect(screen.getByText('Open in Google Maps').closest('a')).toHaveAttribute(
       'href',
-      expect.stringMatching(/^https:\/\/maps\.google\.com/),
+      'https://www.google.com/maps?cid=326169054769329935',
     );
   });
 });

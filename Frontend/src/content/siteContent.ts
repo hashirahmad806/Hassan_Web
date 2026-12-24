@@ -1,9 +1,4 @@
-import type {
-  DoctorProfile,
-  NavigationItem,
-  NavLink,
-  Treatment,
-} from '@/types';
+import type { DoctorProfile, NavigationItem, NavLink, Treatment } from '@/types';
 
 export const siteConfig = {
   name: 'Dr. Hassan',
@@ -140,9 +135,7 @@ export const aboutContent = {
   paragraph2:
     'He keeps as much of your healthy tooth as he can, and tells you the steps and the cost before you decide.',
   ctaLabel: 'Meet Dr. Hassan',
-  stats: [
-    { value: '3+', label: 'Years of experience' },
-  ],
+  stats: [{ value: '3+', label: 'Years of experience' }],
   imageAlt: 'Dr. Hassan in his clinic',
 } as const;
 
@@ -154,8 +147,10 @@ export const ctaContent = {
 /** Where the clinic is, until the contact form in the dashboard is filled in. */
 export const clinicLocation = {
   name: 'ASH Aesthetics, 2nd Floor, GS Tower',
-  address: 'Ring Road, near Hayatabad Toll Plaza, Peshawar, Pakistan',
-  mapsUrl: 'https://maps.google.com/?q=ASH+Aesthetics+GS+Tower+Peshawar',
+  address:
+    'Toll Plaza, adjacent to Ring Road, near Hayatabad, Achini Meira, Peshawar 25000, Pakistan',
+  // The clinic's own listing on Google Maps, "ASH Aesthetics Peshawar"
+  mapsUrl: 'https://www.google.com/maps?cid=326169054769329935',
 };
 
 export const clinicalExperiencesContent = {

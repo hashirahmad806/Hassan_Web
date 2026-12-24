@@ -16,10 +16,14 @@ describe('LocationSection', () => {
   it('tells patients where the clinic is and how to reach it', () => {
     render(<LocationSection />);
     expect(screen.getByText('ASH Aesthetics, 2nd Floor, GS Tower')).toBeInTheDocument();
-    expect(screen.getByText('Ring Road, near Hayatabad Toll Plaza, Peshawar, Pakistan')).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        'Toll Plaza, adjacent to Ring Road, near Hayatabad, Achini Meira, Peshawar 25000, Pakistan',
+      ),
+    ).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Open in Google Maps' })).toHaveAttribute(
       'href',
-      expect.stringMatching(/^https:\/\/maps\.google\.com/),
+      'https://www.google.com/maps?cid=326169054769329935',
     );
     expect(screen.getByRole('link', { name: '+92 334 9295638' })).toHaveAttribute(
       'href',
@@ -34,7 +38,8 @@ describe('LocationSection', () => {
         <Footer />
       </MemoryRouter>,
     );
-    expect(screen.getAllByText('09:00 AM – 07:00 PM')).toHaveLength(2);
-    expect(screen.getAllByText('10:00 AM – 06:00 PM')).toHaveLength(2);
+    expect(screen.getAllByText('03:00 PM – 08:00 PM')).toHaveLength(2);
+    expect(screen.getAllByText('Closed')).toHaveLength(2);
+    expect(screen.getByText(/special appointment/)).toBeInTheDocument();
   });
 });
