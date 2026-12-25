@@ -2,6 +2,7 @@ import { visionTool } from '@sanity/vision'
 import { defineConfig, defineLocaleResourceBundle } from 'sanity'
 import { structureTool } from 'sanity/structure'
 import { homeTool } from './components/HomeTool'
+import { UnpublishedNotice } from './components/UnpublishedNotice'
 import { StudioIcon, StudioLogo } from './components/StudioLogo'
 import { deskStructure, HIDDEN_TYPES, SINGLE_TYPES } from './deskStructure'
 import { editWebsiteTool } from './editWebsite'
@@ -31,6 +32,8 @@ export default defineConfig({
       }),
     ],
   },
+
+  form: { components: { input: UnpublishedNotice } },
 
   studio: {
     components: {

@@ -308,7 +308,7 @@ export const hiddenSections = (
   title: string,
   group: string,
   sections: Place[],
-  description = 'Tick a section to hide it from visitors. Its words are kept.',
+  description = 'A tick means visitors do NOT see the section. Remove the tick to show it, then press Publish. Its words are kept.',
 ) =>
   defineField({
     name,

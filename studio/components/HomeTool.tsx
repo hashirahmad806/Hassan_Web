@@ -156,22 +156,30 @@ interface RecentDocument {
 interface HomeData {
   published: { _type: string }[]
   recent: RecentDocument[]
+  waiting: RecentDocument[]
 }
 
-const HOME_QUERY = `{
-  "published": *[_type in $types && !(_id in path("drafts.**"))]{ _type },
-  "recent": *[_type in $types] | order(_updatedAt desc)[0...10]{
+const FIELDS = `
     _id, _type, _updatedAt, "title": select(
       _type == "homePage" => "Homepage",
       _type == "clinicContact" => "Contact details",
       coalesce(title, caseTitle, patientName)
-    )
+    )`
+
+const HOME_QUERY = `{
+  "waiting": *[_type in $types && _id in path("drafts.**")] | order(_updatedAt desc){${FIELDS}
+  },
+  "published": *[_type in $types && !(_id in path("drafts.**"))]{ _type },
+  "recent": *[_type in $types] | order(_updatedAt desc)[0...10]{${FIELDS}
   }
 }`
 
 const TRACKED_TYPES = [...additions.map((addition) => addition.type), 'homePage', 'clinicContact', ...pages.map((page) => page.name)]
 
 const publishedId = (id: string) => id.replace(/^drafts\./, '')
+
+const titleOf = (doc: RecentDocument) =>
+  pages.find((page) => page.name === doc._type)?.title ?? (doc.title || 'Untitled')
 
 function Home() {
   const client = useClient({ apiVersion: '2024-03-01' })
@@ -194,6 +202,7 @@ function Home() {
   const recent = (data?.recent ?? [])
     .filter((doc, index, all) => all.findIndex((other) => publishedId(other._id) === publishedId(doc._id)) === index)
     .slice(0, 5)
+  const waiting = data?.waiting ?? []
 
   return (
     <Card height="fill" overflow="auto" padding={[4, 4, 5]} tone="transparent">
@@ -218,6 +227,29 @@ function Home() {
               text="See website as visitors do"
             />
           </Flex>
+
+          {waiting.length > 0 && (
+            <Card padding={4} radius={3} tone="caution" border>
+              <Stack space={4}>
+                <Heading as="h2" size={1}>
+                  Not published yet: visitors cannot see {waiting.length === 1 ? 'this change' : 'these changes'}
+                </Heading>
+                <Text size={1}>Open it and press Publish. If you do not want the change, discard it there.</Text>
+                <Flex gap={2} wrap="wrap">
+                  {waiting.map((doc) => (
+                    <Button
+                      key={doc._id}
+                      mode="ghost"
+                      text={titleOf(doc)}
+                      onClick={() =>
+                        router.navigateIntent('edit', { id: publishedId(doc._id), type: doc._type })
+                      }
+                    />
+                  ))}
+                </Flex>
+              </Stack>
+            </Card>
+          )}
 
           <Card padding={[4, 4, 5]} radius={3} tone="primary" border>
             <Flex align="center" justify="space-between" gap={4} wrap="wrap">
@@ -397,7 +429,7 @@ function Home() {
                     <Flex align="center" justify="space-between" gap={4}>
                       <Box flex={1}>
                         <Text size={1} weight="medium" textOverflow="ellipsis">
-                          {pages.find((page) => page.name === doc._type)?.title ?? (doc.title || 'Untitled')}
+                          {titleOf(doc)}
                         </Text>
                       </Box>
                       <Text size={1} muted>

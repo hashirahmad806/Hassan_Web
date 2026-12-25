@@ -78,7 +78,7 @@ export const homePage = defineType({
       { title: 'After the top photo', value: 'top' },
       ...builtInSections.map(({ title, value }) => ({ title: `After "${title}"`, value })),
     ]),
-    hiddenSections('hiddenSections', 'Hide sections of the homepage', 'added', builtInSections),
+    hiddenSections('hiddenSections', 'Sections to HIDE (tick = hidden)', 'added', builtInSections),
   ],
   preview: { prepare: () => ({ title: 'Homepage' }) },
 })
