@@ -62,15 +62,26 @@ function sanity(env: Record<string, string>, host: 'api' | 'apicdn') {
   return { project, dataset, url };
 }
 
-/** The client's content as it is now. Without an answer the built-in content is used. */
+/**
+ * The client's content as it is now. Vercel builds the website again after every change in the
+ * dashboard, so there a failure stops the build: the previous website then stays online, instead of
+ * one with the older built-in content.
+ */
 async function savedContent(env: Record<string, string>): Promise<SavedContent | null> {
-  try {
-    const reply = await fetch(sanity(env, 'api').url, { signal: AbortSignal.timeout(10_000) });
-    if (!reply.ok) throw new Error(`Sanity answered ${reply.status}`);
-    return ((await reply.json()) as { result: SavedContent }).result;
-  } catch (error) {
-    console.warn('The pages for AI assistants use the built-in content:', error);
-    return null;
+  const attempts = 3;
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      const reply = await fetch(sanity(env, 'api').url, { signal: AbortSignal.timeout(10_000) });
+      if (!reply.ok) throw new Error(`Sanity answered ${reply.status}`);
+      return ((await reply.json()) as { result: SavedContent }).result;
+    } catch (error) {
+      if (attempt === attempts) {
+        if (process.env.VERCEL) throw error;
+        console.warn('The pages for AI assistants use the built-in content:', error);
+        return null;
+      }
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+    }
   }
 }
 
