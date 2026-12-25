@@ -2,9 +2,9 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import type { Plugin } from 'vite';
 import { heroPhotoUrl } from '../src/lib/sanity/heroPhotoUrl';
-import { siteContentQuery } from '../src/lib/sanity/siteContentQuery';
+import { papersQuery, siteContentQuery } from '../src/lib/sanity/siteContentQuery';
 import { toSiteContent, type SavedContent } from '../src/content/mergeContent';
-import { plainText } from '../src/content/plainText';
+import { plainText, type SavedPaper } from '../src/content/plainText';
 import { pageMeta, previewImage, siteUrl, type PageMeta } from '../src/content/pageMeta';
 
 const escape = (text: string) =>
@@ -53,13 +53,18 @@ const sitemap = () =>
     ),
   );
 
-function sanity(env: Record<string, string>, host: 'api' | 'apicdn') {
+function sanity(env: Record<string, string>, host: 'api' | 'apicdn', groq = siteContentQuery) {
   const project = env.VITE_SANITY_PROJECT_ID || 'eqhpsuo3';
   const dataset = env.VITE_SANITY_DATASET || 'production';
   const version = env.VITE_SANITY_API_VERSION || '2024-03-01';
-  const query = encodeURIComponent(siteContentQuery);
+  const query = encodeURIComponent(groq);
   const url = `https://${project}.${host}.sanity.io/v${version}/data/query/${dataset}?query=${query}`;
   return { project, dataset, url };
+}
+
+interface Saved {
+  content: SavedContent;
+  papers: SavedPaper[];
 }
 
 /**
@@ -67,13 +72,16 @@ function sanity(env: Record<string, string>, host: 'api' | 'apicdn') {
  * dashboard, so there a failure stops the build: the previous website then stays online, instead of
  * one with the older built-in content.
  */
-async function savedContent(env: Record<string, string>): Promise<SavedContent | null> {
+async function savedContent(env: Record<string, string>): Promise<Saved | null> {
+  const groq = `{ "content": ${siteContentQuery}, "papers": ${papersQuery} }`;
   const attempts = 3;
   for (let attempt = 1; ; attempt += 1) {
     try {
-      const reply = await fetch(sanity(env, 'api').url, { signal: AbortSignal.timeout(10_000) });
+      const reply = await fetch(sanity(env, 'api', groq).url, {
+        signal: AbortSignal.timeout(10_000),
+      });
       if (!reply.ok) throw new Error(`Sanity answered ${reply.status}`);
-      return ((await reply.json()) as { result: SavedContent }).result;
+      return ((await reply.json()) as { result: Saved }).result;
     } catch (error) {
       if (attempt === attempts) {
         if (process.env.VERCEL) throw error;
@@ -137,14 +145,15 @@ export function pageMetaPlugin(): Plugin {
       if (!template) return;
       for (const text of [marker, textMarker])
         if (!template.includes(text)) this.error(`index.html has no ${text}`);
-      const content = toSiteContent(await savedContent(env));
+      const saved = await savedContent(env);
+      const content = toSiteContent(saved?.content ?? null);
       for (const page of pageMeta) {
         const folder = path.join(outDir, page.path);
         await mkdir(folder, { recursive: true });
         const html = template
           .replace(marker, () => metaTags(page))
           // A function, because "$&" in the client's text would have a meaning
-          .replace(textMarker, () => plainText(page.path, content));
+          .replace(textMarker, () => plainText(page.path, content, saved?.papers));
         await writeFile(path.join(folder, 'index.html'), html);
       }
       // Vercel sends this for every unknown address. api/journal.ts fills the marked parts for articles.

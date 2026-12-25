@@ -30,6 +30,9 @@ export const line = (name: string, title: string, group: string, description?: s
     validation: (rule) => rule.max(max).warning(`Shorter than ${max} letters looks best.`),
   })
 
+export const webAddress = (name: string, title: string, group: string, description: string) =>
+  defineField({ name, title, type: 'url', group, description })
+
 export const paragraph = (name: string, title: string, group: string, max: number) =>
   defineField({
     name,

@@ -209,6 +209,7 @@ const researchPage = {
   heading: 'Research & Publications',
   text: 'Dental research Dr. Hassan has contributed to, with links to read each paper at its source.',
   authorName: 'Muhammad Hassan',
+  scholarUrl: 'https://scholar.google.com/citations?user=HJX5X5QAAAAJ',
   publicationsHeading: 'Publications',
   postsHeading: 'Posts, talks & news',
   awardsHeading: 'Degrees & awards',

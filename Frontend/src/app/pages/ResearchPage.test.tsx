@@ -71,6 +71,15 @@ describe('ResearchPage', () => {
     expect(screen.getByRole('link', { name: '1 publication' })).toBeInTheDocument();
   });
 
+  it('links to the Google Scholar profile, also while there are no papers', async () => {
+    publish({});
+    await renderPage();
+    expect(screen.getByRole('link', { name: /google scholar profile/i })).toHaveAttribute(
+      'href',
+      'https://scholar.google.com/citations?user=HJX5X5QAAAAJ',
+    );
+  });
+
   it('shows a paper that has only a title and author, without empty labels', async () => {
     publish({ papers: [paper('a')] });
     await renderPage();

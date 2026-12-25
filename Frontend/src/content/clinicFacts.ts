@@ -39,6 +39,7 @@ export function openingHours(hours: HoursItem[]): string[] {
  */
 export function clinicFacts({ contact, pages }: Pick<SiteContent, 'contact' | 'pages'>) {
   const { treatmentGroups } = pages.servicesPage;
+  const { scholarUrl } = pages.researchPage;
   const profiles = Object.values(contact.socials)
     .filter(Boolean)
     .map((address) => address.split('?')[0]);
@@ -62,7 +63,7 @@ export function clinicFacts({ contact, pages }: Pick<SiteContent, 'contact' | 'p
         url: `${siteUrl}/about`,
         worksFor: { '@id': clinicId },
         // Tells Google that these profiles belong to the same dentist
-        sameAs: profiles,
+        sameAs: [...profiles, scholarUrl],
       },
       {
         '@type': 'Dentist',

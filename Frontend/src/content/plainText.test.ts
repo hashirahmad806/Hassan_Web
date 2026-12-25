@@ -24,6 +24,20 @@ describe('what AI assistants read without running the website', () => {
     expect(plainText('/', content())).toContain('<h3>Tooth pain</h3>');
   });
 
+  it('lists the published papers and the Google Scholar profile', () => {
+    const paper = { title: 'Enamel & care', authors: ['A Khan', 'Muhammad Hassan'], year: 2026 };
+    const text = plainText('/research', content(), [
+      { ...paper, journal: 'Dental Journal', link: 'https://doi.org/10.1/a', abstract: null },
+      { title: 'No safe link', link: 'javascript:alert(1)' },
+    ]);
+    expect(text).toContain('<h3>Enamel &amp; care</h3>');
+    expect(text).toContain('<p>A Khan, Muhammad Hassan. Dental Journal. 2026</p>');
+    expect(text).toContain('href="https://doi.org/10.1/a"');
+    expect(text).not.toContain('javascript:');
+    expect(text).toContain('href="https://scholar.google.com/citations?user=HJX5X5QAAAAJ"');
+    expect(plainText('/research', content(), [])).not.toContain('<h2>Publications</h2>');
+  });
+
   it('uses what the client saved, but not what he hid', () => {
     const question = { _key: 'q', title: 'Is parking free?', description: 'Yes, <b>always</b>.' };
     const section = { _type: 'questionsSection', questions: [question] };

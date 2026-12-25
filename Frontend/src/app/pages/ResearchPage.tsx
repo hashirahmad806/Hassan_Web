@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Skeleton } from 'boneyard-js/react';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, GraduationCap } from 'lucide-react';
 import { Header, Footer, MobileStickyActions, PageWrapper } from '@/components/layout';
 import { PublicationList } from '@/components/research/PublicationList';
 import { PageHero } from '@/components/sections/PageHero';
@@ -149,19 +149,33 @@ export default function ResearchPage() {
             heading={{ text: content.heading, edit: edit('heading') }}
             text={{ text: content.text, edit: edit('text') }}
           >
-            {contents.length > 0 && (
-              <nav aria-label="On this page" className="mt-8 flex flex-wrap gap-x-8">
-                {contents.map(({ id, count, one, many }) => (
-                  <a
-                    key={id}
-                    href={`#${id}`}
-                    className="inline-flex min-h-11 items-center font-body-md text-base text-gold-accent underline underline-offset-4 hover:text-cream"
-                  >
-                    {count} {count === 1 ? one : many}
-                  </a>
-                ))}
-              </nav>
-            )}
+            <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
+              <a
+                href={content.scholarUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-12 items-center gap-2 rounded-lg border border-gold-accent/60 px-6 font-body-md text-base font-medium text-cream transition-colors hover:border-gold-accent hover:bg-gold-accent hover:text-night"
+                {...edit('scholarUrl')}
+              >
+                <GraduationCap size={18} aria-hidden="true" />
+                View Google Scholar profile
+                <ArrowUpRight size={16} aria-hidden="true" />
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+              {contents.length > 0 && (
+                <nav aria-label="On this page" className="flex flex-wrap gap-x-8">
+                  {contents.map(({ id, count, one, many }) => (
+                    <a
+                      key={id}
+                      href={`#${id}`}
+                      className="inline-flex min-h-11 items-center font-body-md text-base text-gold-accent underline underline-offset-4 hover:text-cream"
+                    >
+                      {count} {count === 1 ? one : many}
+                    </a>
+                  ))}
+                </nav>
+              )}
+            </div>
           </PageHero>
 
           <PageSection
@@ -235,10 +249,7 @@ export default function ResearchPage() {
                   {content.contactText}
                 </p>
               </div>
-              <Link
-                to="/contact"
-                className={buttonVariants({ className: 'shrink-0' })}
-              >
+              <Link to="/contact" className={buttonVariants({ className: 'shrink-0' })}>
                 <span {...edit('contactButton')}>{content.contactButton}</span>
                 <ArrowRight size={16} aria-hidden="true" />
               </Link>

@@ -2,7 +2,7 @@ import { BookIcon, CommentIcon, DocumentTextIcon, HeartIcon, ImagesIcon, UserIco
 import type { ComponentType } from 'react'
 import { defineArrayMember, defineField, defineType, type FieldDefinition } from 'sanity'
 import { addedSections, hiddenSections } from './addedSections'
-import { line, numbers, paragraph, photo, shortTexts, titledItems } from './fields'
+import { line, numbers, paragraph, photo, shortTexts, titledItems, webAddress } from './fields'
 
 /**
  * One document per page, holding its words and photos. Empty boxes keep the built-in content.
@@ -250,14 +250,14 @@ export const pages = [
     paragraph('reelsText', 'Text', 'reels', 300),
     hiddenSections(
       'hiddenVideos',
-      'Hide the videos that came with the website',
+      'Videos to HIDE (tick = hidden)',
       'reels',
       [
         { title: 'Inside the Treatment Room', value: 'clinic' },
         { title: 'Preventive Care & Oral Hygiene', value: 'checkup' },
         { title: 'Precision at the Chair', value: 'treatment' },
       ],
-      'They are shown after your own videos. Tick a video to hide it from visitors.',
+      'They are shown after your own videos. A tick means visitors do NOT see it. Remove the tick to show it, then press Publish.',
     ),
 
     line('reviewsLabel', above, 'reviews'),
@@ -290,6 +290,12 @@ export const pages = [
       'Your name as printed in your papers',
       'top',
       'Your name is shown in bold in every list of authors, so visitors can find you.',
+    ),
+    webAddress(
+      'scholarUrl',
+      'Google Scholar profile link',
+      'top',
+      'Opens from the button at the top of the page. While this box is empty, your current profile is used.',
     ),
 
     line('publicationsHeading', 'Heading of your publications', 'sections'),

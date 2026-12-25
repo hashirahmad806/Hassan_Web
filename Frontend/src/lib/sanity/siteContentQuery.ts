@@ -12,6 +12,11 @@ const pages = [
   'contactPage',
 ];
 
+/** Only for the plain text that AI assistants read, so visitors do not wait for it. */
+export const papersQuery = `*[_type == "scholarlyWork" && defined(title)] | order(year desc, _createdAt desc) {
+  title, authors, journal, year, abstract, link
+}`;
+
 export const siteContentQuery = `{
   "home": *[_id == "homePage"][0],
   "contact": *[_id == "clinicContact"][0],

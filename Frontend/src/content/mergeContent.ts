@@ -159,7 +159,7 @@ const builtInContact = {
 };
 type ContactFields = typeof builtInContact;
 
-const webAddressFields = new Set(['mapsUrl', 'instagram', 'facebook', 'linkedin']);
+const webAddressFields = new Set(['mapsUrl', 'instagram', 'facebook', 'linkedin', 'scholarUrl']);
 
 const hasContent = (value: unknown): boolean => {
   if (typeof value === 'string') return value.trim() !== '';
