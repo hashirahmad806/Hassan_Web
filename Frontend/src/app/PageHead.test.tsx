@@ -11,7 +11,11 @@ it('tells Google who the dentist is, where he works and what he treats', () => {
   );
   const facts = JSON.parse(container.querySelector('script')!.textContent!)['@graph'];
   const [, dentist, clinic] = facts;
-  expect(dentist).toMatchObject({ name: 'Dr. Hassan', jobTitle: 'General Dentist' });
+  expect(dentist).toMatchObject({
+    name: 'Dr. Muhammad Hassan',
+    alternateName: ['Dr. Hassan', 'Muhammad Hassan'],
+    jobTitle: 'General Dentist',
+  });
   expect(dentist.worksFor['@id']).toBe(clinic['@id']);
   expect(dentist.sameAs).toContain('https://www.instagram.com/im.hassanbds/');
   expect(dentist.sameAs).toContain('https://scholar.google.com/citations?user=HJX5X5QAAAAJ');

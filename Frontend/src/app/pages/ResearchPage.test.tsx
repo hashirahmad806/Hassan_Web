@@ -93,7 +93,8 @@ describe('ResearchPage', () => {
     const others = Array.from({ length: 24 }, (_, i) => `Author ${i + 1}`);
     publish({ papers: [paper('a', { authors: [...others, 'Dr. Muhammad Hassan (Peshawar)'] })] });
     await renderPage();
-    expect(screen.getByText(/Dr\. Muhammad Hassan/)).toBeInTheDocument();
+    const article = screen.getByRole('article', { name: 'Paper a' });
+    expect(within(article).getByText(/Dr\. Muhammad Hassan/)).toBeInTheDocument();
     expect(screen.queryByText(/Author 20/)).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Show all 25 authors' }));
     expect(screen.getByText(/Author 20/)).toBeInTheDocument();

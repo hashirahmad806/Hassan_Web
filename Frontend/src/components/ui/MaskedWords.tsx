@@ -12,6 +12,9 @@ interface MaskedWordsProps {
   edit?: EditAttribute;
 }
 
+/** "Dr." stays with the name after it, so that a narrow screen never separates them. */
+const WORDS = /(?:Dr\. )?\S+/g;
+
 /** Each word of a heading slides up from behind its own edge. */
 export function MaskedWords({
   text,
@@ -25,7 +28,7 @@ export function MaskedWords({
 
   return (
     <span ref={ref} className={className} {...edit}>
-      {text.split(' ').map((word, index) => (
+      {(text.match(WORDS) ?? []).map((word, index) => (
         <Fragment key={index}>
           {index > 0 && ' '}
           {/* The padding leaves room for letters that hang down or lean out, such as g, y and italics */}

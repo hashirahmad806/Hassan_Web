@@ -58,7 +58,9 @@ export function clinicFacts({ contact, pages }: Pick<SiteContent, 'contact' | 'p
       {
         '@type': 'Person',
         '@id': dentistId,
-        name: 'Dr. Hassan',
+        name: 'Dr. Muhammad Hassan',
+        // His papers and his patients use different names for the same dentist
+        alternateName: ['Dr. Hassan', 'Muhammad Hassan'],
         jobTitle: 'General Dentist',
         url: `${siteUrl}/about`,
         worksFor: { '@id': clinicId },

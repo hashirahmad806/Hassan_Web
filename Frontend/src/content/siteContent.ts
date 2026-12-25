@@ -9,7 +9,7 @@ export const siteConfig = {
     'Hello Dr. Hassan, I would like to inquire about booking a consultation at your clinic.',
   email: 'hassandent18@gmail.com',
   address: 'ASH Aesthetics, 2nd Floor, GS Tower, Peshawar',
-  copyright: '© 2026 Dr. Hassan. General Dentist, Peshawar.',
+  copyright: '© 2026 Dr. Muhammad Hassan. General Dentist, Peshawar.',
   socials: {
     linkedin:
       'https://www.linkedin.com/in/muhammad-hassan-bds-13b85a1b7?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app',
@@ -128,7 +128,7 @@ export const treatments: Treatment[] = [
 
 export const aboutContent = {
   label: 'Your dentist',
-  heading: 'Dr. Hassan',
+  heading: 'Dr. Muhammad Hassan',
   headingAccent: 'BDS, RDS · General Dentist, ASH Aesthetics',
   paragraph1:
     'Dr. Hassan treats everyday problems such as tooth decay and pain, and also improves how a smile looks.',

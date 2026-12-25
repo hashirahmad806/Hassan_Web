@@ -51,7 +51,7 @@ const publication = ({ title, authors, journal, year, abstract, link: address }:
 function clinic({ contact }: SiteContent) {
   const whatsapp = `https://wa.me/${contact.whatsapp.replace(/\D/g, '')}`;
   return [
-    '<h2>Dr. Hassan, General Dentist in Peshawar</h2><ul>',
+    '<h2>Dr. Muhammad Hassan (Dr. Hassan), General Dentist in Peshawar</h2><ul>',
     tag('li', `Address: ${contact.clinicName}, ${contact.fullAddress}`),
     ...clinicHours(contact).map(({ day, time, note }) =>
       tag('li', `Opening hours, ${day}: ${time}.`, note),

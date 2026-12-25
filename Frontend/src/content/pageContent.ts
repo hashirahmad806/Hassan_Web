@@ -30,7 +30,7 @@ const noPhoto = null as SanityImage | null;
 const aboutPage = {
   photo: noPhoto,
   label: 'Your dentist in Peshawar',
-  heading: 'Meet Dr. Hassan',
+  heading: 'Meet Dr. Muhammad Hassan',
   paragraph1:
     'Dr. Hassan sees patients at ASH Aesthetics in GS Tower, Peshawar. He looks after everyday dental care, as well as treatments that change how a smile looks.',
   paragraph2:
@@ -207,7 +207,7 @@ const servicesPage = {
 const researchPage = {
   label: 'Dr. Hassan · Research',
   heading: 'Research & Publications',
-  text: 'Dental research Dr. Hassan has contributed to, with links to read each paper at its source.',
+  text: 'Dental research Dr. Muhammad Hassan has contributed to, with links to read each paper at its source.',
   authorName: 'Muhammad Hassan',
   scholarUrl: 'https://scholar.google.com/citations?user=HJX5X5QAAAAJ',
   publicationsHeading: 'Publications',
