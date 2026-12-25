@@ -3,6 +3,8 @@ import path from 'node:path';
 import type { Plugin } from 'vite';
 import { heroPhotoUrl } from '../src/lib/sanity/heroPhotoUrl';
 import { siteContentQuery } from '../src/lib/sanity/siteContentQuery';
+import { toSiteContent, type SavedContent } from '../src/content/mergeContent';
+import { plainText } from '../src/content/plainText';
 import { pageMeta, previewImage, siteUrl, type PageMeta } from '../src/content/pageMeta';
 
 const escape = (text: string) =>
@@ -51,21 +53,33 @@ const sitemap = () =>
     ),
   );
 
-/** What the page is about, for readers that do not run the website's code, such as some AI assistants. */
-export const pageText = ({ title, description }: Pick<PageMeta, 'title' | 'description'>) =>
-  `<noscript><h1>${escape(title)}</h1><p>${escape(description)}</p><ul>${pageMeta
-    .map((page) => `<li><a href="${page.path}">${escape(page.title)}</a></li>`)
-    .join('')}</ul></noscript>`;
+function sanity(env: Record<string, string>, host: 'api' | 'apicdn') {
+  const project = env.VITE_SANITY_PROJECT_ID || 'eqhpsuo3';
+  const dataset = env.VITE_SANITY_DATASET || 'production';
+  const version = env.VITE_SANITY_API_VERSION || '2024-03-01';
+  const query = encodeURIComponent(siteContentQuery);
+  const url = `https://${project}.${host}.sanity.io/v${version}/data/query/${dataset}?query=${query}`;
+  return { project, dataset, url };
+}
+
+/** The client's content as it is now. Without an answer the built-in content is used. */
+async function savedContent(env: Record<string, string>): Promise<SavedContent | null> {
+  try {
+    const reply = await fetch(sanity(env, 'api').url, { signal: AbortSignal.timeout(10_000) });
+    if (!reply.ok) throw new Error(`Sanity answered ${reply.status}`);
+    return ((await reply.json()) as { result: SavedContent }).result;
+  } catch (error) {
+    console.warn('The pages for AI assistants use the built-in content:', error);
+    return null;
+  }
+}
 
 /**
  * Asks for the client's text at once, instead of after all code has been downloaded, and then for
  * the photo at the top of the homepage. Plain JavaScript, because it is written into the page.
  */
 function earlyContent(env: Record<string, string>) {
-  const project = env.VITE_SANITY_PROJECT_ID || 'eqhpsuo3';
-  const dataset = env.VITE_SANITY_DATASET || 'production';
-  const version = env.VITE_SANITY_API_VERSION || '2024-03-01';
-  const url = `https://${project}.apicdn.sanity.io/v${version}/data/query/${dataset}?query=${encodeURIComponent(siteContentQuery)}`;
+  const { project, dataset, url } = sanity(env, 'apicdn');
   const folder = `https://cdn.sanity.io/images/${project}/${dataset}`;
   return `
 window.earlyContent = fetch(${JSON.stringify(url)})
@@ -78,11 +92,6 @@ window.earlyContent.then(function (content) {
 }).catch(function () { /* The website's own code asks again */ });
 `;
 }
-
-const notFound = {
-  title: 'Page not found | Dr. Hassan',
-  description: 'This page does not exist or has moved.',
-};
 
 /**
  * LinkedIn and WhatsApp read a page without running it, so each page gets its own HTML file with its
@@ -117,19 +126,23 @@ export function pageMetaPlugin(): Plugin {
       if (!template) return;
       for (const text of [marker, textMarker])
         if (!template.includes(text)) this.error(`index.html has no ${text}`);
+      const content = toSiteContent(await savedContent(env));
       for (const page of pageMeta) {
         const folder = path.join(outDir, page.path);
         await mkdir(folder, { recursive: true });
-        const html = template.replace(marker, metaTags(page)).replace(textMarker, pageText(page));
+        const html = template
+          .replace(marker, () => metaTags(page))
+          // A function, because "$&" in the client's text would have a meaning
+          .replace(textMarker, () => plainText(page.path, content));
         await writeFile(path.join(folder, 'index.html'), html);
       }
       // Vercel sends this for every unknown address. api/journal.ts fills the marked parts for articles.
-      const head = `<title>${notFound.title}</title>\n    <meta name="robots" content="noindex" />`;
+      const head = `<title>Page not found | Dr. Hassan</title>\n    <meta name="robots" content="noindex" />`;
       await writeFile(
         path.join(outDir, '404.html'),
         template
           .replace(marker, `<!-- head -->${head}<!-- /head -->`)
-          .replace(textMarker, `<!-- text -->${pageText(notFound)}<!-- /text -->`),
+          .replace(textMarker, () => `<!-- text -->${plainText('', content)}<!-- /text -->`),
       );
       await writeFile(path.join(outDir, 'sitemap-pages.xml'), pageList());
       await writeFile(path.join(outDir, 'sitemap.xml'), sitemap());

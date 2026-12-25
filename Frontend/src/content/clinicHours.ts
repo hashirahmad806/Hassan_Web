@@ -1,4 +1,4 @@
-import type { HoursItem } from './SiteContentProvider';
+import type { HoursItem } from './mergeContent';
 
 const builtInHours: HoursItem[] = [
   { day: 'Mon – Sat', time: '03:00 PM – 08:00 PM' },

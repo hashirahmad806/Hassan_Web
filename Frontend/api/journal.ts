@@ -85,7 +85,7 @@ function articleText({ title, excerpt, body }: Article) {
       const tag = /^h[2-4]$/.test(block.style ?? '') ? block.style : 'p';
       return text.trim() && `<${tag}>${text}</${tag}>`;
     });
-  return `<noscript><article><h1>${escape(title)}</h1><p>${escape(excerpt ?? '')}</p>${blocks.join('')}</article></noscript>`;
+  return `<article><h1>${escape(title)}</h1><p>${escape(excerpt ?? '')}</p>${blocks.join('')}</article>`;
 }
 
 const page = (html: string, status: number, seconds: number) =>

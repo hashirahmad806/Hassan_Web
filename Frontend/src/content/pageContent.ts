@@ -1,6 +1,6 @@
 import type { AddedSection } from './addedSections';
 import type { SanityImage } from '@/lib/sanity/types';
-import type { StatItem, TextItem } from './SiteContentProvider';
+import type { StatItem, TextItem } from './mergeContent';
 
 /** Built-in text of every page except the homepage. The client replaces it box by box in the dashboard. */
 

@@ -16,8 +16,13 @@
     <meta name="theme-color" content="#14110e" />
   </head>
   <body>
-    <div id="root"></div>
-    <!-- page-text -->
+    <!-- Until the website's code has arrived, visitors see one empty screen, as before. The words
+         below it are for readers that do not run the code, such as ChatGPT and Claude. -->
+    <div id="root">
+      <div id="waiting" style="min-height: 100vh"></div>
+      <noscript><style>#waiting { display: none }</style></noscript>
+      <div style="max-width: 48rem; margin: auto; padding: 2rem 1.5rem"><!-- page-text --></div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

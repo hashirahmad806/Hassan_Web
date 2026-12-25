@@ -3,7 +3,7 @@ import { GET } from '../../api/journal';
 
 const template =
   '<head><!-- head --><title>Page not found</title><meta name="robots" content="noindex" /><!-- /head --></head>' +
-  '<body><div id="root"></div><!-- text -->old<!-- /text --></body>';
+  '<body><div id="root"><!-- text -->old<!-- /text --></div></body>';
 const article = {
   title: 'Is it "safe"? <b>Yes</b> $&',
   slug: 'is-it-safe',
@@ -44,7 +44,7 @@ describe('what Google receives for the journal', () => {
     );
     expect(text).toContain('<h2>First, the facts</h2><p>It costs $&amp; &lt;script&gt;</p>');
     expect(text).not.toContain('noindex');
-    expect(text).toContain('<div id="root"></div>');
+    expect(text).toContain('<div id="root"><article>');
   });
 
   it('says "not found" for an article that is not published, but still opens the website', async () => {
@@ -52,7 +52,7 @@ describe('what Google receives for the journal', () => {
     const { reply, text } = await open('/api/journal?slug=nothing');
     expect(reply.status).toBe(404);
     expect(text).toContain('noindex');
-    expect(text).toContain('<div id="root"></div>');
+    expect(text).toContain('<div id="root">');
   });
 
   it('never tells Google an article is gone when Sanity does not answer', async () => {
