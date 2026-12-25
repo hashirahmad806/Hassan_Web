@@ -181,6 +181,8 @@ const publishedId = (id: string) => id.replace(/^drafts\./, '')
 const titleOf = (doc: RecentDocument) =>
   pages.find((page) => page.name === doc._type)?.title ?? (doc.title || 'Untitled')
 
+const shortened = (title: string) => (title.length > 45 ? `${title.slice(0, 44).trimEnd()}…` : title)
+
 function Home() {
   const client = useClient({ apiVersion: '2024-03-01' })
   const router = useRouter()
@@ -240,7 +242,7 @@ function Home() {
                     <Button
                       key={doc._id}
                       mode="ghost"
-                      text={titleOf(doc)}
+                      text={shortened(titleOf(doc))}
                       onClick={() =>
                         router.navigateIntent('edit', { id: publishedId(doc._id), type: doc._type })
                       }
